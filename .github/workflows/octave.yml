@@ -1,0 +1,14 @@
+# Runs every numerical check in GNU Octave on each push.
+name: MATLAB/Octave checks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  octave:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Octave
+        run: sudo apt-get update && sudo apt-get install -y octave
+      - name: Run all checks
+        working-directory: matlab
+        run: |
+          octave --no-gui --eval "warning('off','Octave:quadgk-warning'); run_all; global EMDA_RESULTS; exit(any(~[EMDA_RESULTS.ok]))"
