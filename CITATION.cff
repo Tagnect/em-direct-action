@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Hypothesis on the nature of electromagnetic wave propagation in spacetime"
+abstract: >-
+  Manuscript (English and Brazilian Portuguese), Lean 4 proofs and
+  MATLAB/Octave numerical checks of a direct-action (Fokker, Wheeler-Feynman)
+  account of electromagnetic propagation with a premetric null cone and a
+  future boundary condition.
+type: software
+authors:
+  - family-names: "Dutra Júnior"
+    given-names: "Iêso"
+    affiliation: "Research and Development Department, Tagnect L.L.C., Wyoming, USA"
+  - name: "Tagnect L.L.C., Research and Development Department"
+    region: "Wyoming"
+    country: "US"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/tagnect/em-direct-action"
+keywords:
+  - direct-action electrodynamics
+  - Wheeler-Feynman absorber theory
+  - premetric electrodynamics
+  - time refraction
+  - Lean 4
+  - MATLAB

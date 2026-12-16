@@ -1,0 +1,1131 @@
+
+== S01  Fokker action basics (Sections 2.2, 2.5, 2.6) ==
+  [PASS] Coulomb: int delta((ta-tb)^2-r^2) dtb = 1/r                    computed 1 | manuscript 1 | tol 1e-06
+  [PASS] Schott: work of the reaction (C A^2 w^3)                       computed -0.14269908 | manuscript -0.1427 | tol 5e-05
+  [PASS] Schott: radiated energy                                        computed 0.64269908 | manuscript 0.6427 | tol 5e-05
+  [PASS] Schott: boundary term = radiated + work                        computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Schott: boundary term value                                    computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Transversality identity on the cone (max error, 200 draws)     computed 2.1868857e-15 | manuscript 0 | tol 1e-12
+  [PASS] Off-cone identity with -(k.k)/|k|^2 rho rho* (max error)       computed 2.542115e-13 | manuscript 0 | tol 1e-10
+  [PASS] Fraction of transactions within +-10 deg of the perpendicular  computed 25.78542 | manuscript 26 | tol 0.5
+  [PASS] Fraction within +-45 deg                                       computed 88.388348 | manuscript 88 | tol 0.5
+  [PASS] Fraction exactly along the force axis (measure of theta=0)     computed 9.375e-38 | manuscript 0 | tol 1e-20
+
+== S02  Incomplete coverage and the Narlikar weight (Section 2.7, Table 5.16) ==
+  [PASS] Weight w for f = 1/2, p = 0                                    computed 0.33333333 | manuscript 0.33333333 | tol 1e-15
+  [PASS] Static cover with transmission T = 1, 0.5, 0.1, 1e-3 keeps w   computed 0.33333333 0.33333333 0.33333333 0.33333333 | manuscript 0.33333333 0.33333333 0.33333333 0.33333333 | tol 1e-12
+  [PASS] Opaque-cover limits for T_p/T_f = 1/2, 1, 2                    computed 0 0.33333328 0.59999998 | manuscript 0 0.33333333 0.6 | tol 1e-06
+  [PASS] Rejected reading w(1-a)+a for a = 1/2 (vs correct 1/3)         computed 0.66666667 | manuscript 0.66666667 | tol 1e-15
+  [PASS] w = 1 for f = 1 and any p < 1                                  computed 1 1 1 | manuscript 1 1 1 | tol 1e-15
+  [PASS] Cap integrals equal the analytic expressions                   computed 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | manuscript 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | tol 1e-12
+  [PASS] 30 deg cap: Mxx, Mzz                                           computed 0.094050592 0.01286071 | manuscript 0.0940506 0.0128607 | tol 5e-08
+  [PASS] 60 deg cap: Mxx, Mzz                                           computed 0.296875 0.15625 | manuscript 0.296875 0.15625 | tol 1e-09
+  [PASS] Hemisphere: Mxx = Mzz = 1/2                                    computed 0.5 0.5 | manuscript 0.5 0.5 | tol 1e-12
+  [PASS] Complete coverage: M = 1                                       computed 1 1 | manuscript 1 1 | tol 1e-12
+  [FAIL] LCDM, transparent past: M = w = f/(2-f)                        computed 0.00036649998 | manuscript 0.000367 | tol 5e-07
+  [PASS] LCDM, opaque past (tau_past = 22.8): w                         computed -1 | manuscript -1 | tol 1e-09
+
+== S03  Mirrors: perfect, lossless and silver (Section 2.7, Tables 5.2-5.4) ==
+  [PASS] Perfect mirror 10 nm: integral of p f = closed form            computed 1.9905457 0.018876518 | manuscript 1.9905457 0.018876518 | tol 1e-11
+  [PASS] Perfect mirror 10 nm: Table 5.2 values                         computed 1.9905457 0.018876518 | manuscript 1.99055 0.01888 | tol 6e-06
+  [PASS] Perfect mirror 100 nm: integral of p f = closed form           computed 1.3219647 1.1310013 | manuscript 1.3219647 1.1310013 | tol 1e-11
+  [PASS] Perfect mirror 100 nm: Table 5.2 values                        computed 1.3219647 1.1310013 | manuscript 1.32196 1.131 | tol 6e-06
+  [PASS] Perfect mirror 250 nm: integral of p f = closed form           computed 0.99873208 0.80686582 | manuscript 0.99873208 0.80686582 | tol 1e-11
+  [PASS] Perfect mirror 250 nm: Table 5.2 values                        computed 0.99873208 0.80686582 | manuscript 0.99873 0.80687 | tol 6e-06
+  [PASS] eps=-1e8, 30 nm: escaping power perp, par (Table 5.2)          computed 1.9162093 0.16323429 | manuscript 1.91621 0.16323 | tol 6e-06
+         (info) 30 nm: escaping + surface mode - perfect mirror = 4.37e-04
+  [PASS] eps=-1e8, 100 nm: escaping power perp, par (Table 5.2)         computed 1.3205742 1.1311501 | manuscript 1.32057 1.13115 | tol 6e-06
+         (info) 100 nm: escaping + surface mode - perfect mirror = 2.25e-05
+  [PASS] eps=-1e8, 250 nm: escaping power perp, par (Table 5.2)         computed 0.99733414 0.80686437 | manuscript 0.99733 0.80686 | tol 6e-06
+         (info) 250 nm: escaping + surface mode - perfect mirror = 1.41e-05
+  [PASS] eps=-1e8, 500 nm: escaping power perp, par (Table 5.2)         computed 1.0108944 0.97665224 | manuscript 1.01089 0.97665 | tol 6e-06
+         (info) 500 nm: escaping + surface mode - perfect mirror = 1.36e-06
+  [PASS] Surface-mode residue at 100 nm (eps = -1e8)                    computed 0.0014130638 | manuscript 0.00141 | tol 5e-06
+  [PASS] 100 nm: perfect mirror - escaping power = surface mode (rel.)  computed 0.98407601 | manuscript 1 | tol 0.02
+  [PASS] Lossy quadrature -> residue, relative loss 0.0001              computed 0.0014132033 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] Lossy quadrature -> residue, relative loss 1e-06               computed 0.0014130652 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] eps = -100, 100 nm: escaping part and total                    computed 0.41991186 1.3371192 | manuscript 0.42 1.337 | tol 0.005
+  [PASS] eps = -100, lossy quadrature (1e-6) -> residue                 computed 0.9172071 | manuscript 0.91720732 | tol 1e-06
+  [PASS] Table 5.4,   5 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 15.123977 0.78262402 14.341353 5.5414762 0.2380306 5.3034456 8.735643 | manuscript 15.12 0.78 14.34 5.54 0.24 5.3 8.74 | tol 0.005000001
+  [PASS] Energy closure at   5 nm (escape + abs.prop - s<1)             computed 1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  11 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 5.7118212 0.72061479 4.9912064 1.1006424 0.3082602 0.79238221 2.637702 | manuscript 5.71 0.72 4.99 1.1 0.31 0.79 2.64 | tol 0.005000001
+  [PASS] Energy closure at  11 nm (escape + abs.prop - s<1)             computed 3.3306691e-16 -5.5511151e-17 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  20 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 4.3520415 0.62568986 3.7263516 0.7804648 0.4277485 0.3527163 1.9709904 | manuscript 4.35 0.63 3.73 0.78 0.43 0.35 1.97 | tol 0.005000001
+  [PASS] Energy closure at  20 nm (escape + abs.prop - s<1)             computed -1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  50 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 2.7465091 0.32337899 2.4231301 1.0590177 0.87741885 0.18159883 1.6215148 | manuscript 2.75 0.32 2.42 1.06 0.88 0.18 1.62 | tol 0.005000001
+  [PASS] Energy closure at  50 nm (escape + abs.prop - s<1)             computed -1.110223e-16 -1.110223e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 100 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.3325967 0.048012988 1.2845837 1.4400623 1.3478681 0.092194196 1.4042404 | manuscript 1.33 0.05 1.28 1.44 1.35 0.09 1.4 | tol 0.005000001
+  [PASS] Energy closure at 100 nm (escape + abs.prop - s<1)             computed 0 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 213 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.95976941 0.64425079 0.31551862 0.79084867 0.76883973 0.022008946 0.84715559 | manuscript 0.96 0.64 0.32 0.79 0.77 0.02 0.85 | tol 0.005000001
+  [PASS] Energy closure at 213 nm (escape + abs.prop - s<1)             computed 2.220446e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 322 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.0099804 0.92668504 0.083295363 1.1452299 1.1395443 0.0056855565 1.1001467 | manuscript 1.01 0.93 0.08 1.15 1.14 0.01 1.1 | tol 0.005000001
+  [PASS] Energy closure at 322 nm (escape + abs.prop - s<1)             computed 0 -2.220446e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 426 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.99542167 0.97136105 0.024060621 0.88944115 0.88784548 0.0015956745 0.92476799 | manuscript 1 0.97 0.02 0.89 0.89 0.002 0.92 | tol 0.005000001
+  [PASS] Energy closure at 426 nm (escape + abs.prop - s<1)             computed -3.3306691e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Note to Table 5.4: % evanescent / absorbed at 11, 20, 50, 100 nm computed 87.3838 87.613067 85.623072 85.923974 88.225818 88.702617 96.397035 97.379729 | manuscript 87.4 87.6 85.6 85.9 88.2 88.7 96.4 97.4 | tol 0.05
+  [PASS] 100 nm: propagating sector 0.0480, of which 0.0131 enters the metal computed 0.048012988 0.013095343 | manuscript 0.048 0.0131 | tol 5e-05
+  [PASS] Table 5.3, 213 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.1178963 1.1513392 | manuscript 1.118 1.151 | tol 0.0005
+  [PASS] Table 5.3, 322 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.93536512 0.92070334 | manuscript 0.935 0.921 | tol 0.0005
+  [PASS] Table 5.3, 426 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0547523 1.0691751 | manuscript 1.055 1.069 | tol 0.0005
+  [PASS] Table 5.3, 531 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.95988994 0.95049695 | manuscript 0.96 0.95 | tol 0.0005
+  [PASS] Table 5.3, 636 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0362072 1.045534 | manuscript 1.036 1.046 | tol 0.0005
+  [PASS] Continuous extrema of tau/tau0 (nm)                            computed 214.51683 322.94135 427.79112 531.42952 634.49991 | manuscript 214.5 322.9 427.8 531.4 634.5 | tol 0.06
+  [PASS] q = 0.75: tau/tau0 at 20, 11, 5 nm                             computed 0.57862241 0.44877734 0.14702137 | manuscript 0.579 0.449 0.147 | tol 0.0005
+
+== S04  Fit to Drexhage's data (Section 2.7, Tables 5.17, 5.21) ==
+  [PASS] Table 5.21 has 96 points with increasing distance              computed 96 1 | manuscript 96 1 | tol 0
+  [PASS] Printed fit column: rms residual / mean (%)                    computed 2.3003129 | manuscript 2.3 | tol 0.005
+  [PASS] Mean measured lifetime (us)                                    computed 777.56875 | manuscript 777.6 | tol 0.05
+  [PASS] Two points nearest the metal: share of squared residuals (%)   computed 37.426623 | manuscript 37 | tol 0.5
+  [PASS] Random orientation: tau0 (us), q                               computed 635.28924 0.75580008 | manuscript 635.289 0.7558 | tol 0.005 2e-05
+  [PASS] Random orientation: formal errors of tau0, q                   computed 2.804271 0.0099113824 | manuscript 2.8 0.0099 | tol 0.02 0.0002
+  [PASS] Random orientation: rms residual (us) and % of mean            computed 17.890174 2.3007835 | manuscript 17.89 2.3008 | tol 0.01 0.0002
+  [PASS] Lag-one correlation of neighbouring residuals                  computed 0.78873924 | manuscript 0.79 | tol 0.005
+  [PASS] Parallel dipoles only: tau0, q, rms %                          computed 759.17212 0.57703773 5.9907123 | manuscript 759.17 0.577 5.99 | tol 0.05 0.0005 0.01
+  [PASS] Perpendicular dipoles only: tau0, q, rms %                     computed 565.44517 0.42759588 14.280675 | manuscript 565.45 0.4276 14.28 | tol 0.05 0.0005 0.01
+  [PASS] Free perpendicular fraction: tau0, q, F                        computed 624.23833 0.76465333 0.35976449 | manuscript 624.24 0.76465 0.35976 | tol 0.05 0.0001 0.0001
+  [PASS] Free fraction: standard error of F and (F - 1/3)/se            computed 0.011391693 2.320213 | manuscript 0.0114 2.32 | tol 0.0002 0.01
+  [PASS] Free fraction: rms %                                           computed 2.2391183 | manuscript 2.2391 | tol 0.0005
+  [PASS] Without the two points below 13 nm: F, its error, rms %        computed 0.33810882 0.010197055 1.8052255 | manuscript 0.33811 0.0102 1.8052 | tol 0.0001 0.0002 0.0005
+  [PASS] Single interface, random orientation: rms %                    computed 12.387279 | manuscript 12.387 | tol 0.005
+  [PASS] Single interface, free fraction: F and q at the bound 1        computed 0.061458501 1 | manuscript 0.0615 1 | tol 0.0005 1e-06
+  [PASS] Single interface, free fraction: rms %                         computed 4.2817122 | manuscript 4.28 | tol 0.01
+  [PASS] 100 nm: inverse mean rate and integrated lifetime (us)         computed 521.59519 626.8322 | manuscript 521.6 626.8 | tol 0.05
+  [PASS] Two-interface components at 100 nm (M_perp, M_par)             computed 0.47989939 1.6914376 | manuscript 0.48 1.69 | tol 0.005
+
+== S05  Thomson optical depths (Section 2.8, Table 5.1) ==
+  [PASS] Prefactor n_e0 sigma_T c / H0                                  computed 0.0020088941 | manuscript 0.002 | tol 5e-05
+  [PASS] LCDM future (Omega_m = 0.315): closed form 2/(3(1+sqrt(1-Om))) computed 0.00073277965 | manuscript 0.00073277965 | tol 1e-12
+  [PASS] LCDM future optical depth                                      computed 0.00073277965 | manuscript 0.000733 | tol 5e-06
+  [PASS] Einstein-de Sitter future optical depth                        computed 0.0013392627 | manuscript 0.00134 | tol 5e-06
+  [PASS] LCDM: fraction never scattered (%)                             computed 99.926749 | manuscript 99.93 | tol 0.005
+  [PASS] Steady state: tau = 1 after (years)                            computed 7.1895361 | manuscript 7.2 | tol 0.05
+  [PASS] Maximum comoving distance of a ray (billion light-years)       computed 16.604584 | manuscript 16.6 | tol 0.05
+  [PASS] LCDM past tau at z = 7.7, 1100, 1200, 1500                     computed 0.052456688 1.178542 3.2408588 22.732603 | manuscript 0.053 1.18 3.2 22.8 | tol 0.001 0.005 0.05 0.1
+  [PASS] LCDM: z where tau = 1                                          computed 1085.1484 | manuscript 1085 | tol 1
+  [PASS] EdS past tau at z = 7.7, 1100, 1200, 1500                      computed 0.030321381 0.74530244 2.0762335 14.954392 | manuscript 0.03 0.75 2.1 15 | tol 0.001 0.005 0.05 0.1
+  [PASS] EdS: z where tau = 1                                           computed 1126.9317 | manuscript 1127 | tol 1
+
+== S06  Free field R and nonradiating sources (Section 2.8, Table 5.6) ==
+  [PASS] t =  -60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  -20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  100: max|R|, max|rR|, shell energy                        computed 0.00500025 0.5 0.44311346 | manuscript 0.005 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  100: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] Two pulses, k = 1.0: |A - B|/|A| = 2|sin(k pi)|                computed 2.6954917e-16 | manuscript 2.4492936e-16 | tol 1e-12
+  [PASS] Two pulses, k = 1.5: |A - B|/|A| = 2|sin(k pi)|                computed 2 | manuscript 2 | tol 1e-12
+  [PASS] Two pulses, k = 2.0: |A - B|/|A| = 2|sin(k pi)|                computed 4.8727238e-16 | manuscript 4.8985872e-16 | tol 1e-12
+  [PASS] S = h'' + k^2 h: max |int S e^{ik eta}| over 150 modes         computed 8.4036615e-15 | manuscript 0 | tol 1e-10
+  [PASS] Fixed-profile pulse h: |int h e^{i eta}| at k = 1 (nonzero)    computed 0.31026065 | manuscript 0.3103 | tol 0.0001
+  [PASS] Two shells: (8 pi/3) int |f''|^2 du                            computed 543.39034 | manuscript 543.39034 | tol 5e-05
+  [PASS] Two shells: time-integrated flux at r = 2.25                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.00                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.75                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+
+== S07  Fresnel quartic, direct-interaction kernel, Lorentz and Fizeau (Sections 2.9-2.10) ==
+  [PASS] Table 5.7: W for eps = mu = 1 is (w^2 - k^2)^2                 computed 4.6935789e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: W for eps = lambda, mu = 1/lambda is lambda^3 (w^2 - k^2)^2 computed 4.3157011e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: uniaxial eps = diag(2,2,3) factorizes into two cones computed 8.5640384e-12 | manuscript 0 | tol 1e-09
+  [PASS] Biaxial eps = diag(2,3,5): W = 30w^4 - (16x^2+21y^2+25z^2)w^2 + A B computed 1.8633983e-12 | manuscript 0 | tol 1e-08
+  [PASS] Section P2: eps = mu = diag(2,2,3) gives W = 12(w^2 - (x^2+y^2)/6 - z^2/4)^2 computed 3.4922065e-13 | manuscript 0 | tol 1e-08
+  [PASS] Biaxial: (d,c) from the first two equations leave the third off by -6 computed -6 | manuscript -6 | tol 1e-12
+  [PASS] Table 5.9: eps = -1 gives W = -(k^2 + w^2)^2 < 0, no real wave computed -1.1615195 | manuscript -1.1615195 | tol 1e-09
+  [PASS] Table 5.5: J.D.J independent of the gauge (relative spread)    computed 4.3132409e-14 | manuscript 0 | tol 1e-06
+  [PASS] Table 5.5: J.D(2k).J / J.D(k).J (conserved currents)           computed 0.25 | manuscript 0.25 | tol 1e-09
+  [PASS] Table 5.5: kernel / (-Ja.Jb / k_mu k^mu), isotropic vacuum     computed 1 1 | manuscript 1 1 | tol 1e-06
+  [PASS] Static limit: J.D.J = rho_a rho_b/|k|^2                        computed 0.35144507 | manuscript 0.35144507 | tol 1e-10
+  [PASS] Isotropic, on shell: dim ker M = 3 (gauge + 2 polarizations)   computed 3 | manuscript 3 | tol 0
+  [PASS] Uniaxial, simple sheet: dim ker M = 2                          computed 2 | manuscript 2 | tol 0
+  [PASS] Uniaxial, optic axis (sheets meet): dim ker M = 3              computed 3 | manuscript 3 | tol 0
+  [PASS] Table 5.8: W(Lambda k)/W(k), beta = 0.6, isotropic             computed 1 | manuscript 1 | tol 1e-12
+  [PASS] Table 5.8: phase velocity in moving water, v = 0, 0.1, 0.3, 0.6 computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 2e-08
+  [PASS] Relativistic addition (c/n + v)/(1 + v/(n c))                  computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 1e-12
+  [PASS] Drag coefficient (small v) and Fresnel 1 - 1/n^2               computed 0.43689089 0.43721864 | manuscript 0.4372 0.4372 | tol 0.0006
+
+== S08  Cherenkov condition and matter cone (Section 2.11, Table 5.10) ==
+  [PASS] Ordinary sheet: limiting speed at 0, 30, 60, 90 deg            computed 0.70710678 0.70710678 0.70710678 0.70710678 | manuscript 0.7071 0.7071 0.7071 0.7071 | tol 0.0001
+  [PASS] Extraordinary sheet: numerical limiting speed                  computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.7071 0.6667 0.603 0.5774 | tol 0.0001
+  [PASS] Extraordinary sheet: ray surface 1/sqrt(3 sin^2 + 2 cos^2)     computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.70710678 0.66666667 0.60302269 0.57735027 | tol 1e-06
+  [PASS] Isotropic vacuum: limiting speed                               computed 1 | manuscript 1 | tol 1e-09
+  [PASS] Frank-Tamm: zero below and at threshold (beta = 0.6, 1/n)      computed -0 0 | manuscript 0 0 | tol 1e-15
+  [PASS] Frank-Tamm: linear in w above threshold (beta = 0.8)           computed 2 | manuscript 2 | tol 1e-12
+
+== S09  Light deflection in the effective medium (Section 2.12, Table 5.11) ==
+  [PASS] Deflection for gamma = -1, 0, 1 equals (1+gamma)/2 x 4GM/(c^2 b) computed 0 0.87559662 1.7511962 | manuscript 0 0.87559516 1.7511903 | tol 0.0005
+  [PASS] Table 5.11 values (arcsec)                                     computed 0 0.87559662 1.7511962 | manuscript 0 0.8758 1.7515 | tol 0.002
+  [PASS] Conformal factor only (gamma = -1): no deflection              computed 0 | manuscript 0 | tol 1e-12
+
+== S11  Axion and skewon parts (Section 2.14, Table 5.13) ==
+  [PASS] Real skewon: complex frequencies 0.98542 +- 0.09758i           computed 0.09757616 0.98542355 | manuscript 0.09758 0.98542 | tol 0.0001
+  [PASS] Real skewon: eps is not Hermitian (|eps - eps^H| > 0)          computed 1 | manuscript 1 | tol 0
+  [PASS] Imaginary skewon: frequencies 0.91287 and 1.11803              computed 0.91287093 1.118034 | manuscript 0.91287 1.11803 | tol 1e-05
+  [PASS] Imaginary skewon: Hermitian                                    computed 0 | manuscript 0 | tol 1e-15
+  [PASS] Constant axion: contribution to the wave operator              computed 0 | manuscript 0 | tol 1e-14
+  [PASS] Varying axion, k = 1: w = 1.048809, 0.948683                   computed 1.0488088 0.9486833 | manuscript 1.048809 0.948683 | tol 1e-06
+  [PASS] Varying axion, k = 0.05: imaginary branch w = 0.05i            computed 0 0.05 | manuscript 0 0.05 | tol 1e-12
+  [PASS] Rotation of polarization for Delta alpha = 0.6 rad             computed 0.3 | manuscript 0.3 | tol 0
+
+== S12  Cross force in Schwarzschild, static Copson-Linet kernel (Section 2.15, Table 5.15) ==
+  [FAIL] beta r^3/M, radial, r = 2.5M ... 50M (with Linet monopole)     computed 1.9999998 2.0000002 1.9999997 2.0000001 1.9999986 2.0000037 2.0002036 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [FAIL] beta r^3/M, transverse, r = 2.5M ... 50M (with Linet monopole) computed 1.9999488 1.9998926 1.9999333 1.997977 1.99798 2.1764385 2.6594911 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [FAIL] Without the monopole term: beta r^3/M -> 0 (radial)            computed 0.00020355607 | manuscript 0 | tol 1e-06
+  [FAIL] Without the monopole term: beta r^3/M -> 0 (transverse)        computed 0.65949107 | manuscript 0 | tol 1e-06
+  [PASS] alpha l / (F l) -> 1 (weight of the interaction energy)        computed 0.99999997 | manuscript 1 | tol 0.001
+  [PASS] Flat-space control: beta = 0                                   computed 3.6270907e-12 | manuscript 0 | tol 1e-09
+
+== S13  Gravitation of the nonlocal energy: estimates (Section 2.15, Table 5.14) ==
+  [PASS] Body of N equal charges: F_Fokker/F_Maxwell = 1 - 1/N          computed 0 0.5 0.999999 1 | manuscript 0 0.5 0.999999 1 | tol 1e-15
+  [PASS] Electron at the Earth's surface: Smith-Will force / weight = r_e/R computed 4.4230738e-22 | manuscript 4.4e-22 | tol 5e-24
+  [PASS] Electron on a neutron star (12 km)                             computed 2.3482836e-19 | manuscript 2.3e-19 | tol 5e-21
+  [PASS] Neutral matter, Earth's surface: coefficient of (2Z/A)         computed 2.4264094e-25 | manuscript 2.4e-25 | tol 5e-27
+  [PASS] Neutral matter, neutron star: coefficient of (2Z/A)            computed 1.2882212e-22 | manuscript 1.3e-22 | tol 5e-24
+  [PASS] Ti - Pt difference in the MICROSCOPE orbit (710 km)            computed 2.6100942e-26 | manuscript 2.5e-26 | tol 1.5e-27
+  [PASS] Reissner-Nordstrom length of the electron (m)                  computed 1.3806785e-36 | manuscript 1.4e-36 | tol 5e-38
+  [PASS] Sgr A* (4.3e6 Msun, 8.2 kpc): captured fraction                computed 4.2506206e-21 | manuscript 4.3e-21 | tol 1e-22
+  [PASS] M87* (6.5e9 Msun, 16.8 Mpc): captured fraction                 computed 2.3139357e-21 | manuscript 2.3e-21 | tol 1e-22
+
+== S14  Time refraction in the continuum (Section 2.12, Table 5.18) ==
+  [FAIL] k conserved, new frequency w2 = sqrt(k^2 + wp2^2)              computed 0.17630383 | manuscript 0.17629 | tol 1e-05
+  [PASS] Exact single-mode bound w1/w2 for k = 0.14520                  computed 0.89112285 | manuscript 0.891123 | tol 5e-07
+  [PASS] Exact carrier w0 = 2 pi/40: k and bound                        computed 0.14516891 0.89108928 | manuscript 0.145169 0.891089 | tol 5e-07
+  [PASS] Sudden switch: forward, backward, stationary, total            computed 0.89408641 0.0029635585 0.05627831 0.95332828 | manuscript 0.894086 0.002964 0.056278 0.953328 | tol 1e-06
+  [PASS] Wronskian: |a|^2 - |b|^2 = w1/w2                               computed 0.89112285 | manuscript 0.89112285 | tol 1e-15
+  [PASS] Ramp sigma = 0.01: U = fwd + bwd + stat, U >= w1/w2, Wronskian computed -1.0408341e-16 1 5.5596638e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 1: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 4.1633363e-17 1 9.7787334e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 5: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 2.7755576e-16 1 3.064482e-11 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 15: U = fwd + bwd + stat, U >= w1/w2, Wronskian   computed 1.6290138e-17 1 1.0301826e-10 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 150: U = fwd + bwd + stat, U >= w1/w2, Wronskian  computed -8.8067239e-30 1 1.0444372e-09 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Slow ramp: U -> w1/w2 (adiabatic limit)                        computed 0.89112285 | manuscript 0.89112285 | tol 1e-08
+  [PASS] Very fast ramp reproduces the sudden projection                computed 0.95332807 | manuscript 0.95332828 | tol 0.0001
+  [PASS] Two populations: K_rel/U0 at the switch                        computed 0.046671723 | manuscript 0.0467 | tol 5e-05
+  [PASS] Field + mean drift + relative motion = initial energy          computed 1 | manuscript 1 | tol 1e-14
+  [PASS] Two populations in time: effective energy stays 1 - K_rel      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Two populations in time: field + both populations stays 1      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Gaussian packet: fwd, bwd, stat, sudden, slow                  computed 0.89176757 0.0032112197 0.05665899 0.95163778 0.88855635 | manuscript 0.891768 0.003211 0.056659 0.951638 0.888556 | tol 1e-06
+  [PASS] Gaussian packet: relative motion holds 1 - 0.951638            computed 0.048362223 | manuscript 0.0484 | tol 5e-05
+  [PASS] Transmitted packet: fwd, bwd, stat, sudden, slow               computed 0.89178633 0.0032099668 0.056652304 0.9516486 0.88857636 | manuscript 0.891786 0.00321 0.056652 0.951649 0.888576 | tol 1e-06
+
+==== 181 checks, 175 passed, 6 failed (42 s) ====
+  FAILED: LCDM, transparent past: M = w = f/(2-f)
+  FAILED: beta r^3/M, radial, r = 2.5M ... 50M (with Linet monopole)
+  FAILED: beta r^3/M, transverse, r = 2.5M ... 50M (with Linet monopole)
+  FAILED: Without the monopole term: beta r^3/M -> 0 (radial)
+  FAILED: Without the monopole term: beta r^3/M -> 0 (transverse)
+  FAILED: k conserved, new frequency w2 = sqrt(k^2 + wp2^2)
+
+== S01  Fokker action basics (Sections 2.2, 2.5, 2.6) ==
+  [PASS] Coulomb: int delta((ta-tb)^2-r^2) dtb = 1/r                    computed 1 | manuscript 1 | tol 1e-06
+  [PASS] Schott: work of the reaction (C A^2 w^3)                       computed -0.14269908 | manuscript -0.1427 | tol 5e-05
+  [PASS] Schott: radiated energy                                        computed 0.64269908 | manuscript 0.6427 | tol 5e-05
+  [PASS] Schott: boundary term = radiated + work                        computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Schott: boundary term value                                    computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Transversality identity on the cone (max error, 200 draws)     computed 2.1868857e-15 | manuscript 0 | tol 1e-12
+  [PASS] Off-cone identity with -(k.k)/|k|^2 rho rho* (max error)       computed 2.542115e-13 | manuscript 0 | tol 1e-10
+  [PASS] Fraction of transactions within +-10 deg of the perpendicular  computed 25.78542 | manuscript 26 | tol 0.5
+  [PASS] Fraction within +-45 deg                                       computed 88.388348 | manuscript 88 | tol 0.5
+  [PASS] Fraction exactly along the force axis (measure of theta=0)     computed 9.375e-38 | manuscript 0 | tol 1e-20
+
+== S02  Incomplete coverage and the Narlikar weight (Section 2.7, Table 5.16) ==
+  [PASS] Weight w for f = 1/2, p = 0                                    computed 0.33333333 | manuscript 0.33333333 | tol 1e-15
+  [PASS] Static cover with transmission T = 1, 0.5, 0.1, 1e-3 keeps w   computed 0.33333333 0.33333333 0.33333333 0.33333333 | manuscript 0.33333333 0.33333333 0.33333333 0.33333333 | tol 1e-12
+  [PASS] Opaque-cover limits for T_p/T_f = 1/2, 1, 2                    computed 0 0.33333328 0.59999998 | manuscript 0 0.33333333 0.6 | tol 1e-06
+  [PASS] Rejected reading w(1-a)+a for a = 1/2 (vs correct 1/3)         computed 0.66666667 | manuscript 0.66666667 | tol 1e-15
+  [PASS] w = 1 for f = 1 and any p < 1                                  computed 1 1 1 | manuscript 1 1 1 | tol 1e-15
+  [PASS] Cap integrals equal the analytic expressions                   computed 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | manuscript 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | tol 1e-12
+  [PASS] 30 deg cap: Mxx, Mzz                                           computed 0.094050592 0.01286071 | manuscript 0.0940506 0.0128607 | tol 5e-08
+  [PASS] 60 deg cap: Mxx, Mzz                                           computed 0.296875 0.15625 | manuscript 0.296875 0.15625 | tol 1e-09
+  [PASS] Hemisphere: Mxx = Mzz = 1/2                                    computed 0.5 0.5 | manuscript 0.5 0.5 | tol 1e-12
+  [PASS] Complete coverage: M = 1                                       computed 1 1 | manuscript 1 1 | tol 1e-12
+  [PASS] LCDM, transparent past (f = 7.33e-4): M = w = f/(2-f)          computed 0.00036663437 | manuscript 0.000367 | tol 5e-07
+  [PASS] LCDM, opaque past (tau_past = 22.8): w                         computed -1 | manuscript -1 | tol 1e-09
+
+== S03  Mirrors: perfect, lossless and silver (Section 2.7, Tables 5.2-5.4) ==
+  [PASS] Perfect mirror 10 nm: integral of p f = closed form            computed 1.9905457 0.018876518 | manuscript 1.9905457 0.018876518 | tol 1e-11
+  [PASS] Perfect mirror 10 nm: Table 5.2 values                         computed 1.9905457 0.018876518 | manuscript 1.99055 0.01888 | tol 6e-06
+  [PASS] Perfect mirror 100 nm: integral of p f = closed form           computed 1.3219647 1.1310013 | manuscript 1.3219647 1.1310013 | tol 1e-11
+  [PASS] Perfect mirror 100 nm: Table 5.2 values                        computed 1.3219647 1.1310013 | manuscript 1.32196 1.131 | tol 6e-06
+  [PASS] Perfect mirror 250 nm: integral of p f = closed form           computed 0.99873208 0.80686582 | manuscript 0.99873208 0.80686582 | tol 1e-11
+  [PASS] Perfect mirror 250 nm: Table 5.2 values                        computed 0.99873208 0.80686582 | manuscript 0.99873 0.80687 | tol 6e-06
+  [PASS] eps=-1e8, 30 nm: escaping power perp, par (Table 5.2)          computed 1.9162093 0.16323429 | manuscript 1.91621 0.16323 | tol 6e-06
+         (info) 30 nm: escaping + surface mode - perfect mirror = 4.37e-04
+  [PASS] eps=-1e8, 100 nm: escaping power perp, par (Table 5.2)         computed 1.3205742 1.1311501 | manuscript 1.32057 1.13115 | tol 6e-06
+         (info) 100 nm: escaping + surface mode - perfect mirror = 2.25e-05
+  [PASS] eps=-1e8, 250 nm: escaping power perp, par (Table 5.2)         computed 0.99733414 0.80686437 | manuscript 0.99733 0.80686 | tol 6e-06
+         (info) 250 nm: escaping + surface mode - perfect mirror = 1.41e-05
+  [PASS] eps=-1e8, 500 nm: escaping power perp, par (Table 5.2)         computed 1.0108944 0.97665224 | manuscript 1.01089 0.97665 | tol 6e-06
+         (info) 500 nm: escaping + surface mode - perfect mirror = 1.36e-06
+  [PASS] Surface-mode residue at 100 nm (eps = -1e8)                    computed 0.0014130638 | manuscript 0.00141 | tol 5e-06
+  [PASS] 100 nm: perfect mirror - escaping power = surface mode (rel.)  computed 0.98407601 | manuscript 1 | tol 0.02
+  [PASS] Lossy quadrature -> residue, relative loss 0.0001              computed 0.0014132033 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] Lossy quadrature -> residue, relative loss 1e-06               computed 0.0014130652 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] eps = -100, 100 nm: escaping part and total                    computed 0.41991186 1.3371192 | manuscript 0.42 1.337 | tol 0.005
+  [PASS] eps = -100, lossy quadrature (1e-6) -> residue                 computed 0.9172071 | manuscript 0.91720732 | tol 1e-06
+  [PASS] Table 5.4,   5 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 15.123977 0.78262402 14.341353 5.5414762 0.2380306 5.3034456 8.735643 | manuscript 15.12 0.78 14.34 5.54 0.24 5.3 8.74 | tol 0.005000001
+  [PASS] Energy closure at   5 nm (escape + abs.prop - s<1)             computed 1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  11 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 5.7118212 0.72061479 4.9912064 1.1006424 0.3082602 0.79238221 2.637702 | manuscript 5.71 0.72 4.99 1.1 0.31 0.79 2.64 | tol 0.005000001
+  [PASS] Energy closure at  11 nm (escape + abs.prop - s<1)             computed 3.3306691e-16 -5.5511151e-17 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  20 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 4.3520415 0.62568986 3.7263516 0.7804648 0.4277485 0.3527163 1.9709904 | manuscript 4.35 0.63 3.73 0.78 0.43 0.35 1.97 | tol 0.005000001
+  [PASS] Energy closure at  20 nm (escape + abs.prop - s<1)             computed -1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  50 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 2.7465091 0.32337899 2.4231301 1.0590177 0.87741885 0.18159883 1.6215148 | manuscript 2.75 0.32 2.42 1.06 0.88 0.18 1.62 | tol 0.005000001
+  [PASS] Energy closure at  50 nm (escape + abs.prop - s<1)             computed -1.110223e-16 -1.110223e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 100 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.3325967 0.048012988 1.2845837 1.4400623 1.3478681 0.092194196 1.4042404 | manuscript 1.33 0.05 1.28 1.44 1.35 0.09 1.4 | tol 0.005000001
+  [PASS] Energy closure at 100 nm (escape + abs.prop - s<1)             computed 0 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 213 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.95976941 0.64425079 0.31551862 0.79084867 0.76883973 0.022008946 0.84715559 | manuscript 0.96 0.64 0.32 0.79 0.77 0.02 0.85 | tol 0.005000001
+  [PASS] Energy closure at 213 nm (escape + abs.prop - s<1)             computed 2.220446e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 322 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.0099804 0.92668504 0.083295363 1.1452299 1.1395443 0.0056855565 1.1001467 | manuscript 1.01 0.93 0.08 1.15 1.14 0.01 1.1 | tol 0.005000001
+  [PASS] Energy closure at 322 nm (escape + abs.prop - s<1)             computed 0 -2.220446e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 426 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.99542167 0.97136105 0.024060621 0.88944115 0.88784548 0.0015956745 0.92476799 | manuscript 1 0.97 0.02 0.89 0.89 0.002 0.92 | tol 0.005000001
+  [PASS] Energy closure at 426 nm (escape + abs.prop - s<1)             computed -3.3306691e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Note to Table 5.4: % evanescent / absorbed at 11, 20, 50, 100 nm computed 87.3838 87.613067 85.623072 85.923974 88.225818 88.702617 96.397035 97.379729 | manuscript 87.4 87.6 85.6 85.9 88.2 88.7 96.4 97.4 | tol 0.05
+  [PASS] 100 nm: propagating sector 0.0480, of which 0.0131 enters the metal computed 0.048012988 0.013095343 | manuscript 0.048 0.0131 | tol 5e-05
+  [PASS] Table 5.3, 213 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.1178963 1.1513392 | manuscript 1.118 1.151 | tol 0.0005
+  [PASS] Table 5.3, 322 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.93536512 0.92070334 | manuscript 0.935 0.921 | tol 0.0005
+  [PASS] Table 5.3, 426 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0547523 1.0691751 | manuscript 1.055 1.069 | tol 0.0005
+  [PASS] Table 5.3, 531 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.95988994 0.95049695 | manuscript 0.96 0.95 | tol 0.0005
+  [PASS] Table 5.3, 636 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0362072 1.045534 | manuscript 1.036 1.046 | tol 0.0005
+  [PASS] Continuous extrema of tau/tau0 (nm)                            computed 214.51683 322.94135 427.79112 531.42952 634.49991 | manuscript 214.5 322.9 427.8 531.4 634.5 | tol 0.06
+  [PASS] q = 0.75: tau/tau0 at 20, 11, 5 nm                             computed 0.57862241 0.44877734 0.14702137 | manuscript 0.579 0.449 0.147 | tol 0.0005
+
+== S04  Fit to Drexhage's data (Section 2.7, Tables 5.17, 5.21) ==
+  [PASS] Table 5.21 has 96 points with increasing distance              computed 96 1 | manuscript 96 1 | tol 0
+  [PASS] Printed fit column: rms residual / mean (%)                    computed 2.3003129 | manuscript 2.3 | tol 0.005
+  [PASS] Mean measured lifetime (us)                                    computed 777.56875 | manuscript 777.6 | tol 0.05
+  [PASS] Two points nearest the metal: share of squared residuals (%)   computed 37.426623 | manuscript 37 | tol 0.5
+  [PASS] Random orientation: tau0 (us), q                               computed 635.28924 0.75580008 | manuscript 635.289 0.7558 | tol 0.005 2e-05
+  [PASS] Random orientation: formal errors of tau0, q                   computed 2.804271 0.0099113824 | manuscript 2.8 0.0099 | tol 0.02 0.0002
+  [PASS] Random orientation: rms residual (us) and % of mean            computed 17.890174 2.3007835 | manuscript 17.89 2.3008 | tol 0.01 0.0002
+  [PASS] Lag-one correlation of neighbouring residuals                  computed 0.78873924 | manuscript 0.79 | tol 0.005
+  [PASS] Parallel dipoles only: tau0, q, rms %                          computed 759.17212 0.57703773 5.9907123 | manuscript 759.17 0.577 5.99 | tol 0.05 0.0005 0.01
+  [PASS] Perpendicular dipoles only: tau0, q, rms %                     computed 565.44517 0.42759588 14.280675 | manuscript 565.45 0.4276 14.28 | tol 0.05 0.0005 0.01
+  [PASS] Free perpendicular fraction: tau0, q, F                        computed 624.23833 0.76465333 0.35976449 | manuscript 624.24 0.76465 0.35976 | tol 0.05 0.0001 0.0001
+  [PASS] Free fraction: standard error of F and (F - 1/3)/se            computed 0.011391693 2.320213 | manuscript 0.0114 2.32 | tol 0.0002 0.01
+  [PASS] Free fraction: rms %                                           computed 2.2391183 | manuscript 2.2391 | tol 0.0005
+  [PASS] Without the two points below 13 nm: F, its error, rms %        computed 0.33810882 0.010197055 1.8052255 | manuscript 0.33811 0.0102 1.8052 | tol 0.0001 0.0002 0.0005
+  [PASS] Single interface, random orientation: rms %                    computed 12.387279 | manuscript 12.387 | tol 0.005
+  [PASS] Single interface, free fraction: F and q at the bound 1        computed 0.061458501 1 | manuscript 0.0615 1 | tol 0.0005 1e-06
+  [PASS] Single interface, free fraction: rms %                         computed 4.2817122 | manuscript 4.28 | tol 0.01
+  [PASS] 100 nm: inverse mean rate and integrated lifetime (us)         computed 521.59519 626.8322 | manuscript 521.6 626.8 | tol 0.05
+  [PASS] Two-interface components at 100 nm (M_perp, M_par)             computed 0.47989939 1.6914376 | manuscript 0.48 1.69 | tol 0.005
+
+== S05  Thomson optical depths (Section 2.8, Table 5.1) ==
+  [PASS] Prefactor n_e0 sigma_T c / H0                                  computed 0.0020088941 | manuscript 0.002 | tol 5e-05
+  [PASS] LCDM future (Omega_m = 0.315): closed form 2/(3(1+sqrt(1-Om))) computed 0.00073277965 | manuscript 0.00073277965 | tol 1e-12
+  [PASS] LCDM future optical depth                                      computed 0.00073277965 | manuscript 0.000733 | tol 5e-06
+  [PASS] Einstein-de Sitter future optical depth                        computed 0.0013392627 | manuscript 0.00134 | tol 5e-06
+  [PASS] LCDM: fraction never scattered (%)                             computed 99.926749 | manuscript 99.93 | tol 0.005
+  [PASS] Steady state: tau = 1 after (years)                            computed 7.1895361 | manuscript 7.2 | tol 0.05
+  [PASS] Maximum comoving distance of a ray (billion light-years)       computed 16.604584 | manuscript 16.6 | tol 0.05
+  [PASS] LCDM past tau at z = 7.7, 1100, 1200, 1500                     computed 0.052456688 1.178542 3.2408588 22.732603 | manuscript 0.053 1.18 3.2 22.8 | tol 0.001 0.005 0.05 0.1
+  [PASS] LCDM: z where tau = 1                                          computed 1085.1484 | manuscript 1085 | tol 1
+  [PASS] EdS past tau at z = 7.7, 1100, 1200, 1500                      computed 0.030321381 0.74530244 2.0762335 14.954392 | manuscript 0.03 0.75 2.1 15 | tol 0.001 0.005 0.05 0.1
+  [PASS] EdS: z where tau = 1                                           computed 1126.9317 | manuscript 1127 | tol 1
+
+== S06  Free field R and nonradiating sources (Section 2.8, Table 5.6) ==
+  [PASS] t =  -60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  -20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  100: max|R|, max|rR|, shell energy                        computed 0.00500025 0.5 0.44311346 | manuscript 0.005 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  100: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] Two pulses, k = 1.0: |A - B|/|A| = 2|sin(k pi)|                computed 2.6954917e-16 | manuscript 2.4492936e-16 | tol 1e-12
+  [PASS] Two pulses, k = 1.5: |A - B|/|A| = 2|sin(k pi)|                computed 2 | manuscript 2 | tol 1e-12
+  [PASS] Two pulses, k = 2.0: |A - B|/|A| = 2|sin(k pi)|                computed 4.8727238e-16 | manuscript 4.8985872e-16 | tol 1e-12
+  [PASS] S = h'' + k^2 h: max |int S e^{ik eta}| over 150 modes         computed 8.4036615e-15 | manuscript 0 | tol 1e-10
+  [PASS] Fixed-profile pulse h: |int h e^{i eta}| at k = 1 (nonzero)    computed 0.31026065 | manuscript 0.3103 | tol 0.0001
+  [PASS] Two shells: (8 pi/3) int |f''|^2 du                            computed 543.39034 | manuscript 543.39034 | tol 5e-05
+  [PASS] Two shells: time-integrated flux at r = 2.25                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.00                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.75                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+
+== S07  Fresnel quartic, direct-interaction kernel, Lorentz and Fizeau (Sections 2.9-2.10) ==
+  [PASS] Table 5.7: W for eps = mu = 1 is (w^2 - k^2)^2                 computed 4.6935789e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: W for eps = lambda, mu = 1/lambda is lambda^3 (w^2 - k^2)^2 computed 4.3157011e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: uniaxial eps = diag(2,2,3) factorizes into two cones computed 8.5640384e-12 | manuscript 0 | tol 1e-09
+  [PASS] Biaxial eps = diag(2,3,5): W = 30w^4 - (16x^2+21y^2+25z^2)w^2 + A B computed 1.8633983e-12 | manuscript 0 | tol 1e-08
+  [PASS] Section P2: eps = mu = diag(2,2,3) gives W = 12(w^2 - (x^2+y^2)/6 - z^2/4)^2 computed 3.4922065e-13 | manuscript 0 | tol 1e-08
+  [PASS] Biaxial: (d,c) from the first two equations leave the third off by -6 computed -6 | manuscript -6 | tol 1e-12
+  [PASS] Table 5.9: eps = -1 gives W = -(k^2 + w^2)^2 < 0, no real wave computed -1.1615195 | manuscript -1.1615195 | tol 1e-09
+  [PASS] Table 5.5: J.D.J independent of the gauge (relative spread)    computed 4.3132409e-14 | manuscript 0 | tol 1e-06
+  [PASS] Table 5.5: J.D(2k).J / J.D(k).J (conserved currents)           computed 0.25 | manuscript 0.25 | tol 1e-09
+  [PASS] Table 5.5: kernel / (-Ja.Jb / k_mu k^mu), isotropic vacuum     computed 1 1 | manuscript 1 1 | tol 1e-06
+  [PASS] Static limit: J.D.J = rho_a rho_b/|k|^2                        computed 0.35144507 | manuscript 0.35144507 | tol 1e-10
+  [PASS] Isotropic, on shell: dim ker M = 3 (gauge + 2 polarizations)   computed 3 | manuscript 3 | tol 0
+  [PASS] Uniaxial, simple sheet: dim ker M = 2                          computed 2 | manuscript 2 | tol 0
+  [PASS] Uniaxial, optic axis (sheets meet): dim ker M = 3              computed 3 | manuscript 3 | tol 0
+  [PASS] Table 5.8: W(Lambda k)/W(k), beta = 0.6, isotropic             computed 1 | manuscript 1 | tol 1e-12
+  [PASS] Table 5.8: phase velocity in moving water, v = 0, 0.1, 0.3, 0.6 computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 2e-08
+  [PASS] Relativistic addition (c/n + v)/(1 + v/(n c))                  computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 1e-12
+  [PASS] Drag coefficient (small v) and Fresnel 1 - 1/n^2               computed 0.43689089 0.43721864 | manuscript 0.4372 0.4372 | tol 0.0006
+
+== S08  Cherenkov condition and matter cone (Section 2.11, Table 5.10) ==
+  [PASS] Ordinary sheet: limiting speed at 0, 30, 60, 90 deg            computed 0.70710678 0.70710678 0.70710678 0.70710678 | manuscript 0.7071 0.7071 0.7071 0.7071 | tol 0.0001
+  [PASS] Extraordinary sheet: numerical limiting speed                  computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.7071 0.6667 0.603 0.5774 | tol 0.0001
+  [PASS] Extraordinary sheet: ray surface 1/sqrt(3 sin^2 + 2 cos^2)     computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.70710678 0.66666667 0.60302269 0.57735027 | tol 1e-06
+  [PASS] Isotropic vacuum: limiting speed                               computed 1 | manuscript 1 | tol 1e-09
+  [PASS] Frank-Tamm: zero below and at threshold (beta = 0.6, 1/n)      computed -0 0 | manuscript 0 0 | tol 1e-15
+  [PASS] Frank-Tamm: linear in w above threshold (beta = 0.8)           computed 2 | manuscript 2 | tol 1e-12
+
+== S09  Light deflection in the effective medium (Section 2.12, Table 5.11) ==
+  [PASS] Deflection for gamma = -1, 0, 1 equals (1+gamma)/2 x 4GM/(c^2 b) computed 0 0.87559662 1.7511962 | manuscript 0 0.87559516 1.7511903 | tol 0.0005
+  [PASS] Table 5.11 values (arcsec)                                     computed 0 0.87559662 1.7511962 | manuscript 0 0.8758 1.7515 | tol 0.002
+  [PASS] Conformal factor only (gamma = -1): no deflection              computed 0 | manuscript 0 | tol 1e-12
+
+== S10  Tails of the Green function in Schwarzschild (Section 2.13, Table 5.12) ==
+         (info) l = 1: |psi| at t = 200, 800, 1600: 1.91e-03 2.85e-08 6.87e-10; peak 0.912
+         (info) l = 1: exponent fitted against t: -5.43 (manuscript -5.19; depends on the time origin)
+  [FAIL] s10_regge_wheeler_tails stopped with an error: matrix cannot be indexed with {
+
+== S11  Axion and skewon parts (Section 2.14, Table 5.13) ==
+  [PASS] Real skewon: complex frequencies 0.98542 +- 0.09758i           computed 0.09757616 0.98542355 | manuscript 0.09758 0.98542 | tol 0.0001
+  [PASS] Real skewon: eps is not Hermitian (|eps - eps^H| > 0)          computed 1 | manuscript 1 | tol 0
+  [PASS] Imaginary skewon: frequencies 0.91287 and 1.11803              computed 0.91287093 1.118034 | manuscript 0.91287 1.11803 | tol 1e-05
+  [PASS] Imaginary skewon: Hermitian                                    computed 0 | manuscript 0 | tol 1e-15
+  [PASS] Constant axion: contribution to the wave operator              computed 0 | manuscript 0 | tol 1e-14
+  [PASS] Varying axion, k = 1: w = 1.048809, 0.948683                   computed 1.0488088 0.9486833 | manuscript 1.048809 0.948683 | tol 1e-06
+  [PASS] Varying axion, k = 0.05: imaginary branch w = 0.05i            computed 0 0.05 | manuscript 0 0.05 | tol 1e-12
+  [PASS] Rotation of polarization for Delta alpha = 0.6 rad             computed 0.3 | manuscript 0.3 | tol 0
+
+== S12  Cross force in Schwarzschild, static Copson-Linet kernel (Section 2.15, Table 5.15) ==
+  [PASS] beta r^3/M, radial, r = 2.5M ... 50M (with Linet monopole)     computed 1.9999996 2.0000002 1.9999999 2 2.0000001 2 1.9999997 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] beta r^3/M, transverse, r = 2.5M ... 50M (with Linet monopole) computed 2 2 2 2 2 2 2 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (radial)            computed 3.7710487e-07 | manuscript 0 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (transverse)        computed 2.6852074e-10 | manuscript 0 | tol 1e-06
+  [PASS] alpha l / (F l) -> 1 (weight of the interaction energy)        computed 0.99999997 | manuscript 1 | tol 0.001
+  [PASS] Flat-space control: beta = 0                                   computed 3.6270907e-12 | manuscript 0 | tol 1e-09
+
+== S13  Gravitation of the nonlocal energy: estimates (Section 2.15, Table 5.14) ==
+  [PASS] Body of N equal charges: F_Fokker/F_Maxwell = 1 - 1/N          computed 0 0.5 0.999999 1 | manuscript 0 0.5 0.999999 1 | tol 1e-15
+  [PASS] Electron at the Earth's surface: Smith-Will force / weight = r_e/R computed 4.4230738e-22 | manuscript 4.4e-22 | tol 5e-24
+  [PASS] Electron on a neutron star (12 km)                             computed 2.3482836e-19 | manuscript 2.3e-19 | tol 5e-21
+  [PASS] Neutral matter, Earth's surface: coefficient of (2Z/A)         computed 2.4264094e-25 | manuscript 2.4e-25 | tol 5e-27
+  [PASS] Neutral matter, neutron star: coefficient of (2Z/A)            computed 1.2882212e-22 | manuscript 1.3e-22 | tol 5e-24
+  [PASS] Ti - Pt difference in the MICROSCOPE orbit (710 km)            computed 2.6100942e-26 | manuscript 2.5e-26 | tol 1.5e-27
+  [PASS] Reissner-Nordstrom length of the electron (m)                  computed 1.3806785e-36 | manuscript 1.4e-36 | tol 5e-38
+  [PASS] Sgr A* (4.3e6 Msun, 8.2 kpc): captured fraction                computed 4.2506206e-21 | manuscript 4.3e-21 | tol 1e-22
+  [PASS] M87* (6.5e9 Msun, 16.8 Mpc): captured fraction                 computed 2.3139357e-21 | manuscript 2.3e-21 | tol 1e-22
+
+== S14  Time refraction in the continuum (Section 2.12, Table 5.18) ==
+  [PASS] New frequency sqrt(k^2 + wp2^2) for the measured k = 0.14518   computed 0.17628736 | manuscript 0.17629 | tol 5e-06
+  [PASS] Exact single-mode bound w1/w2 for k = 0.14520                  computed 0.89112285 | manuscript 0.891123 | tol 5e-07
+  [PASS] Exact carrier w0 = 2 pi/40: k and bound                        computed 0.14516891 0.89108928 | manuscript 0.145169 0.891089 | tol 5e-07
+  [PASS] Sudden switch: forward, backward, stationary, total            computed 0.89408641 0.0029635585 0.05627831 0.95332828 | manuscript 0.894086 0.002964 0.056278 0.953328 | tol 1e-06
+  [PASS] Wronskian: |a|^2 - |b|^2 = w1/w2                               computed 0.89112285 | manuscript 0.89112285 | tol 1e-15
+  [PASS] Ramp sigma = 0.01: U = fwd + bwd + stat, U >= w1/w2, Wronskian computed -1.0408341e-16 1 5.5596638e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 1: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 4.1633363e-17 1 9.7787334e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 5: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 2.7755576e-16 1 3.064482e-11 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 15: U = fwd + bwd + stat, U >= w1/w2, Wronskian   computed 1.6290138e-17 1 1.0301826e-10 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 150: U = fwd + bwd + stat, U >= w1/w2, Wronskian  computed -8.8067239e-30 1 1.0444372e-09 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Slow ramp: U -> w1/w2 (adiabatic limit)                        computed 0.89112285 | manuscript 0.89112285 | tol 1e-08
+  [PASS] Very fast ramp reproduces the sudden projection                computed 0.95332807 | manuscript 0.95332828 | tol 0.0001
+  [PASS] Two populations: K_rel/U0 at the switch                        computed 0.046671723 | manuscript 0.0467 | tol 5e-05
+  [PASS] Field + mean drift + relative motion = initial energy          computed 1 | manuscript 1 | tol 1e-14
+  [PASS] Two populations in time: effective energy stays 1 - K_rel      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Two populations in time: field + both populations stays 1      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Gaussian packet: fwd, bwd, stat, sudden, slow                  computed 0.89176757 0.0032112197 0.05665899 0.95163778 0.88855635 | manuscript 0.891768 0.003211 0.056659 0.951638 0.888556 | tol 1e-06
+  [PASS] Gaussian packet: relative motion holds 1 - 0.951638            computed 0.048362223 | manuscript 0.0484 | tol 5e-05
+  [PASS] Transmitted packet: fwd, bwd, stat, sudden, slow               computed 0.89178633 0.0032099668 0.056652304 0.9516486 0.88857636 | manuscript 0.891786 0.00321 0.056652 0.951649 0.888576 | tol 1e-06
+
+== S15  Charge sheets: time refraction by direct action (Section 2.12, Table 5.18) ==
+         (info) h = 1.00: sudden 0.9515903, gradual (+300) 0.8890969, gradual (+600) 0.8888832
+         (info) h = 0.50: sudden 0.9516275, gradual (+300) 0.8888696, gradual (+600) 0.8886539
+         (info) h = 0.25: sudden 0.9516373, gradual (+300) 0.8888133, gradual (+600) 0.8885967
+  [PASS] Step 1, sudden switch: U_after/U_before, work, balance         computed 0.95159033 -0.04814113 -0.00026854033 | manuscript 0.9516 -0.0481 -0.0003 | tol 5e-05 5e-05 5e-05
+  [PASS] Step 1, gradual, read 300 after: U, work, balance              computed 0.88909693 -0.11070201 -0.00020105447 | manuscript 0.8891 -0.1107 -0.0002 | tol 5e-05 5e-05 5e-05
+  [PASS] Step 1, gradual, read 600 after: U, work                       computed 0.8888832 -0.11091524 | manuscript 0.8889 -0.1109 | tol 5e-05 5e-05
+  [PASS] Gradual: residual falls by ~4 when the step is halved          computed 3.9781351 3.9944398 | manuscript 3.98 3.98 | tol 0.02 0.02
+  [PASS] Extrapolated sudden switch vs probe packet with entrance transmission computed 0.95164142 | manuscript 0.951649 | tol 1e-05
+  [PASS] Extrapolated gradual switch (read 600 after) vs probe packet   computed 0.88857789 | manuscript 0.888576 | tol 3e-06
+  [PASS] Literal retarded sum versus recursion (max difference)         computed 3.3306691e-16 | manuscript 0 | tol 1e-12
+
+==== 189 checks, 188 passed, 1 failed (48 s) ====
+  FAILED: s10_regge_wheeler_tails (error)
+
+== S01  Fokker action basics (Sections 2.2, 2.5, 2.6) ==
+  [PASS] Coulomb: int delta((ta-tb)^2-r^2) dtb = 1/r                    computed 1 | manuscript 1 | tol 1e-06
+  [PASS] Schott: work of the reaction (C A^2 w^3)                       computed -0.14269908 | manuscript -0.1427 | tol 5e-05
+  [PASS] Schott: radiated energy                                        computed 0.64269908 | manuscript 0.6427 | tol 5e-05
+  [PASS] Schott: boundary term = radiated + work                        computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Schott: boundary term value                                    computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Transversality identity on the cone (max error, 200 draws)     computed 2.1868857e-15 | manuscript 0 | tol 1e-12
+  [PASS] Off-cone identity with -(k.k)/|k|^2 rho rho* (max error)       computed 2.542115e-13 | manuscript 0 | tol 1e-10
+  [PASS] Fraction of transactions within +-10 deg of the perpendicular  computed 25.78542 | manuscript 26 | tol 0.5
+  [PASS] Fraction within +-45 deg                                       computed 88.388348 | manuscript 88 | tol 0.5
+  [PASS] Fraction exactly along the force axis (measure of theta=0)     computed 9.375e-38 | manuscript 0 | tol 1e-20
+
+== S02  Incomplete coverage and the Narlikar weight (Section 2.7, Table 5.16) ==
+  [PASS] Weight w for f = 1/2, p = 0                                    computed 0.33333333 | manuscript 0.33333333 | tol 1e-15
+  [PASS] Static cover with transmission T = 1, 0.5, 0.1, 1e-3 keeps w   computed 0.33333333 0.33333333 0.33333333 0.33333333 | manuscript 0.33333333 0.33333333 0.33333333 0.33333333 | tol 1e-12
+  [PASS] Opaque-cover limits for T_p/T_f = 1/2, 1, 2                    computed 0 0.33333328 0.59999998 | manuscript 0 0.33333333 0.6 | tol 1e-06
+  [PASS] Rejected reading w(1-a)+a for a = 1/2 (vs correct 1/3)         computed 0.66666667 | manuscript 0.66666667 | tol 1e-15
+  [PASS] w = 1 for f = 1 and any p < 1                                  computed 1 1 1 | manuscript 1 1 1 | tol 1e-15
+  [PASS] Cap integrals equal the analytic expressions                   computed 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | manuscript 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | tol 1e-12
+  [PASS] 30 deg cap: Mxx, Mzz                                           computed 0.094050592 0.01286071 | manuscript 0.0940506 0.0128607 | tol 5e-08
+  [PASS] 60 deg cap: Mxx, Mzz                                           computed 0.296875 0.15625 | manuscript 0.296875 0.15625 | tol 1e-09
+  [PASS] Hemisphere: Mxx = Mzz = 1/2                                    computed 0.5 0.5 | manuscript 0.5 0.5 | tol 1e-12
+  [PASS] Complete coverage: M = 1                                       computed 1 1 | manuscript 1 1 | tol 1e-12
+  [PASS] LCDM, transparent past (f = 7.33e-4): M = w = f/(2-f)          computed 0.00036663437 | manuscript 0.000367 | tol 5e-07
+  [PASS] LCDM, opaque past (tau_past = 22.8): w                         computed -1 | manuscript -1 | tol 1e-09
+
+== S03  Mirrors: perfect, lossless and silver (Section 2.7, Tables 5.2-5.4) ==
+  [PASS] Perfect mirror 10 nm: integral of p f = closed form            computed 1.9905457 0.018876518 | manuscript 1.9905457 0.018876518 | tol 1e-11
+  [PASS] Perfect mirror 10 nm: Table 5.2 values                         computed 1.9905457 0.018876518 | manuscript 1.99055 0.01888 | tol 6e-06
+  [PASS] Perfect mirror 100 nm: integral of p f = closed form           computed 1.3219647 1.1310013 | manuscript 1.3219647 1.1310013 | tol 1e-11
+  [PASS] Perfect mirror 100 nm: Table 5.2 values                        computed 1.3219647 1.1310013 | manuscript 1.32196 1.131 | tol 6e-06
+  [PASS] Perfect mirror 250 nm: integral of p f = closed form           computed 0.99873208 0.80686582 | manuscript 0.99873208 0.80686582 | tol 1e-11
+  [PASS] Perfect mirror 250 nm: Table 5.2 values                        computed 0.99873208 0.80686582 | manuscript 0.99873 0.80687 | tol 6e-06
+  [PASS] eps=-1e8, 30 nm: escaping power perp, par (Table 5.2)          computed 1.9162093 0.16323429 | manuscript 1.91621 0.16323 | tol 6e-06
+         (info) 30 nm: escaping + surface mode - perfect mirror = 4.37e-04
+  [PASS] eps=-1e8, 100 nm: escaping power perp, par (Table 5.2)         computed 1.3205742 1.1311501 | manuscript 1.32057 1.13115 | tol 6e-06
+         (info) 100 nm: escaping + surface mode - perfect mirror = 2.25e-05
+  [PASS] eps=-1e8, 250 nm: escaping power perp, par (Table 5.2)         computed 0.99733414 0.80686437 | manuscript 0.99733 0.80686 | tol 6e-06
+         (info) 250 nm: escaping + surface mode - perfect mirror = 1.41e-05
+  [PASS] eps=-1e8, 500 nm: escaping power perp, par (Table 5.2)         computed 1.0108944 0.97665224 | manuscript 1.01089 0.97665 | tol 6e-06
+         (info) 500 nm: escaping + surface mode - perfect mirror = 1.36e-06
+  [PASS] Surface-mode residue at 100 nm (eps = -1e8)                    computed 0.0014130638 | manuscript 0.00141 | tol 5e-06
+  [PASS] 100 nm: perfect mirror - escaping power = surface mode (rel.)  computed 0.98407601 | manuscript 1 | tol 0.02
+  [PASS] Lossy quadrature -> residue, relative loss 0.0001              computed 0.0014132033 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] Lossy quadrature -> residue, relative loss 1e-06               computed 0.0014130652 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] eps = -100, 100 nm: escaping part and total                    computed 0.41991186 1.3371192 | manuscript 0.42 1.337 | tol 0.005
+  [PASS] eps = -100, lossy quadrature (1e-6) -> residue                 computed 0.9172071 | manuscript 0.91720732 | tol 1e-06
+  [PASS] Table 5.4,   5 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 15.123977 0.78262402 14.341353 5.5414762 0.2380306 5.3034456 8.735643 | manuscript 15.12 0.78 14.34 5.54 0.24 5.3 8.74 | tol 0.005000001
+  [PASS] Energy closure at   5 nm (escape + abs.prop - s<1)             computed 1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  11 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 5.7118212 0.72061479 4.9912064 1.1006424 0.3082602 0.79238221 2.637702 | manuscript 5.71 0.72 4.99 1.1 0.31 0.79 2.64 | tol 0.005000001
+  [PASS] Energy closure at  11 nm (escape + abs.prop - s<1)             computed 3.3306691e-16 -5.5511151e-17 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  20 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 4.3520415 0.62568986 3.7263516 0.7804648 0.4277485 0.3527163 1.9709904 | manuscript 4.35 0.63 3.73 0.78 0.43 0.35 1.97 | tol 0.005000001
+  [PASS] Energy closure at  20 nm (escape + abs.prop - s<1)             computed -1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  50 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 2.7465091 0.32337899 2.4231301 1.0590177 0.87741885 0.18159883 1.6215148 | manuscript 2.75 0.32 2.42 1.06 0.88 0.18 1.62 | tol 0.005000001
+  [PASS] Energy closure at  50 nm (escape + abs.prop - s<1)             computed -1.110223e-16 -1.110223e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 100 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.3325967 0.048012988 1.2845837 1.4400623 1.3478681 0.092194196 1.4042404 | manuscript 1.33 0.05 1.28 1.44 1.35 0.09 1.4 | tol 0.005000001
+  [PASS] Energy closure at 100 nm (escape + abs.prop - s<1)             computed 0 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 213 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.95976941 0.64425079 0.31551862 0.79084867 0.76883973 0.022008946 0.84715559 | manuscript 0.96 0.64 0.32 0.79 0.77 0.02 0.85 | tol 0.005000001
+  [PASS] Energy closure at 213 nm (escape + abs.prop - s<1)             computed 2.220446e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 322 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.0099804 0.92668504 0.083295363 1.1452299 1.1395443 0.0056855565 1.1001467 | manuscript 1.01 0.93 0.08 1.15 1.14 0.01 1.1 | tol 0.005000001
+  [PASS] Energy closure at 322 nm (escape + abs.prop - s<1)             computed 0 -2.220446e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 426 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.99542167 0.97136105 0.024060621 0.88944115 0.88784548 0.0015956745 0.92476799 | manuscript 1 0.97 0.02 0.89 0.89 0.002 0.92 | tol 0.005000001
+  [PASS] Energy closure at 426 nm (escape + abs.prop - s<1)             computed -3.3306691e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Note to Table 5.4: % evanescent / absorbed at 11, 20, 50, 100 nm computed 87.3838 87.613067 85.623072 85.923974 88.225818 88.702617 96.397035 97.379729 | manuscript 87.4 87.6 85.6 85.9 88.2 88.7 96.4 97.4 | tol 0.05
+  [PASS] 100 nm: propagating sector 0.0480, of which 0.0131 enters the metal computed 0.048012988 0.013095343 | manuscript 0.048 0.0131 | tol 5e-05
+  [PASS] Table 5.3, 213 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.1178963 1.1513392 | manuscript 1.118 1.151 | tol 0.0005
+  [PASS] Table 5.3, 322 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.93536512 0.92070334 | manuscript 0.935 0.921 | tol 0.0005
+  [PASS] Table 5.3, 426 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0547523 1.0691751 | manuscript 1.055 1.069 | tol 0.0005
+  [PASS] Table 5.3, 531 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.95988994 0.95049695 | manuscript 0.96 0.95 | tol 0.0005
+  [PASS] Table 5.3, 636 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0362072 1.045534 | manuscript 1.036 1.046 | tol 0.0005
+  [PASS] Continuous extrema of tau/tau0 (nm)                            computed 214.51683 322.94135 427.79112 531.42952 634.49991 | manuscript 214.5 322.9 427.8 531.4 634.5 | tol 0.06
+  [PASS] q = 0.75: tau/tau0 at 20, 11, 5 nm                             computed 0.57862241 0.44877734 0.14702137 | manuscript 0.579 0.449 0.147 | tol 0.0005
+
+== S04  Fit to Drexhage's data (Section 2.7, Tables 5.17, 5.21) ==
+  [PASS] Table 5.21 has 96 points with increasing distance              computed 96 1 | manuscript 96 1 | tol 0
+  [PASS] Printed fit column: rms residual / mean (%)                    computed 2.3003129 | manuscript 2.3 | tol 0.005
+  [PASS] Mean measured lifetime (us)                                    computed 777.56875 | manuscript 777.6 | tol 0.05
+  [PASS] Two points nearest the metal: share of squared residuals (%)   computed 37.426623 | manuscript 37 | tol 0.5
+  [PASS] Random orientation: tau0 (us), q                               computed 635.28924 0.75580008 | manuscript 635.289 0.7558 | tol 0.005 2e-05
+  [PASS] Random orientation: formal errors of tau0, q                   computed 2.804271 0.0099113824 | manuscript 2.8 0.0099 | tol 0.02 0.0002
+  [PASS] Random orientation: rms residual (us) and % of mean            computed 17.890174 2.3007835 | manuscript 17.89 2.3008 | tol 0.01 0.0002
+  [PASS] Lag-one correlation of neighbouring residuals                  computed 0.78873924 | manuscript 0.79 | tol 0.005
+  [PASS] Parallel dipoles only: tau0, q, rms %                          computed 759.17212 0.57703773 5.9907123 | manuscript 759.17 0.577 5.99 | tol 0.05 0.0005 0.01
+  [PASS] Perpendicular dipoles only: tau0, q, rms %                     computed 565.44517 0.42759588 14.280675 | manuscript 565.45 0.4276 14.28 | tol 0.05 0.0005 0.01
+  [PASS] Free perpendicular fraction: tau0, q, F                        computed 624.23833 0.76465333 0.35976449 | manuscript 624.24 0.76465 0.35976 | tol 0.05 0.0001 0.0001
+  [PASS] Free fraction: standard error of F and (F - 1/3)/se            computed 0.011391693 2.320213 | manuscript 0.0114 2.32 | tol 0.0002 0.01
+  [PASS] Free fraction: rms %                                           computed 2.2391183 | manuscript 2.2391 | tol 0.0005
+  [PASS] Without the two points below 13 nm: F, its error, rms %        computed 0.33810882 0.010197055 1.8052255 | manuscript 0.33811 0.0102 1.8052 | tol 0.0001 0.0002 0.0005
+  [PASS] Single interface, random orientation: rms %                    computed 12.387279 | manuscript 12.387 | tol 0.005
+  [PASS] Single interface, free fraction: F and q at the bound 1        computed 0.061458501 1 | manuscript 0.0615 1 | tol 0.0005 1e-06
+  [PASS] Single interface, free fraction: rms %                         computed 4.2817122 | manuscript 4.28 | tol 0.01
+  [PASS] 100 nm: inverse mean rate and integrated lifetime (us)         computed 521.59519 626.8322 | manuscript 521.6 626.8 | tol 0.05
+  [PASS] Two-interface components at 100 nm (M_perp, M_par)             computed 0.47989939 1.6914376 | manuscript 0.48 1.69 | tol 0.005
+
+== S05  Thomson optical depths (Section 2.8, Table 5.1) ==
+  [PASS] Prefactor n_e0 sigma_T c / H0                                  computed 0.0020088941 | manuscript 0.002 | tol 5e-05
+  [PASS] LCDM future (Omega_m = 0.315): closed form 2/(3(1+sqrt(1-Om))) computed 0.00073277965 | manuscript 0.00073277965 | tol 1e-12
+  [PASS] LCDM future optical depth                                      computed 0.00073277965 | manuscript 0.000733 | tol 5e-06
+  [PASS] Einstein-de Sitter future optical depth                        computed 0.0013392627 | manuscript 0.00134 | tol 5e-06
+  [PASS] LCDM: fraction never scattered (%)                             computed 99.926749 | manuscript 99.93 | tol 0.005
+  [PASS] Steady state: tau = 1 after (years)                            computed 7.1895361 | manuscript 7.2 | tol 0.05
+  [PASS] Maximum comoving distance of a ray (billion light-years)       computed 16.604584 | manuscript 16.6 | tol 0.05
+  [PASS] LCDM past tau at z = 7.7, 1100, 1200, 1500                     computed 0.052456688 1.178542 3.2408588 22.732603 | manuscript 0.053 1.18 3.2 22.8 | tol 0.001 0.005 0.05 0.1
+  [PASS] LCDM: z where tau = 1                                          computed 1085.1484 | manuscript 1085 | tol 1
+  [PASS] EdS past tau at z = 7.7, 1100, 1200, 1500                      computed 0.030321381 0.74530244 2.0762335 14.954392 | manuscript 0.03 0.75 2.1 15 | tol 0.001 0.005 0.05 0.1
+  [PASS] EdS: z where tau = 1                                           computed 1126.9317 | manuscript 1127 | tol 1
+
+== S06  Free field R and nonradiating sources (Section 2.8, Table 5.6) ==
+  [PASS] t =  -60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  -20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  100: max|R|, max|rR|, shell energy                        computed 0.00500025 0.5 0.44311346 | manuscript 0.005 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  100: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] Two pulses, k = 1.0: |A - B|/|A| = 2|sin(k pi)|                computed 2.6954917e-16 | manuscript 2.4492936e-16 | tol 1e-12
+  [PASS] Two pulses, k = 1.5: |A - B|/|A| = 2|sin(k pi)|                computed 2 | manuscript 2 | tol 1e-12
+  [PASS] Two pulses, k = 2.0: |A - B|/|A| = 2|sin(k pi)|                computed 4.8727238e-16 | manuscript 4.8985872e-16 | tol 1e-12
+  [PASS] S = h'' + k^2 h: max |int S e^{ik eta}| over 150 modes         computed 8.4036615e-15 | manuscript 0 | tol 1e-10
+  [PASS] Fixed-profile pulse h: |int h e^{i eta}| at k = 1 (nonzero)    computed 0.31026065 | manuscript 0.3103 | tol 0.0001
+  [PASS] Two shells: (8 pi/3) int |f''|^2 du                            computed 543.39034 | manuscript 543.39034 | tol 5e-05
+  [PASS] Two shells: time-integrated flux at r = 2.25                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.00                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.75                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+
+== S07  Fresnel quartic, direct-interaction kernel, Lorentz and Fizeau (Sections 2.9-2.10) ==
+  [PASS] Table 5.7: W for eps = mu = 1 is (w^2 - k^2)^2                 computed 4.6935789e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: W for eps = lambda, mu = 1/lambda is lambda^3 (w^2 - k^2)^2 computed 4.3157011e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: uniaxial eps = diag(2,2,3) factorizes into two cones computed 8.5640384e-12 | manuscript 0 | tol 1e-09
+  [PASS] Biaxial eps = diag(2,3,5): W = 30w^4 - (16x^2+21y^2+25z^2)w^2 + A B computed 1.8633983e-12 | manuscript 0 | tol 1e-08
+  [PASS] Section P2: eps = mu = diag(2,2,3) gives W = 12(w^2 - (x^2+y^2)/6 - z^2/4)^2 computed 3.4922065e-13 | manuscript 0 | tol 1e-08
+  [PASS] Biaxial: (d,c) from the first two equations leave the third off by -6 computed -6 | manuscript -6 | tol 1e-12
+  [PASS] Table 5.9: eps = -1 gives W = -(k^2 + w^2)^2 < 0, no real wave computed -1.1615195 | manuscript -1.1615195 | tol 1e-09
+  [PASS] Table 5.5: J.D.J independent of the gauge (relative spread)    computed 4.3132409e-14 | manuscript 0 | tol 1e-06
+  [PASS] Table 5.5: J.D(2k).J / J.D(k).J (conserved currents)           computed 0.25 | manuscript 0.25 | tol 1e-09
+  [PASS] Table 5.5: kernel / (-Ja.Jb / k_mu k^mu), isotropic vacuum     computed 1 1 | manuscript 1 1 | tol 1e-06
+  [PASS] Static limit: J.D.J = rho_a rho_b/|k|^2                        computed 0.35144507 | manuscript 0.35144507 | tol 1e-10
+  [PASS] Isotropic, on shell: dim ker M = 3 (gauge + 2 polarizations)   computed 3 | manuscript 3 | tol 0
+  [PASS] Uniaxial, simple sheet: dim ker M = 2                          computed 2 | manuscript 2 | tol 0
+  [PASS] Uniaxial, optic axis (sheets meet): dim ker M = 3              computed 3 | manuscript 3 | tol 0
+  [PASS] Table 5.8: W(Lambda k)/W(k), beta = 0.6, isotropic             computed 1 | manuscript 1 | tol 1e-12
+  [PASS] Table 5.8: phase velocity in moving water, v = 0, 0.1, 0.3, 0.6 computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 2e-08
+  [PASS] Relativistic addition (c/n + v)/(1 + v/(n c))                  computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 1e-12
+  [PASS] Drag coefficient (small v) and Fresnel 1 - 1/n^2               computed 0.43689089 0.43721864 | manuscript 0.4372 0.4372 | tol 0.0006
+
+== S08  Cherenkov condition and matter cone (Section 2.11, Table 5.10) ==
+  [PASS] Ordinary sheet: limiting speed at 0, 30, 60, 90 deg            computed 0.70710678 0.70710678 0.70710678 0.70710678 | manuscript 0.7071 0.7071 0.7071 0.7071 | tol 0.0001
+  [PASS] Extraordinary sheet: numerical limiting speed                  computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.7071 0.6667 0.603 0.5774 | tol 0.0001
+  [PASS] Extraordinary sheet: ray surface 1/sqrt(3 sin^2 + 2 cos^2)     computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.70710678 0.66666667 0.60302269 0.57735027 | tol 1e-06
+  [PASS] Isotropic vacuum: limiting speed                               computed 1 | manuscript 1 | tol 1e-09
+  [PASS] Frank-Tamm: zero below and at threshold (beta = 0.6, 1/n)      computed -0 0 | manuscript 0 0 | tol 1e-15
+  [PASS] Frank-Tamm: linear in w above threshold (beta = 0.8)           computed 2 | manuscript 2 | tol 1e-12
+
+== S09  Light deflection in the effective medium (Section 2.12, Table 5.11) ==
+  [PASS] Deflection for gamma = -1, 0, 1 equals (1+gamma)/2 x 4GM/(c^2 b) computed 0 0.87559662 1.7511962 | manuscript 0 0.87559516 1.7511903 | tol 0.0005
+  [PASS] Table 5.11 values (arcsec)                                     computed 0 0.87559662 1.7511962 | manuscript 0 0.8758 1.7515 | tol 0.002
+  [PASS] Conformal factor only (gamma = -1): no deflection              computed 0 | manuscript 0 | tol 1e-12
+
+== S10  Tails of the Green function in Schwarzschild (Section 2.13, Table 5.12) ==
+         (info) l = 1: |psi| at t = 200, 800, 1600: 1.91e-03 2.85e-08 6.87e-10; peak 0.912
+         (info) l = 1: exponent fitted against t: -5.43 (manuscript -5.19; depends on the time origin)
+         (info) l = 2: |psi| at t = 200, 800, 1600: 2.57e-04 9.19e-11 5.07e-13; peak 0.766
+         (info) l = 2: exponent fitted against t: -7.53 (manuscript -7.24; depends on the time origin)
+  [PASS] Tail exponent (time since the direct pulse), l = 1 and 2: Price -(2l+3) computed -5.0472352 -7.004226 | manuscript -5 -7 | tol 0.1
+         (info) flat l = 1: max |psi| after t = 300, relative to the peak: 1.9e-14
+  [PASS] Flat space: late signal / Schwarzschild tail at t = 800 (orders below) computed 1 | manuscript 1 | tol 0
+
+== S11  Axion and skewon parts (Section 2.14, Table 5.13) ==
+  [PASS] Real skewon: complex frequencies 0.98542 +- 0.09758i           computed 0.09757616 0.98542355 | manuscript 0.09758 0.98542 | tol 0.0001
+  [PASS] Real skewon: eps is not Hermitian (|eps - eps^H| > 0)          computed 1 | manuscript 1 | tol 0
+  [PASS] Imaginary skewon: frequencies 0.91287 and 1.11803              computed 0.91287093 1.118034 | manuscript 0.91287 1.11803 | tol 1e-05
+  [PASS] Imaginary skewon: Hermitian                                    computed 0 | manuscript 0 | tol 1e-15
+  [PASS] Constant axion: contribution to the wave operator              computed 0 | manuscript 0 | tol 1e-14
+  [PASS] Varying axion, k = 1: w = 1.048809, 0.948683                   computed 1.0488088 0.9486833 | manuscript 1.048809 0.948683 | tol 1e-06
+  [PASS] Varying axion, k = 0.05: imaginary branch w = 0.05i            computed 0 0.05 | manuscript 0 0.05 | tol 1e-12
+  [PASS] Rotation of polarization for Delta alpha = 0.6 rad             computed 0.3 | manuscript 0.3 | tol 0
+
+== S12  Cross force in Schwarzschild, static Copson-Linet kernel (Section 2.15, Table 5.15) ==
+  [PASS] beta r^3/M, radial, r = 2.5M ... 50M (with Linet monopole)     computed 1.9999996 2.0000002 1.9999999 2 2.0000001 2 1.9999997 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] beta r^3/M, transverse, r = 2.5M ... 50M (with Linet monopole) computed 2 2 2 2 2 2 2 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (radial)            computed 3.7710487e-07 | manuscript 0 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (transverse)        computed 2.6852074e-10 | manuscript 0 | tol 1e-06
+  [PASS] alpha l / (F l) -> 1 (weight of the interaction energy)        computed 0.99999997 | manuscript 1 | tol 0.001
+  [PASS] Flat-space control: beta = 0                                   computed 3.6270907e-12 | manuscript 0 | tol 1e-09
+
+== S13  Gravitation of the nonlocal energy: estimates (Section 2.15, Table 5.14) ==
+  [PASS] Body of N equal charges: F_Fokker/F_Maxwell = 1 - 1/N          computed 0 0.5 0.999999 1 | manuscript 0 0.5 0.999999 1 | tol 1e-15
+  [PASS] Electron at the Earth's surface: Smith-Will force / weight = r_e/R computed 4.4230738e-22 | manuscript 4.4e-22 | tol 5e-24
+  [PASS] Electron on a neutron star (12 km)                             computed 2.3482836e-19 | manuscript 2.3e-19 | tol 5e-21
+  [PASS] Neutral matter, Earth's surface: coefficient of (2Z/A)         computed 2.4264094e-25 | manuscript 2.4e-25 | tol 5e-27
+  [PASS] Neutral matter, neutron star: coefficient of (2Z/A)            computed 1.2882212e-22 | manuscript 1.3e-22 | tol 5e-24
+  [PASS] Ti - Pt difference in the MICROSCOPE orbit (710 km)            computed 2.6100942e-26 | manuscript 2.5e-26 | tol 1.5e-27
+  [PASS] Reissner-Nordstrom length of the electron (m)                  computed 1.3806785e-36 | manuscript 1.4e-36 | tol 5e-38
+  [PASS] Sgr A* (4.3e6 Msun, 8.2 kpc): captured fraction                computed 4.2506206e-21 | manuscript 4.3e-21 | tol 1e-22
+  [PASS] M87* (6.5e9 Msun, 16.8 Mpc): captured fraction                 computed 2.3139357e-21 | manuscript 2.3e-21 | tol 1e-22
+
+== S14  Time refraction in the continuum (Section 2.12, Table 5.18) ==
+  [PASS] New frequency sqrt(k^2 + wp2^2) for the measured k = 0.14518   computed 0.17628736 | manuscript 0.17629 | tol 5e-06
+  [PASS] Exact single-mode bound w1/w2 for k = 0.14520                  computed 0.89112285 | manuscript 0.891123 | tol 5e-07
+  [PASS] Exact carrier w0 = 2 pi/40: k and bound                        computed 0.14516891 0.89108928 | manuscript 0.145169 0.891089 | tol 5e-07
+  [PASS] Sudden switch: forward, backward, stationary, total            computed 0.89408641 0.0029635585 0.05627831 0.95332828 | manuscript 0.894086 0.002964 0.056278 0.953328 | tol 1e-06
+  [PASS] Wronskian: |a|^2 - |b|^2 = w1/w2                               computed 0.89112285 | manuscript 0.89112285 | tol 1e-15
+  [PASS] Ramp sigma = 0.01: U = fwd + bwd + stat, U >= w1/w2, Wronskian computed -1.0408341e-16 1 5.5596638e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 1: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 4.1633363e-17 1 9.7787334e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 5: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 2.7755576e-16 1 3.064482e-11 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 15: U = fwd + bwd + stat, U >= w1/w2, Wronskian   computed 1.6290138e-17 1 1.0301826e-10 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 150: U = fwd + bwd + stat, U >= w1/w2, Wronskian  computed -8.8067239e-30 1 1.0444372e-09 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Slow ramp: U -> w1/w2 (adiabatic limit)                        computed 0.89112285 | manuscript 0.89112285 | tol 1e-08
+  [PASS] Very fast ramp reproduces the sudden projection                computed 0.95332807 | manuscript 0.95332828 | tol 0.0001
+  [PASS] Two populations: K_rel/U0 at the switch                        computed 0.046671723 | manuscript 0.0467 | tol 5e-05
+  [PASS] Field + mean drift + relative motion = initial energy          computed 1 | manuscript 1 | tol 1e-14
+  [PASS] Two populations in time: effective energy stays 1 - K_rel      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Two populations in time: field + both populations stays 1      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Gaussian packet: fwd, bwd, stat, sudden, slow                  computed 0.89176757 0.0032112197 0.05665899 0.95163778 0.88855635 | manuscript 0.891768 0.003211 0.056659 0.951638 0.888556 | tol 1e-06
+  [PASS] Gaussian packet: relative motion holds 1 - 0.951638            computed 0.048362223 | manuscript 0.0484 | tol 5e-05
+  [PASS] Transmitted packet: fwd, bwd, stat, sudden, slow               computed 0.89178633 0.0032099668 0.056652304 0.9516486 0.88857636 | manuscript 0.891786 0.00321 0.056652 0.951649 0.888576 | tol 1e-06
+
+== S15  Charge sheets: time refraction by direct action (Section 2.12, Table 5.18) ==
+         (info) h = 1.00: sudden 0.9515903, gradual (+300) 0.8890969, gradual (+600) 0.8888832
+         (info) h = 0.50: sudden 0.9516275, gradual (+300) 0.8888696, gradual (+600) 0.8886539
+         (info) h = 0.25: sudden 0.9516373, gradual (+300) 0.8888133, gradual (+600) 0.8885967
+  [PASS] Step 1, sudden switch: U_after/U_before, work, balance         computed 0.95159033 -0.04814113 -0.00026854033 | manuscript 0.9516 -0.0481 -0.0003 | tol 5e-05 5e-05 5e-05
+  [PASS] Step 1, gradual, read 300 after: U, work, balance              computed 0.88909693 -0.11070201 -0.00020105447 | manuscript 0.8891 -0.1107 -0.0002 | tol 5e-05 5e-05 5e-05
+  [PASS] Step 1, gradual, read 600 after: U, work                       computed 0.8888832 -0.11091524 | manuscript 0.8889 -0.1109 | tol 5e-05 5e-05
+  [PASS] Gradual: residual falls by ~4 when the step is halved          computed 3.9781351 3.9944398 | manuscript 3.98 3.98 | tol 0.02 0.02
+  [PASS] Extrapolated sudden switch vs probe packet with entrance transmission computed 0.95164142 | manuscript 0.951649 | tol 1e-05
+  [PASS] Extrapolated gradual switch (read 600 after) vs probe packet   computed 0.88857789 | manuscript 0.888576 | tol 3e-06
+  [PASS] Literal retarded sum versus recursion (max difference)         computed 3.3306691e-16 | manuscript 0 | tol 1e-12
+
+==== 190 checks, 190 passed, 0 failed (51 s) ====
+
+== S01  Fokker action basics (Sections 2.2, 2.5, 2.6) ==
+  [PASS] Coulomb: int delta((ta-tb)^2-r^2) dtb = 1/r                    computed 1 | manuscript 1 | tol 1e-06
+  [PASS] Schott: work of the reaction (C A^2 w^3)                       computed -0.14269908 | manuscript -0.1427 | tol 5e-05
+  [PASS] Schott: radiated energy                                        computed 0.64269908 | manuscript 0.6427 | tol 5e-05
+  [PASS] Schott: boundary term = radiated + work                        computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Schott: boundary term value                                    computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Transversality identity on the cone (max error, 200 draws)     computed 2.1868857e-15 | manuscript 0 | tol 1e-12
+  [PASS] Off-cone identity with -(k.k)/|k|^2 rho rho* (max error)       computed 2.542115e-13 | manuscript 0 | tol 1e-10
+  [PASS] Fraction of transactions within +-10 deg of the perpendicular  computed 25.78542 | manuscript 26 | tol 0.5
+  [PASS] Fraction within +-45 deg                                       computed 88.388348 | manuscript 88 | tol 0.5
+  [PASS] Fraction exactly along the force axis (measure of theta=0)     computed 9.375e-38 | manuscript 0 | tol 1e-20
+
+== S02  Incomplete coverage and the Narlikar weight (Section 2.7, Table 5.16) ==
+  [PASS] Weight w for f = 1/2, p = 0                                    computed 0.33333333 | manuscript 0.33333333 | tol 1e-15
+  [PASS] Static cover with transmission T = 1, 0.5, 0.1, 1e-3 keeps w   computed 0.33333333 0.33333333 0.33333333 0.33333333 | manuscript 0.33333333 0.33333333 0.33333333 0.33333333 | tol 1e-12
+  [PASS] Opaque-cover limits for T_p/T_f = 1/2, 1, 2                    computed 0 0.33333328 0.59999998 | manuscript 0 0.33333333 0.6 | tol 1e-06
+  [PASS] Rejected reading w(1-a)+a for a = 1/2 (vs correct 1/3)         computed 0.66666667 | manuscript 0.66666667 | tol 1e-15
+  [PASS] w = 1 for f = 1 and any p < 1                                  computed 1 1 1 | manuscript 1 1 1 | tol 1e-15
+  [PASS] Cap integrals equal the analytic expressions                   computed 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | manuscript 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | tol 1e-12
+  [PASS] 30 deg cap: Mxx, Mzz                                           computed 0.094050592 0.01286071 | manuscript 0.0940506 0.0128607 | tol 5e-08
+  [PASS] 60 deg cap: Mxx, Mzz                                           computed 0.296875 0.15625 | manuscript 0.296875 0.15625 | tol 1e-09
+  [PASS] Hemisphere: Mxx = Mzz = 1/2                                    computed 0.5 0.5 | manuscript 0.5 0.5 | tol 1e-12
+  [PASS] Complete coverage: M = 1                                       computed 1 1 | manuscript 1 1 | tol 1e-12
+  [PASS] LCDM, transparent past (f = 7.33e-4): M = w = f/(2-f)          computed 0.00036663437 | manuscript 0.000367 | tol 5e-07
+  [PASS] LCDM, opaque past (tau_past = 22.8): w                         computed -1 | manuscript -1 | tol 1e-09
+
+== S03  Mirrors: perfect, lossless and silver (Section 2.7, Tables 5.2-5.4) ==
+  [PASS] Perfect mirror 10 nm: integral of p f = closed form            computed 1.9905457 0.018876518 | manuscript 1.9905457 0.018876518 | tol 1e-11
+  [PASS] Perfect mirror 10 nm: Table 5.2 values                         computed 1.9905457 0.018876518 | manuscript 1.99055 0.01888 | tol 6e-06
+  [PASS] Perfect mirror 100 nm: integral of p f = closed form           computed 1.3219647 1.1310013 | manuscript 1.3219647 1.1310013 | tol 1e-11
+  [PASS] Perfect mirror 100 nm: Table 5.2 values                        computed 1.3219647 1.1310013 | manuscript 1.32196 1.131 | tol 6e-06
+  [PASS] Perfect mirror 250 nm: integral of p f = closed form           computed 0.99873208 0.80686582 | manuscript 0.99873208 0.80686582 | tol 1e-11
+  [PASS] Perfect mirror 250 nm: Table 5.2 values                        computed 0.99873208 0.80686582 | manuscript 0.99873 0.80687 | tol 6e-06
+  [PASS] eps=-1e8, 30 nm: escaping power perp, par (Table 5.2)          computed 1.9162093 0.16323429 | manuscript 1.91621 0.16323 | tol 6e-06
+         (info) 30 nm: escaping + surface mode - perfect mirror = 4.37e-04
+  [PASS] eps=-1e8, 100 nm: escaping power perp, par (Table 5.2)         computed 1.3205742 1.1311501 | manuscript 1.32057 1.13115 | tol 6e-06
+         (info) 100 nm: escaping + surface mode - perfect mirror = 2.25e-05
+  [PASS] eps=-1e8, 250 nm: escaping power perp, par (Table 5.2)         computed 0.99733414 0.80686437 | manuscript 0.99733 0.80686 | tol 6e-06
+         (info) 250 nm: escaping + surface mode - perfect mirror = 1.41e-05
+  [PASS] eps=-1e8, 500 nm: escaping power perp, par (Table 5.2)         computed 1.0108944 0.97665224 | manuscript 1.01089 0.97665 | tol 6e-06
+         (info) 500 nm: escaping + surface mode - perfect mirror = 1.36e-06
+  [PASS] Surface-mode residue at 100 nm (eps = -1e8)                    computed 0.0014130638 | manuscript 0.00141 | tol 5e-06
+  [PASS] 100 nm: perfect mirror - escaping power = surface mode (rel.)  computed 0.98407601 | manuscript 1 | tol 0.02
+  [PASS] Lossy quadrature -> residue, relative loss 0.0001              computed 0.0014132033 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] Lossy quadrature -> residue, relative loss 1e-06               computed 0.0014130652 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] eps = -100, 100 nm: escaping part and total                    computed 0.41991186 1.3371192 | manuscript 0.42 1.337 | tol 0.005
+  [PASS] eps = -100, lossy quadrature (1e-6) -> residue                 computed 0.9172071 | manuscript 0.91720732 | tol 1e-06
+  [PASS] Table 5.4,   5 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 15.123977 0.78262402 14.341353 5.5414762 0.2380306 5.3034456 8.735643 | manuscript 15.12 0.78 14.34 5.54 0.24 5.3 8.74 | tol 0.005000001
+  [PASS] Energy closure at   5 nm (escape + abs.prop - s<1)             computed 1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  11 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 5.7118212 0.72061479 4.9912064 1.1006424 0.3082602 0.79238221 2.637702 | manuscript 5.71 0.72 4.99 1.1 0.31 0.79 2.64 | tol 0.005000001
+  [PASS] Energy closure at  11 nm (escape + abs.prop - s<1)             computed 3.3306691e-16 -5.5511151e-17 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  20 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 4.3520415 0.62568986 3.7263516 0.7804648 0.4277485 0.3527163 1.9709904 | manuscript 4.35 0.63 3.73 0.78 0.43 0.35 1.97 | tol 0.005000001
+  [PASS] Energy closure at  20 nm (escape + abs.prop - s<1)             computed -1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  50 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 2.7465091 0.32337899 2.4231301 1.0590177 0.87741885 0.18159883 1.6215148 | manuscript 2.75 0.32 2.42 1.06 0.88 0.18 1.62 | tol 0.005000001
+  [PASS] Energy closure at  50 nm (escape + abs.prop - s<1)             computed -1.110223e-16 -1.110223e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 100 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.3325967 0.048012988 1.2845837 1.4400623 1.3478681 0.092194196 1.4042404 | manuscript 1.33 0.05 1.28 1.44 1.35 0.09 1.4 | tol 0.005000001
+  [PASS] Energy closure at 100 nm (escape + abs.prop - s<1)             computed 0 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 213 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.95976941 0.64425079 0.31551862 0.79084867 0.76883973 0.022008946 0.84715559 | manuscript 0.96 0.64 0.32 0.79 0.77 0.02 0.85 | tol 0.005000001
+  [PASS] Energy closure at 213 nm (escape + abs.prop - s<1)             computed 2.220446e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 322 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.0099804 0.92668504 0.083295363 1.1452299 1.1395443 0.0056855565 1.1001467 | manuscript 1.01 0.93 0.08 1.15 1.14 0.01 1.1 | tol 0.005000001
+  [PASS] Energy closure at 322 nm (escape + abs.prop - s<1)             computed 0 -2.220446e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 426 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.99542167 0.97136105 0.024060621 0.88944115 0.88784548 0.0015956745 0.92476799 | manuscript 1 0.97 0.02 0.89 0.89 0.002 0.92 | tol 0.005000001
+  [PASS] Energy closure at 426 nm (escape + abs.prop - s<1)             computed -3.3306691e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Note to Table 5.4: % evanescent / absorbed at 11, 20, 50, 100 nm computed 87.3838 87.613067 85.623072 85.923974 88.225818 88.702617 96.397035 97.379729 | manuscript 87.4 87.6 85.6 85.9 88.2 88.7 96.4 97.4 | tol 0.05
+  [PASS] 100 nm: propagating sector 0.0480, of which 0.0131 enters the metal computed 0.048012988 0.013095343 | manuscript 0.048 0.0131 | tol 5e-05
+  [PASS] Table 5.3, 213 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.1178963 1.1513392 | manuscript 1.118 1.151 | tol 0.0005
+  [PASS] Table 5.3, 322 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.93536512 0.92070334 | manuscript 0.935 0.921 | tol 0.0005
+  [PASS] Table 5.3, 426 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0547523 1.0691751 | manuscript 1.055 1.069 | tol 0.0005
+  [PASS] Table 5.3, 531 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.95988994 0.95049695 | manuscript 0.96 0.95 | tol 0.0005
+  [PASS] Table 5.3, 636 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0362072 1.045534 | manuscript 1.036 1.046 | tol 0.0005
+  [PASS] Continuous extrema of tau/tau0 (nm)                            computed 214.51683 322.94135 427.79112 531.42952 634.49991 | manuscript 214.5 322.9 427.8 531.4 634.5 | tol 0.06
+  [PASS] q = 0.75: tau/tau0 at 20, 11, 5 nm                             computed 0.57862241 0.44877734 0.14702137 | manuscript 0.579 0.449 0.147 | tol 0.0005
+
+== S04  Fit to Drexhage's data (Section 2.7, Tables 5.17, 5.21) ==
+  [PASS] Table 5.21 has 96 points with increasing distance              computed 96 1 | manuscript 96 1 | tol 0
+  [PASS] Printed fit column: rms residual / mean (%)                    computed 2.3003129 | manuscript 2.3 | tol 0.005
+  [PASS] Mean measured lifetime (us)                                    computed 777.56875 | manuscript 777.6 | tol 0.05
+  [PASS] Two points nearest the metal: share of squared residuals (%)   computed 37.426623 | manuscript 37 | tol 0.5
+  [PASS] Random orientation: tau0 (us), q                               computed 635.28924 0.75580008 | manuscript 635.289 0.7558 | tol 0.005 2e-05
+  [PASS] Random orientation: formal errors of tau0, q                   computed 2.804271 0.0099113824 | manuscript 2.8 0.0099 | tol 0.02 0.0002
+  [PASS] Random orientation: rms residual (us) and % of mean            computed 17.890174 2.3007835 | manuscript 17.89 2.3008 | tol 0.01 0.0002
+  [PASS] Lag-one correlation of neighbouring residuals                  computed 0.78873924 | manuscript 0.79 | tol 0.005
+  [PASS] Parallel dipoles only: tau0, q, rms %                          computed 759.17212 0.57703773 5.9907123 | manuscript 759.17 0.577 5.99 | tol 0.05 0.0005 0.01
+  [PASS] Perpendicular dipoles only: tau0, q, rms %                     computed 565.44517 0.42759588 14.280675 | manuscript 565.45 0.4276 14.28 | tol 0.05 0.0005 0.01
+  [PASS] Free perpendicular fraction: tau0, q, F                        computed 624.23833 0.76465333 0.35976449 | manuscript 624.24 0.76465 0.35976 | tol 0.05 0.0001 0.0001
+  [PASS] Free fraction: standard error of F and (F - 1/3)/se            computed 0.011391693 2.320213 | manuscript 0.0114 2.32 | tol 0.0002 0.01
+  [PASS] Free fraction: rms %                                           computed 2.2391183 | manuscript 2.2391 | tol 0.0005
+  [PASS] Without the two points below 13 nm: F, its error, rms %        computed 0.33810882 0.010197055 1.8052255 | manuscript 0.33811 0.0102 1.8052 | tol 0.0001 0.0002 0.0005
+  [PASS] Single interface, random orientation: rms %                    computed 12.387279 | manuscript 12.387 | tol 0.005
+  [PASS] Single interface, free fraction: F and q at the bound 1        computed 0.061458501 1 | manuscript 0.0615 1 | tol 0.0005 1e-06
+  [PASS] Single interface, free fraction: rms %                         computed 4.2817122 | manuscript 4.28 | tol 0.01
+  [PASS] 100 nm: inverse mean rate and integrated lifetime (us)         computed 521.59519 626.8322 | manuscript 521.6 626.8 | tol 0.05
+  [PASS] Two-interface components at 100 nm (M_perp, M_par)             computed 0.47989939 1.6914376 | manuscript 0.48 1.69 | tol 0.005
+
+== S05  Thomson optical depths (Section 2.8, Table 5.1) ==
+  [PASS] Prefactor n_e0 sigma_T c / H0                                  computed 0.0020088941 | manuscript 0.002 | tol 5e-05
+  [PASS] LCDM future (Omega_m = 0.315): closed form 2/(3(1+sqrt(1-Om))) computed 0.00073277965 | manuscript 0.00073277965 | tol 1e-12
+  [PASS] LCDM future optical depth                                      computed 0.00073277965 | manuscript 0.000733 | tol 5e-06
+  [PASS] Einstein-de Sitter future optical depth                        computed 0.0013392627 | manuscript 0.00134 | tol 5e-06
+  [PASS] LCDM: fraction never scattered (%)                             computed 99.926749 | manuscript 99.93 | tol 0.005
+  [PASS] Steady state: tau = 1 after (years)                            computed 7.1895361 | manuscript 7.2 | tol 0.05
+  [PASS] Maximum comoving distance of a ray (billion light-years)       computed 16.604584 | manuscript 16.6 | tol 0.05
+  [PASS] LCDM past tau at z = 7.7, 1100, 1200, 1500                     computed 0.052456688 1.178542 3.2408588 22.732603 | manuscript 0.053 1.18 3.2 22.8 | tol 0.001 0.005 0.05 0.1
+  [PASS] LCDM: z where tau = 1                                          computed 1085.1484 | manuscript 1085 | tol 1
+  [PASS] EdS past tau at z = 7.7, 1100, 1200, 1500                      computed 0.030321381 0.74530244 2.0762335 14.954392 | manuscript 0.03 0.75 2.1 15 | tol 0.001 0.005 0.05 0.1
+  [PASS] EdS: z where tau = 1                                           computed 1126.9317 | manuscript 1127 | tol 1
+
+== S06  Free field R and nonradiating sources (Section 2.8, Table 5.6) ==
+  [PASS] t =  -60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  -20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  100: max|R|, max|rR|, shell energy                        computed 0.00500025 0.5 0.44311346 | manuscript 0.005 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  100: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] Two pulses, k = 1.0: |A - B|/|A| = 2|sin(k pi)|                computed 2.6954917e-16 | manuscript 2.4492936e-16 | tol 1e-12
+  [PASS] Two pulses, k = 1.5: |A - B|/|A| = 2|sin(k pi)|                computed 2 | manuscript 2 | tol 1e-12
+  [PASS] Two pulses, k = 2.0: |A - B|/|A| = 2|sin(k pi)|                computed 4.8727238e-16 | manuscript 4.8985872e-16 | tol 1e-12
+  [PASS] S = h'' + k^2 h: max |int S e^{ik eta}| over 150 modes         computed 8.4036615e-15 | manuscript 0 | tol 1e-10
+  [PASS] Fixed-profile pulse h: |int h e^{i eta}| at k = 1 (nonzero)    computed 0.31026065 | manuscript 0.3103 | tol 0.0001
+  [PASS] Two shells: (8 pi/3) int |f''|^2 du                            computed 543.39034 | manuscript 543.39034 | tol 5e-05
+  [PASS] Two shells: time-integrated flux at r = 2.25                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.00                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.75                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+
+== S07  Fresnel quartic, direct-interaction kernel, Lorentz and Fizeau (Sections 2.9-2.10) ==
+  [PASS] Table 5.7: W for eps = mu = 1 is (w^2 - k^2)^2                 computed 4.6935789e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: W for eps = lambda, mu = 1/lambda is lambda^3 (w^2 - k^2)^2 computed 4.3157011e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: uniaxial eps = diag(2,2,3) factorizes into two cones computed 8.5640384e-12 | manuscript 0 | tol 1e-09
+  [PASS] Biaxial eps = diag(2,3,5): W = 30w^4 - (16x^2+21y^2+25z^2)w^2 + A B computed 1.8633983e-12 | manuscript 0 | tol 1e-08
+  [PASS] Section P2: eps = mu = diag(2,2,3) gives W = 12(w^2 - (x^2+y^2)/6 - z^2/4)^2 computed 3.4922065e-13 | manuscript 0 | tol 1e-08
+  [PASS] Biaxial: (d,c) from the first two equations leave the third off by -6 computed -6 | manuscript -6 | tol 1e-12
+  [PASS] Table 5.9: eps = -1 gives W = -(k^2 + w^2)^2 < 0, no real wave computed -1.1615195 | manuscript -1.1615195 | tol 1e-09
+  [PASS] Table 5.5: J.D.J independent of the gauge (relative spread)    computed 4.3132409e-14 | manuscript 0 | tol 1e-06
+  [PASS] Table 5.5: J.D(2k).J / J.D(k).J (conserved currents)           computed 0.25 | manuscript 0.25 | tol 1e-09
+  [PASS] Table 5.5: kernel / (-Ja.Jb / k_mu k^mu), isotropic vacuum     computed 1 1 | manuscript 1 1 | tol 1e-06
+  [PASS] Static limit: J.D.J = rho_a rho_b/|k|^2                        computed 0.35144507 | manuscript 0.35144507 | tol 1e-10
+  [PASS] Isotropic, on shell: dim ker M = 3 (gauge + 2 polarizations)   computed 3 | manuscript 3 | tol 0
+  [PASS] Uniaxial, simple sheet: dim ker M = 2                          computed 2 | manuscript 2 | tol 0
+  [PASS] Uniaxial, optic axis (sheets meet): dim ker M = 3              computed 3 | manuscript 3 | tol 0
+  [PASS] Table 5.8: W(Lambda k)/W(k), beta = 0.6, isotropic             computed 1 | manuscript 1 | tol 1e-12
+  [PASS] Table 5.8: phase velocity in moving water, v = 0, 0.1, 0.3, 0.6 computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 2e-08
+  [PASS] Relativistic addition (c/n + v)/(1 + v/(n c))                  computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 1e-12
+  [PASS] Drag coefficient (small v) and Fresnel 1 - 1/n^2               computed 0.43689089 0.43721864 | manuscript 0.4372 0.4372 | tol 0.0006
+
+== S08  Cherenkov condition and matter cone (Section 2.11, Table 5.10) ==
+  [PASS] Ordinary sheet: limiting speed at 0, 30, 60, 90 deg            computed 0.70710678 0.70710678 0.70710678 0.70710678 | manuscript 0.7071 0.7071 0.7071 0.7071 | tol 0.0001
+  [PASS] Extraordinary sheet: numerical limiting speed                  computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.7071 0.6667 0.603 0.5774 | tol 0.0001
+  [PASS] Extraordinary sheet: ray surface 1/sqrt(3 sin^2 + 2 cos^2)     computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.70710678 0.66666667 0.60302269 0.57735027 | tol 1e-06
+  [PASS] Isotropic vacuum: limiting speed                               computed 1 | manuscript 1 | tol 1e-09
+  [PASS] Frank-Tamm: zero below and at threshold (beta = 0.6, 1/n)      computed -0 0 | manuscript 0 0 | tol 1e-15
+  [PASS] Frank-Tamm: linear in w above threshold (beta = 0.8)           computed 2 | manuscript 2 | tol 1e-12
+
+== S09  Light deflection in the effective medium (Section 2.12, Table 5.11) ==
+  [PASS] Deflection for gamma = -1, 0, 1 equals (1+gamma)/2 x 4GM/(c^2 b) computed 0 0.87559662 1.7511962 | manuscript 0 0.87559516 1.7511903 | tol 0.0005
+  [PASS] Table 5.11 values (arcsec)                                     computed 0 0.87559662 1.7511962 | manuscript 0 0.8758 1.7515 | tol 0.002
+  [PASS] Conformal factor only (gamma = -1): no deflection              computed 0 | manuscript 0 | tol 1e-12
+
+== S11  Axion and skewon parts (Section 2.14, Table 5.13) ==
+  [PASS] Real skewon: complex frequencies 0.98542 +- 0.09758i           computed 0.09757616 0.98542355 | manuscript 0.09758 0.98542 | tol 0.0001
+  [PASS] Real skewon: eps is not Hermitian (|eps - eps^H| > 0)          computed 1 | manuscript 1 | tol 0
+  [PASS] Imaginary skewon: frequencies 0.91287 and 1.11803              computed 0.91287093 1.118034 | manuscript 0.91287 1.11803 | tol 1e-05
+  [PASS] Imaginary skewon: Hermitian                                    computed 0 | manuscript 0 | tol 1e-15
+  [PASS] Constant axion: contribution to the wave operator              computed 0 | manuscript 0 | tol 1e-14
+  [PASS] Varying axion, k = 1: w = 1.048809, 0.948683                   computed 1.0488088 0.9486833 | manuscript 1.048809 0.948683 | tol 1e-06
+  [PASS] Varying axion, k = 0.05: imaginary branch w = 0.05i            computed 0 0.05 | manuscript 0 0.05 | tol 1e-12
+  [PASS] Rotation of polarization for Delta alpha = 0.6 rad             computed 0.3 | manuscript 0.3 | tol 0
+
+== S12  Cross force in Schwarzschild, static Copson-Linet kernel (Section 2.15, Table 5.15) ==
+  [PASS] beta r^3/M, radial, r = 2.5M ... 50M (with Linet monopole)     computed 1.9999996 2.0000002 1.9999999 2 2.0000001 2 1.9999997 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] beta r^3/M, transverse, r = 2.5M ... 50M (with Linet monopole) computed 2 2 2 2 2 2 2 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (radial)            computed 3.7710487e-07 | manuscript 0 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (transverse)        computed 2.6852074e-10 | manuscript 0 | tol 1e-06
+  [PASS] alpha l / (F l) -> 1 (weight of the interaction energy)        computed 0.99999997 | manuscript 1 | tol 0.001
+  [PASS] Flat-space control: beta = 0                                   computed 3.6270907e-12 | manuscript 0 | tol 1e-09
+
+== S13  Gravitation of the nonlocal energy: estimates (Section 2.15, Table 5.14) ==
+  [PASS] Body of N equal charges: F_Fokker/F_Maxwell = 1 - 1/N          computed 0 0.5 0.999999 1 | manuscript 0 0.5 0.999999 1 | tol 1e-15
+  [PASS] Electron at the Earth's surface: Smith-Will force / weight = r_e/R computed 4.4230738e-22 | manuscript 4.4e-22 | tol 5e-24
+  [PASS] Electron on a neutron star (12 km)                             computed 2.3482836e-19 | manuscript 2.3e-19 | tol 5e-21
+  [PASS] Neutral matter, Earth's surface: coefficient of (2Z/A)         computed 2.4264094e-25 | manuscript 2.4e-25 | tol 5e-27
+  [PASS] Neutral matter, neutron star: coefficient of (2Z/A)            computed 1.2882212e-22 | manuscript 1.3e-22 | tol 5e-24
+  [PASS] Ti - Pt difference in the MICROSCOPE orbit (710 km)            computed 2.6100942e-26 | manuscript 2.5e-26 | tol 1.5e-27
+  [PASS] Reissner-Nordstrom length of the electron (m)                  computed 1.3806785e-36 | manuscript 1.4e-36 | tol 5e-38
+  [PASS] Sgr A* (4.3e6 Msun, 8.2 kpc): captured fraction                computed 4.2506206e-21 | manuscript 4.3e-21 | tol 1e-22
+  [PASS] M87* (6.5e9 Msun, 16.8 Mpc): captured fraction                 computed 2.3139357e-21 | manuscript 2.3e-21 | tol 1e-22
+
+== S14  Time refraction in the continuum (Section 2.12, Table 5.18) ==
+  [PASS] New frequency sqrt(k^2 + wp2^2) for the measured k = 0.14518   computed 0.17628736 | manuscript 0.17629 | tol 5e-06
+  [PASS] Exact single-mode bound w1/w2 for k = 0.14520                  computed 0.89112285 | manuscript 0.891123 | tol 5e-07
+  [PASS] Exact carrier w0 = 2 pi/40: k and bound                        computed 0.14516891 0.89108928 | manuscript 0.145169 0.891089 | tol 5e-07
+  [PASS] Sudden switch: forward, backward, stationary, total            computed 0.89408641 0.0029635585 0.05627831 0.95332828 | manuscript 0.894086 0.002964 0.056278 0.953328 | tol 1e-06
+  [PASS] Wronskian: |a|^2 - |b|^2 = w1/w2                               computed 0.89112285 | manuscript 0.89112285 | tol 1e-15
+  [PASS] Ramp sigma = 0.01: U = fwd + bwd + stat, U >= w1/w2, Wronskian computed -1.0408341e-16 1 5.5596638e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 1: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 4.1633363e-17 1 9.7787334e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 5: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 2.7755576e-16 1 3.064482e-11 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 15: U = fwd + bwd + stat, U >= w1/w2, Wronskian   computed 1.6290138e-17 1 1.0301826e-10 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 150: U = fwd + bwd + stat, U >= w1/w2, Wronskian  computed -8.8067239e-30 1 1.0444372e-09 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Slow ramp: U -> w1/w2 (adiabatic limit)                        computed 0.89112285 | manuscript 0.89112285 | tol 1e-08
+  [PASS] Very fast ramp reproduces the sudden projection                computed 0.95332807 | manuscript 0.95332828 | tol 0.0001
+  [PASS] Two populations: K_rel/U0 at the switch                        computed 0.046671723 | manuscript 0.0467 | tol 5e-05
+  [PASS] Field + mean drift + relative motion = initial energy          computed 1 | manuscript 1 | tol 1e-14
+  [PASS] Two populations in time: effective energy stays 1 - K_rel      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Two populations in time: field + both populations stays 1      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Gaussian packet: fwd, bwd, stat, sudden, slow                  computed 0.89176757 0.0032112197 0.05665899 0.95163778 0.88855635 | manuscript 0.891768 0.003211 0.056659 0.951638 0.888556 | tol 1e-06
+  [PASS] Gaussian packet: relative motion holds 1 - 0.951638            computed 0.048362223 | manuscript 0.0484 | tol 5e-05
+  [PASS] Transmitted packet: fwd, bwd, stat, sudden, slow               computed 0.89178633 0.0032099668 0.056652304 0.9516486 0.88857636 | manuscript 0.891786 0.00321 0.056652 0.951649 0.888576 | tol 1e-06
+
+==== 181 checks, 181 passed, 0 failed (47 s) ====
+
+== S01  Fokker action basics (Sections 2.2, 2.5, 2.6) ==
+  [PASS] Coulomb: int delta((ta-tb)^2-r^2) dtb = 1/r                    computed 1 | manuscript 1 | tol 1e-06
+  [PASS] Schott: work of the reaction (C A^2 w^3)                       computed -0.14269908 | manuscript -0.1427 | tol 5e-05
+  [PASS] Schott: radiated energy                                        computed 0.64269908 | manuscript 0.6427 | tol 5e-05
+  [PASS] Schott: boundary term = radiated + work                        computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Schott: boundary term value                                    computed 0.5 | manuscript 0.5 | tol 1e-12
+  [PASS] Transversality identity on the cone (max error, 200 draws)     computed 2.1868857e-15 | manuscript 0 | tol 1e-12
+  [PASS] Off-cone identity with -(k.k)/|k|^2 rho rho* (max error)       computed 2.542115e-13 | manuscript 0 | tol 1e-10
+  [PASS] Fraction of transactions within +-10 deg of the perpendicular  computed 25.78542 | manuscript 26 | tol 0.5
+  [PASS] Fraction within +-45 deg                                       computed 88.388348 | manuscript 88 | tol 0.5
+  [PASS] Fraction exactly along the force axis (measure of theta=0)     computed 9.375e-38 | manuscript 0 | tol 1e-20
+
+== S02  Incomplete coverage and the Narlikar weight (Section 2.7, Table 5.16) ==
+  [PASS] Weight w for f = 1/2, p = 0                                    computed 0.33333333 | manuscript 0.33333333 | tol 1e-15
+  [PASS] Static cover with transmission T = 1, 0.5, 0.1, 1e-3 keeps w   computed 0.33333333 0.33333333 0.33333333 0.33333333 | manuscript 0.33333333 0.33333333 0.33333333 0.33333333 | tol 1e-12
+  [PASS] Opaque-cover limits for T_p/T_f = 1/2, 1, 2                    computed 0 0.33333328 0.59999998 | manuscript 0 0.33333333 0.6 | tol 1e-06
+  [PASS] Rejected reading w(1-a)+a for a = 1/2 (vs correct 1/3)         computed 0.66666667 | manuscript 0.66666667 | tol 1e-15
+  [PASS] w = 1 for f = 1 and any p < 1                                  computed 1 1 1 | manuscript 1 1 1 | tol 1e-15
+  [PASS] Cap integrals equal the analytic expressions                   computed 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | manuscript 0.094050592 0.296875 0.5 1 0.01286071 0.15625 0.5 1 | tol 1e-12
+  [PASS] 30 deg cap: Mxx, Mzz                                           computed 0.094050592 0.01286071 | manuscript 0.0940506 0.0128607 | tol 5e-08
+  [PASS] 60 deg cap: Mxx, Mzz                                           computed 0.296875 0.15625 | manuscript 0.296875 0.15625 | tol 1e-09
+  [PASS] Hemisphere: Mxx = Mzz = 1/2                                    computed 0.5 0.5 | manuscript 0.5 0.5 | tol 1e-12
+  [PASS] Complete coverage: M = 1                                       computed 1 1 | manuscript 1 1 | tol 1e-12
+  [PASS] LCDM, transparent past (f = 7.33e-4): M = w = f/(2-f)          computed 0.00036663437 | manuscript 0.000367 | tol 5e-07
+  [PASS] LCDM, opaque past (tau_past = 22.8): w                         computed -1 | manuscript -1 | tol 1e-09
+
+== S03  Mirrors: perfect, lossless and silver (Section 2.7, Tables 5.2-5.4) ==
+  [PASS] Perfect mirror 10 nm: integral of p f = closed form            computed 1.9905457 0.018876518 | manuscript 1.9905457 0.018876518 | tol 1e-11
+  [PASS] Perfect mirror 10 nm: Table 5.2 values                         computed 1.9905457 0.018876518 | manuscript 1.99055 0.01888 | tol 6e-06
+  [PASS] Perfect mirror 100 nm: integral of p f = closed form           computed 1.3219647 1.1310013 | manuscript 1.3219647 1.1310013 | tol 1e-11
+  [PASS] Perfect mirror 100 nm: Table 5.2 values                        computed 1.3219647 1.1310013 | manuscript 1.32196 1.131 | tol 6e-06
+  [PASS] Perfect mirror 250 nm: integral of p f = closed form           computed 0.99873208 0.80686582 | manuscript 0.99873208 0.80686582 | tol 1e-11
+  [PASS] Perfect mirror 250 nm: Table 5.2 values                        computed 0.99873208 0.80686582 | manuscript 0.99873 0.80687 | tol 6e-06
+  [PASS] eps=-1e8, 30 nm: escaping power perp, par (Table 5.2)          computed 1.9162093 0.16323429 | manuscript 1.91621 0.16323 | tol 6e-06
+         (info) 30 nm: escaping + surface mode - perfect mirror = 4.37e-04
+  [PASS] eps=-1e8, 100 nm: escaping power perp, par (Table 5.2)         computed 1.3205742 1.1311501 | manuscript 1.32057 1.13115 | tol 6e-06
+         (info) 100 nm: escaping + surface mode - perfect mirror = 2.25e-05
+  [PASS] eps=-1e8, 250 nm: escaping power perp, par (Table 5.2)         computed 0.99733414 0.80686437 | manuscript 0.99733 0.80686 | tol 6e-06
+         (info) 250 nm: escaping + surface mode - perfect mirror = 1.41e-05
+  [PASS] eps=-1e8, 500 nm: escaping power perp, par (Table 5.2)         computed 1.0108944 0.97665224 | manuscript 1.01089 0.97665 | tol 6e-06
+         (info) 500 nm: escaping + surface mode - perfect mirror = 1.36e-06
+  [PASS] Surface-mode residue at 100 nm (eps = -1e8)                    computed 0.0014130638 | manuscript 0.00141 | tol 5e-06
+  [PASS] 100 nm: perfect mirror - escaping power = surface mode (rel.)  computed 0.98407601 | manuscript 1 | tol 0.02
+  [PASS] Lossy quadrature -> residue, relative loss 0.0001              computed 0.0014132033 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] Lossy quadrature -> residue, relative loss 1e-06               computed 0.0014130652 | manuscript 0.0014130638 | tol 2.8281275e-06
+  [PASS] eps = -100, 100 nm: escaping part and total                    computed 0.41991186 1.3371192 | manuscript 0.42 1.337 | tol 0.005
+  [PASS] eps = -100, lossy quadrature (1e-6) -> residue                 computed 0.9172071 | manuscript 0.91720732 | tol 1e-06
+  [PASS] Table 5.4,   5 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 15.123977 0.78262402 14.341353 5.5414762 0.2380306 5.3034456 8.735643 | manuscript 15.12 0.78 14.34 5.54 0.24 5.3 8.74 | tol 0.005000001
+  [PASS] Energy closure at   5 nm (escape + abs.prop - s<1)             computed 1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  11 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 5.7118212 0.72061479 4.9912064 1.1006424 0.3082602 0.79238221 2.637702 | manuscript 5.71 0.72 4.99 1.1 0.31 0.79 2.64 | tol 0.005000001
+  [PASS] Energy closure at  11 nm (escape + abs.prop - s<1)             computed 3.3306691e-16 -5.5511151e-17 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  20 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 4.3520415 0.62568986 3.7263516 0.7804648 0.4277485 0.3527163 1.9709904 | manuscript 4.35 0.63 3.73 0.78 0.43 0.35 1.97 | tol 0.005000001
+  [PASS] Energy closure at  20 nm (escape + abs.prop - s<1)             computed -1.110223e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4,  50 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 2.7465091 0.32337899 2.4231301 1.0590177 0.87741885 0.18159883 1.6215148 | manuscript 2.75 0.32 2.42 1.06 0.88 0.18 1.62 | tol 0.005000001
+  [PASS] Energy closure at  50 nm (escape + abs.prop - s<1)             computed -1.110223e-16 -1.110223e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 100 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.3325967 0.048012988 1.2845837 1.4400623 1.3478681 0.092194196 1.4042404 | manuscript 1.33 0.05 1.28 1.44 1.35 0.09 1.4 | tol 0.005000001
+  [PASS] Energy closure at 100 nm (escape + abs.prop - s<1)             computed 0 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 213 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.95976941 0.64425079 0.31551862 0.79084867 0.76883973 0.022008946 0.84715559 | manuscript 0.96 0.64 0.32 0.79 0.77 0.02 0.85 | tol 0.005000001
+  [PASS] Energy closure at 213 nm (escape + abs.prop - s<1)             computed 2.220446e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 322 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 1.0099804 0.92668504 0.083295363 1.1452299 1.1395443 0.0056855565 1.1001467 | manuscript 1.01 0.93 0.08 1.15 1.14 0.01 1.1 | tol 0.005000001
+  [PASS] Energy closure at 322 nm (escape + abs.prop - s<1)             computed 0 -2.220446e-16 | manuscript 0 0 | tol 1e-09
+  [PASS] Table 5.4, 426 nm: M_perp = s<1 + s>1, M_par, Tr M/3           computed 0.99542167 0.97136105 0.024060621 0.88944115 0.88784548 0.0015956745 0.92476799 | manuscript 1 0.97 0.02 0.89 0.89 0.002 0.92 | tol 0.005000001
+  [PASS] Energy closure at 426 nm (escape + abs.prop - s<1)             computed -3.3306691e-16 0 | manuscript 0 0 | tol 1e-09
+  [PASS] Note to Table 5.4: % evanescent / absorbed at 11, 20, 50, 100 nm computed 87.3838 87.613067 85.623072 85.923974 88.225818 88.702617 96.397035 97.379729 | manuscript 87.4 87.6 85.6 85.9 88.2 88.7 96.4 97.4 | tol 0.05
+  [PASS] 100 nm: propagating sector 0.0480, of which 0.0131 enters the metal computed 0.048012988 0.013095343 | manuscript 0.048 0.0131 | tol 5e-05
+  [PASS] Table 5.3, 213 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.1178963 1.1513392 | manuscript 1.118 1.151 | tol 0.0005
+  [PASS] Table 5.3, 322 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.93536512 0.92070334 | manuscript 0.935 0.921 | tol 0.0005
+  [PASS] Table 5.3, 426 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0547523 1.0691751 | manuscript 1.055 1.069 | tol 0.0005
+  [PASS] Table 5.3, 531 nm: tau/tau0 for q = 0.69, 0.86                 computed 0.95988994 0.95049695 | manuscript 0.96 0.95 | tol 0.0005
+  [PASS] Table 5.3, 636 nm: tau/tau0 for q = 0.69, 0.86                 computed 1.0362072 1.045534 | manuscript 1.036 1.046 | tol 0.0005
+  [PASS] Continuous extrema of tau/tau0 (nm)                            computed 214.51683 322.94135 427.79112 531.42952 634.49991 | manuscript 214.5 322.9 427.8 531.4 634.5 | tol 0.06
+  [PASS] q = 0.75: tau/tau0 at 20, 11, 5 nm                             computed 0.57862241 0.44877734 0.14702137 | manuscript 0.579 0.449 0.147 | tol 0.0005
+
+== S04  Fit to Drexhage's data (Section 2.7, Tables 5.17, 5.21) ==
+  [PASS] Table 5.21 has 96 points with increasing distance              computed 96 1 | manuscript 96 1 | tol 0
+  [PASS] Printed fit column: rms residual / mean (%)                    computed 2.3003129 | manuscript 2.3 | tol 0.005
+  [PASS] Mean measured lifetime (us)                                    computed 777.56875 | manuscript 777.6 | tol 0.05
+  [PASS] Two points nearest the metal: share of squared residuals (%)   computed 37.426623 | manuscript 37 | tol 0.5
+  [PASS] Random orientation: tau0 (us), q                               computed 635.28924 0.75580008 | manuscript 635.289 0.7558 | tol 0.005 2e-05
+  [PASS] Random orientation: formal errors of tau0, q                   computed 2.804271 0.0099113824 | manuscript 2.8 0.0099 | tol 0.02 0.0002
+  [PASS] Random orientation: rms residual (us) and % of mean            computed 17.890174 2.3007835 | manuscript 17.89 2.3008 | tol 0.01 0.0002
+  [PASS] Lag-one correlation of neighbouring residuals                  computed 0.78873924 | manuscript 0.79 | tol 0.005
+  [PASS] Parallel dipoles only: tau0, q, rms %                          computed 759.17212 0.57703773 5.9907123 | manuscript 759.17 0.577 5.99 | tol 0.05 0.0005 0.01
+  [PASS] Perpendicular dipoles only: tau0, q, rms %                     computed 565.44517 0.42759588 14.280675 | manuscript 565.45 0.4276 14.28 | tol 0.05 0.0005 0.01
+  [PASS] Free perpendicular fraction: tau0, q, F                        computed 624.23833 0.76465333 0.35976449 | manuscript 624.24 0.76465 0.35976 | tol 0.05 0.0001 0.0001
+  [PASS] Free fraction: standard error of F and (F - 1/3)/se            computed 0.011391693 2.320213 | manuscript 0.0114 2.32 | tol 0.0002 0.01
+  [PASS] Free fraction: rms %                                           computed 2.2391183 | manuscript 2.2391 | tol 0.0005
+  [PASS] Without the two points below 13 nm: F, its error, rms %        computed 0.33810882 0.010197055 1.8052255 | manuscript 0.33811 0.0102 1.8052 | tol 0.0001 0.0002 0.0005
+  [PASS] Single interface, random orientation: rms %                    computed 12.387279 | manuscript 12.387 | tol 0.005
+  [PASS] Single interface, free fraction: F and q at the bound 1        computed 0.061458501 1 | manuscript 0.0615 1 | tol 0.0005 1e-06
+  [PASS] Single interface, free fraction: rms %                         computed 4.2817122 | manuscript 4.28 | tol 0.01
+  [PASS] 100 nm: inverse mean rate and integrated lifetime (us)         computed 521.59519 626.8322 | manuscript 521.6 626.8 | tol 0.05
+  [PASS] Two-interface components at 100 nm (M_perp, M_par)             computed 0.47989939 1.6914376 | manuscript 0.48 1.69 | tol 0.005
+
+== S05  Thomson optical depths (Section 2.8, Table 5.1) ==
+  [PASS] Prefactor n_e0 sigma_T c / H0                                  computed 0.0020088941 | manuscript 0.002 | tol 5e-05
+  [PASS] LCDM future (Omega_m = 0.315): closed form 2/(3(1+sqrt(1-Om))) computed 0.00073277965 | manuscript 0.00073277965 | tol 1e-12
+  [PASS] LCDM future optical depth                                      computed 0.00073277965 | manuscript 0.000733 | tol 5e-06
+  [PASS] Einstein-de Sitter future optical depth                        computed 0.0013392627 | manuscript 0.00134 | tol 5e-06
+  [PASS] LCDM: fraction never scattered (%)                             computed 99.926749 | manuscript 99.93 | tol 0.005
+  [PASS] Steady state: tau = 1 after (years)                            computed 7.1895361 | manuscript 7.2 | tol 0.05
+  [PASS] Maximum comoving distance of a ray (billion light-years)       computed 16.604584 | manuscript 16.6 | tol 0.05
+  [PASS] LCDM past tau at z = 7.7, 1100, 1200, 1500                     computed 0.052456688 1.178542 3.2408588 22.732603 | manuscript 0.053 1.18 3.2 22.8 | tol 0.001 0.005 0.05 0.1
+  [PASS] LCDM: z where tau = 1                                          computed 1085.1484 | manuscript 1085 | tol 1
+  [PASS] EdS past tau at z = 7.7, 1100, 1200, 1500                      computed 0.030321381 0.74530244 2.0762335 14.954392 | manuscript 0.03 0.75 2.1 15 | tol 0.001 0.005 0.05 0.1
+  [PASS] EdS: z where tau = 1                                           computed 1126.9317 | manuscript 1127 | tol 1
+
+== S06  Free field R and nonradiating sources (Section 2.8, Table 5.6) ==
+  [PASS] t =  -60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  -20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  -20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   20: max|R|, max|rR|, shell energy                        computed 0.025031348 0.5 0.44311346 | manuscript 0.025 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   20: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =   60: max|R|, max|rR|, shell energy                        computed 0.0083344911 0.5 0.44311346 | manuscript 0.0083333333 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =   60: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] t =  100: max|R|, max|rR|, shell energy                        computed 0.00500025 0.5 0.44311346 | manuscript 0.005 0.5 0.4431 | tol 0.0003 0.0015 0.0001
+  [PASS] t =  100: |R| beyond |t| + 8 sigma below 1e-15                 computed 1 | manuscript 1 | tol 0
+  [PASS] Two pulses, k = 1.0: |A - B|/|A| = 2|sin(k pi)|                computed 2.6954917e-16 | manuscript 2.4492936e-16 | tol 1e-12
+  [PASS] Two pulses, k = 1.5: |A - B|/|A| = 2|sin(k pi)|                computed 2 | manuscript 2 | tol 1e-12
+  [PASS] Two pulses, k = 2.0: |A - B|/|A| = 2|sin(k pi)|                computed 4.8727238e-16 | manuscript 4.8985872e-16 | tol 1e-12
+  [PASS] S = h'' + k^2 h: max |int S e^{ik eta}| over 150 modes         computed 8.4036615e-15 | manuscript 0 | tol 1e-10
+  [PASS] Fixed-profile pulse h: |int h e^{i eta}| at k = 1 (nonzero)    computed 0.31026065 | manuscript 0.3103 | tol 0.0001
+  [PASS] Two shells: (8 pi/3) int |f''|^2 du                            computed 543.39034 | manuscript 543.39034 | tol 5e-05
+  [PASS] Two shells: time-integrated flux at r = 2.25                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.00                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+  [PASS] Two shells: time-integrated flux at r = 3.75                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
+
+== S07  Fresnel quartic, direct-interaction kernel, Lorentz and Fizeau (Sections 2.9-2.10) ==
+  [PASS] Table 5.7: W for eps = mu = 1 is (w^2 - k^2)^2                 computed 4.6935789e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: W for eps = lambda, mu = 1/lambda is lambda^3 (w^2 - k^2)^2 computed 4.3157011e-12 | manuscript 0 | tol 1e-09
+  [PASS] Table 5.7: uniaxial eps = diag(2,2,3) factorizes into two cones computed 8.5640384e-12 | manuscript 0 | tol 1e-09
+  [PASS] Biaxial eps = diag(2,3,5): W = 30w^4 - (16x^2+21y^2+25z^2)w^2 + A B computed 1.8633983e-12 | manuscript 0 | tol 1e-08
+  [PASS] Section P2: eps = mu = diag(2,2,3) gives W = 12(w^2 - (x^2+y^2)/6 - z^2/4)^2 computed 3.4922065e-13 | manuscript 0 | tol 1e-08
+  [PASS] Biaxial: (d,c) from the first two equations leave the third off by -6 computed -6 | manuscript -6 | tol 1e-12
+  [PASS] Table 5.9: eps = -1 gives W = -(k^2 + w^2)^2 < 0, no real wave computed -1.1615195 | manuscript -1.1615195 | tol 1e-09
+  [PASS] Table 5.5: J.D.J independent of the gauge (relative spread)    computed 4.3132409e-14 | manuscript 0 | tol 1e-06
+  [PASS] Table 5.5: J.D(2k).J / J.D(k).J (conserved currents)           computed 0.25 | manuscript 0.25 | tol 1e-09
+  [PASS] Table 5.5: kernel / (-Ja.Jb / k_mu k^mu), isotropic vacuum     computed 1 1 | manuscript 1 1 | tol 1e-06
+  [PASS] Static limit: J.D.J = rho_a rho_b/|k|^2                        computed 0.35144507 | manuscript 0.35144507 | tol 1e-10
+  [PASS] Isotropic, on shell: dim ker M = 3 (gauge + 2 polarizations)   computed 3 | manuscript 3 | tol 0
+  [PASS] Uniaxial, simple sheet: dim ker M = 2                          computed 2 | manuscript 2 | tol 0
+  [PASS] Uniaxial, optic axis (sheets meet): dim ker M = 3              computed 3 | manuscript 3 | tol 0
+  [PASS] Table 5.8: W(Lambda k)/W(k), beta = 0.6, isotropic             computed 1 | manuscript 1 | tol 1e-12
+  [PASS] Table 5.8: phase velocity in moving water, v = 0, 0.1, 0.3, 0.6 computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 2e-08
+  [PASS] Relativistic addition (c/n + v)/(1 + v/(n c))                  computed 0.75018755 0.79085834 0.85725658 0.93109157 | manuscript 0.75018755 0.79085834 0.85725658 0.93109157 | tol 1e-12
+  [PASS] Drag coefficient (small v) and Fresnel 1 - 1/n^2               computed 0.43689089 0.43721864 | manuscript 0.4372 0.4372 | tol 0.0006
+
+== S08  Cherenkov condition and matter cone (Section 2.11, Table 5.10) ==
+  [PASS] Ordinary sheet: limiting speed at 0, 30, 60, 90 deg            computed 0.70710678 0.70710678 0.70710678 0.70710678 | manuscript 0.7071 0.7071 0.7071 0.7071 | tol 0.0001
+  [PASS] Extraordinary sheet: numerical limiting speed                  computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.7071 0.6667 0.603 0.5774 | tol 0.0001
+  [PASS] Extraordinary sheet: ray surface 1/sqrt(3 sin^2 + 2 cos^2)     computed 0.70710678 0.66666667 0.60302269 0.57735027 | manuscript 0.70710678 0.66666667 0.60302269 0.57735027 | tol 1e-06
+  [PASS] Isotropic vacuum: limiting speed                               computed 1 | manuscript 1 | tol 1e-09
+  [PASS] Frank-Tamm: zero below and at threshold (beta = 0.6, 1/n)      computed -0 0 | manuscript 0 0 | tol 1e-15
+  [PASS] Frank-Tamm: linear in w above threshold (beta = 0.8)           computed 2 | manuscript 2 | tol 1e-12
+
+== S09  Light deflection in the effective medium (Section 2.12, Table 5.11) ==
+  [PASS] Deflection for gamma = -1, 0, 1 equals (1+gamma)/2 x 4GM/(c^2 b) computed 0 0.87559662 1.7511962 | manuscript 0 0.87559516 1.7511903 | tol 0.0005
+  [PASS] Table 5.11 values (arcsec)                                     computed 0 0.87559662 1.7511962 | manuscript 0 0.8758 1.7515 | tol 0.002
+  [PASS] Conformal factor only (gamma = -1): no deflection              computed 0 | manuscript 0 | tol 1e-12
+
+== S10  Tails of the Green function in Schwarzschild (Section 2.13, Table 5.12) ==
+         (info) l = 1: |psi| at t = 200, 800, 1600: 1.91e-03 2.85e-08 6.87e-10; peak 0.912
+         (info) l = 1: exponent fitted against t: -5.43 (manuscript -5.19; depends on the time origin)
+         (info) l = 2: |psi| at t = 200, 800, 1600: 2.57e-04 9.19e-11 5.07e-13; peak 0.766
+         (info) l = 2: exponent fitted against t: -7.53 (manuscript -7.24; depends on the time origin)
+  [PASS] Tail exponent (time since the direct pulse), l = 1 and 2: Price -(2l+3) computed -5.0472352 -7.004226 | manuscript -5 -7 | tol 0.1
+         (info) flat l = 1: max |psi| after t = 300, relative to the peak: 1.9e-14
+  [PASS] Flat space: late signal / Schwarzschild tail at t = 800 (orders below) computed 1 | manuscript 1 | tol 0
+
+== S11  Axion and skewon parts (Section 2.14, Table 5.13) ==
+  [PASS] Real skewon: complex frequencies 0.98542 +- 0.09758i           computed 0.09757616 0.98542355 | manuscript 0.09758 0.98542 | tol 0.0001
+  [PASS] Real skewon: eps is not Hermitian (|eps - eps^H| > 0)          computed 1 | manuscript 1 | tol 0
+  [PASS] Imaginary skewon: frequencies 0.91287 and 1.11803              computed 0.91287093 1.118034 | manuscript 0.91287 1.11803 | tol 1e-05
+  [PASS] Imaginary skewon: Hermitian                                    computed 0 | manuscript 0 | tol 1e-15
+  [PASS] Constant axion: contribution to the wave operator              computed 0 | manuscript 0 | tol 1e-14
+  [PASS] Varying axion, k = 1: w = 1.048809, 0.948683                   computed 1.0488088 0.9486833 | manuscript 1.048809 0.948683 | tol 1e-06
+  [PASS] Varying axion, k = 0.05: imaginary branch w = 0.05i            computed 0 0.05 | manuscript 0 0.05 | tol 1e-12
+  [PASS] Rotation of polarization for Delta alpha = 0.6 rad             computed 0.3 | manuscript 0.3 | tol 0
+
+== S12  Cross force in Schwarzschild, static Copson-Linet kernel (Section 2.15, Table 5.15) ==
+  [PASS] beta r^3/M, radial, r = 2.5M ... 50M (with Linet monopole)     computed 1.9999996 2.0000002 1.9999999 2 2.0000001 2 1.9999997 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] beta r^3/M, transverse, r = 2.5M ... 50M (with Linet monopole) computed 2 2 2 2 2 2 2 | manuscript 2 2 2 2 2 2 2 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (radial)            computed 3.7710487e-07 | manuscript 0 | tol 1e-06
+  [PASS] Without the monopole term: beta r^3/M -> 0 (transverse)        computed 2.6852074e-10 | manuscript 0 | tol 1e-06
+  [PASS] alpha l / (F l) -> 1 (weight of the interaction energy)        computed 0.99999997 | manuscript 1 | tol 0.001
+  [PASS] Flat-space control: beta = 0                                   computed 3.6270907e-12 | manuscript 0 | tol 1e-09
+
+== S13  Gravitation of the nonlocal energy: estimates (Section 2.15, Table 5.14) ==
+  [PASS] Body of N equal charges: F_Fokker/F_Maxwell = 1 - 1/N          computed 0 0.5 0.999999 1 | manuscript 0 0.5 0.999999 1 | tol 1e-15
+  [PASS] Electron at the Earth's surface: Smith-Will force / weight = r_e/R computed 4.4230738e-22 | manuscript 4.4e-22 | tol 5e-24
+  [PASS] Electron on a neutron star (12 km)                             computed 2.3482836e-19 | manuscript 2.3e-19 | tol 5e-21
+  [PASS] Neutral matter, Earth's surface: coefficient of (2Z/A)         computed 2.4264094e-25 | manuscript 2.4e-25 | tol 5e-27
+  [PASS] Neutral matter, neutron star: coefficient of (2Z/A)            computed 1.2882212e-22 | manuscript 1.3e-22 | tol 5e-24
+  [PASS] Ti - Pt difference in the MICROSCOPE orbit (710 km)            computed 2.6100942e-26 | manuscript 2.5e-26 | tol 1.5e-27
+  [PASS] Reissner-Nordstrom length of the electron (m)                  computed 1.3806785e-36 | manuscript 1.4e-36 | tol 5e-38
+  [PASS] Sgr A* (4.3e6 Msun, 8.2 kpc): captured fraction                computed 4.2506206e-21 | manuscript 4.3e-21 | tol 1e-22
+  [PASS] M87* (6.5e9 Msun, 16.8 Mpc): captured fraction                 computed 2.3139357e-21 | manuscript 2.3e-21 | tol 1e-22
+
+== S14  Time refraction in the continuum (Section 2.12, Table 5.18) ==
+  [PASS] New frequency sqrt(k^2 + wp2^2) for the measured k = 0.14518   computed 0.17628736 | manuscript 0.17629 | tol 5e-06
+  [PASS] Exact single-mode bound w1/w2 for k = 0.14520                  computed 0.89112285 | manuscript 0.891123 | tol 5e-07
+  [PASS] Exact carrier w0 = 2 pi/40: k and bound                        computed 0.14516891 0.89108928 | manuscript 0.145169 0.891089 | tol 5e-07
+  [PASS] Sudden switch: forward, backward, stationary, total            computed 0.89408641 0.0029635585 0.05627831 0.95332828 | manuscript 0.894086 0.002964 0.056278 0.953328 | tol 1e-06
+  [PASS] Wronskian: |a|^2 - |b|^2 = w1/w2                               computed 0.89112285 | manuscript 0.89112285 | tol 1e-15
+  [PASS] Ramp sigma = 0.01: U = fwd + bwd + stat, U >= w1/w2, Wronskian computed -1.0408341e-16 1 5.5596638e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 1: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 4.1633363e-17 1 9.7787334e-12 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 5: U = fwd + bwd + stat, U >= w1/w2, Wronskian    computed 2.7755576e-16 1 3.064482e-11 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 15: U = fwd + bwd + stat, U >= w1/w2, Wronskian   computed 1.6290138e-17 1 1.0301826e-10 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Ramp sigma = 150: U = fwd + bwd + stat, U >= w1/w2, Wronskian  computed -8.8067239e-30 1 1.0444372e-09 | manuscript 0 1 0 | tol 1e-09 0 1e-07
+  [PASS] Slow ramp: U -> w1/w2 (adiabatic limit)                        computed 0.89112285 | manuscript 0.89112285 | tol 1e-08
+  [PASS] Very fast ramp reproduces the sudden projection                computed 0.95332807 | manuscript 0.95332828 | tol 0.0001
+  [PASS] Two populations: K_rel/U0 at the switch                        computed 0.046671723 | manuscript 0.0467 | tol 5e-05
+  [PASS] Field + mean drift + relative motion = initial energy          computed 1 | manuscript 1 | tol 1e-14
+  [PASS] Two populations in time: effective energy stays 1 - K_rel      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Two populations in time: field + both populations stays 1      computed 9.3004493e-12 | manuscript 0 | tol 1e-08
+  [PASS] Gaussian packet: fwd, bwd, stat, sudden, slow                  computed 0.89176757 0.0032112197 0.05665899 0.95163778 0.88855635 | manuscript 0.891768 0.003211 0.056659 0.951638 0.888556 | tol 1e-06
+  [PASS] Gaussian packet: relative motion holds 1 - 0.951638            computed 0.048362223 | manuscript 0.0484 | tol 5e-05
+  [PASS] Transmitted packet: fwd, bwd, stat, sudden, slow               computed 0.89178633 0.0032099668 0.056652304 0.9516486 0.88857636 | manuscript 0.891786 0.00321 0.056652 0.951649 0.888576 | tol 1e-06
+
+== S15  Charge sheets: time refraction by direct action (Section 2.12, Table 5.18) ==
+         (info) h = 1.00: sudden 0.9515903, gradual (+300) 0.8890969, gradual (+600) 0.8888832
+         (info) h = 0.50: sudden 0.9516275, gradual (+300) 0.8888696, gradual (+600) 0.8886539
+         (info) h = 0.25: sudden 0.9516373, gradual (+300) 0.8888133, gradual (+600) 0.8885967
+  [PASS] Step 1, sudden switch: U_after/U_before, work, balance         computed 0.95159033 -0.04814113 -0.00026854033 | manuscript 0.9516 -0.0481 -0.0003 | tol 5e-05 5e-05 5e-05
+  [PASS] Step 1, gradual, read 300 after: U, work, balance              computed 0.88909693 -0.11070201 -0.00020105447 | manuscript 0.8891 -0.1107 -0.0002 | tol 5e-05 5e-05 5e-05
+  [PASS] Step 1, gradual, read 600 after: U, work                       computed 0.8888832 -0.11091524 | manuscript 0.8889 -0.1109 | tol 5e-05 5e-05
+  [PASS] Gradual: residual falls by ~4 when the step is halved          computed 3.9781351 3.9944398 | manuscript 3.98 3.98 | tol 0.02 0.02
+  [PASS] Extrapolated sudden switch vs probe packet with entrance transmission computed 0.95164142 | manuscript 0.951649 | tol 1e-05
+  [PASS] Extrapolated gradual switch (read 600 after) vs probe packet   computed 0.88857789 | manuscript 0.888576 | tol 3e-06
+  [PASS] Literal retarded sum versus recursion (max difference)         computed 3.3306691e-16 | manuscript 0 | tol 1e-12
+
+==== 190 checks, 190 passed, 0 failed (55 s) ====
