@@ -1,0 +1,14 @@
+# Lean / Lake build products and downloaded dependencies
+lean/.lake/
+# Octave / MATLAB
+octave-workspace
+*.asv
+*.mat
+# Python
+__pycache__/
+*.pyc
+# OS
+.DS_Store
+Thumbs.db
+# Word lock files
+~$*
