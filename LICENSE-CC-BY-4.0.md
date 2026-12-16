@@ -1,7 +1,7 @@
 # Manuscript and data: Creative Commons Attribution 4.0 International
 
 Copyright (c) 2026 Tagnect L.L.C. (Wyoming, USA), Research and Development Department
-Author: Iêso Dutra Júnior
+Author: Ieso Dutra Junior
 
 The files in `manuscript/` (English and Portuguese versions of *Hypothesis on
 the nature of electromagnetic wave propagation in spacetime*) and in `data/` are
@@ -15,7 +15,7 @@ license, and indicate if changes were made.
 
 Suggested attribution:
 
-> Iêso Dutra Júnior (Research and Development Department, Tagnect L.L.C.),
+> Ieso Dutra Junior (Research and Development Department, Tagnect L.L.C.),
 > *Hypothesis on the nature of electromagnetic wave propagation in spacetime*
 > (2026), licensed under CC BY 4.0.
 

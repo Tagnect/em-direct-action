@@ -1,7 +1,7 @@
 # Hipótese acerca da natureza da propagação de onda eletromagnética no espaço-tempo
 
 **Departamento de Pesquisa e Desenvolvimento, Tagnect L.L.C.** (Wyoming, EUA)
-**Autor:** Iêso Dutra Júnior · [Read in English](README.md)
+**Autor:** Ieso Dutra Junior · [Read in English](README.md)
 
 Este repositório reúne o manuscrito (original em inglês e tradução para o
 português) e dois conjuntos independentes de verificações, para que qualquer
@@ -143,7 +143,7 @@ código rode tanto no MATLAB quanto no Octave).
 
 Veja `CITATION.cff` (o GitHub mostra o botão "Cite this repository"). Em resumo:
 
-> Dutra Júnior, I. (2026). *Hypothesis on the nature of electromagnetic wave
+> Dutra Junior, I. (2026). *Hypothesis on the nature of electromagnetic wave
 > propagation in spacetime* (manuscript, code and proofs). Research and
 > Development Department, Tagnect L.L.C. https://github.com/tagnect/em-direct-action
 
