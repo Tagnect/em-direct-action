@@ -1,0 +1,29 @@
+name: Reproduction report
+description: Report the result of running the Lean proofs or the MATLAB/Octave checks
+title: "[Reproduction] "
+labels: ["reproduction"]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: What did you run?
+      options: ["Lean (lake build)", "MATLAB run_all", "GNU Octave run_all", "Python charge_sheets.py", "Other"]
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, and MATLAB/Octave/Lean version
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Last lines of the output (for MATLAB/Octave, the summary line and any [FAIL] lines from results.txt)
+      render: text
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Differences from the manuscript, suggested corrections, or new tests
