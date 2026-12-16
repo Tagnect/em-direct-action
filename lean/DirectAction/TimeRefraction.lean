@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Tagnect L.L.C., Research and Development Department.
-Author: Iêso Dutra Júnior. Released under the MIT license (see LICENSE).
+Author: Ieso Dutra Junior. Released under the MIT license (see LICENSE).
 
 Section 2.12 (time refraction). Algebraic facts used in the energy balance of a
 temporal boundary and of the charge-sheet model.

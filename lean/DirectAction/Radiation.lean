@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Tagnect L.L.C., Research and Development Department.
-Author: Iêso Dutra Júnior. Released under the MIT license (see LICENSE).
+Author: Ieso Dutra Junior. Released under the MIT license (see LICENSE).
 
 Sections 2.5, 2.8 and 2.15: integrals and identities behind radiated power,
 the two-shell example and the static kernel.

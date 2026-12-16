@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Tagnect L.L.C., Research and Development Department.
-Author: Iêso Dutra Júnior. Released under the MIT license (see LICENSE).
+Author: Ieso Dutra Junior. Released under the MIT license (see LICENSE).
 
 Sections 2.9 and 2.10 (premetric electrodynamics): the Fresnel quartic of
 local, linear constitutive laws, written for diagonal media as the
