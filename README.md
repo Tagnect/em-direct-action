@@ -138,11 +138,25 @@ runs in both MATLAB and Octave).
 
 ## How to cite
 
-See `CITATION.cff` (GitHub shows a "Cite this repository" button). In short:
+Please cite the archived preprint. The DOI always resolves to the latest version:
 
 > Dutra Junior, I. (2026). *Hypothesis on the nature of electromagnetic wave
-> propagation in spacetime* (manuscript, code and proofs). Research and
-> Development Department, Tagnect L.L.C. https://github.com/tagnect/em-direct-action
+> propagation in spacetime* [Preprint]. Research and Development Department,
+> Tagnect L.L.C. Zenodo. https://doi.org/10.5281/zenodo.25342492
+
+BibTeX:
+
+```bibtex
+@techreport{DutraJunior2026,
+  author      = {Dutra Junior, Ieso},
+  title       = {Hypothesis on the nature of electromagnetic wave propagation in spacetime},
+  institution = {Research and Development Department, Tagnect L.L.C.},
+  type        = {Preprint},
+  year        = {2026},
+  doi         = {10.5281/zenodo.25342492},
+  url         = {https://doi.org/10.5281/zenodo.25342492}
+}
+```
 
 ## License
 
