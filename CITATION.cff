@@ -16,7 +16,7 @@ authors:
     country: "US"
 version: "1.0.0"
 date-released: "2026-12-16"
-license: [MIT, CC-BY-4.0]
+license: CC-BY-4.0
 repository-code: "https://github.com/tagnect/em-direct-action"
 keywords:
   - direct-action electrodynamics
