@@ -1,0 +1,26 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Hypothesis on the nature of electromagnetic wave propagation in spacetime",
+  "description": "Manuscript (English and Brazilian Portuguese), Lean 4 proofs and MATLAB/Octave numerical checks of a direct-action (Fokker, Wheeler-Feynman) account of electromagnetic propagation with a premetric null cone and a future boundary condition.",
+  "creators": [
+    {
+      "name": "Dutra Junior, Ieso",
+      "affiliation": "Research and Development Department, Tagnect L.L.C., Wyoming, USA"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "direct-action electrodynamics",
+    "Wheeler-Feynman absorber theory",
+    "Fokker action",
+    "premetric electrodynamics",
+    "electromagnetism",
+    "time refraction",
+    "formal verification",
+    "Lean 4",
+    "MATLAB",
+    "Octave"
+  ]
+}
