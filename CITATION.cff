@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
+message: "If you use this work, please cite it using the preferred citation below."
 title: "Hypothesis on the nature of electromagnetic wave propagation in spacetime"
 abstract: >-
   Manuscript (English and Brazilian Portuguese), Lean 4 proofs and
@@ -14,14 +14,35 @@ authors:
   - name: "Tagnect L.L.C., Research and Development Department"
     region: "Wyoming"
     country: "US"
-version: "1.0.0"
-date-released: "2026-12-16"
+version: "1.0.2"
+date-released: "2026-12-17"
+doi: "10.5281/zenodo.25342492"
 license: CC-BY-4.0
 repository-code: "https://github.com/tagnect/em-direct-action"
 keywords:
   - direct-action electrodynamics
   - Wheeler-Feynman absorber theory
+  - Fokker action
   - premetric electrodynamics
+  - electromagnetism
   - time refraction
+  - formal verification
   - Lean 4
   - MATLAB
+  - Octave
+preferred-citation:
+  type: report
+  title: "Hypothesis on the nature of electromagnetic wave propagation in spacetime"
+  authors:
+    - family-names: "Dutra Junior"
+      given-names: "Ieso"
+      affiliation: "Research and Development Department, Tagnect L.L.C., Wyoming, USA"
+  institution:
+    name: "Tagnect L.L.C., Research and Development Department"
+    region: "Wyoming"
+    country: "US"
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25342492"
+  year: 2026
+  url: "https://doi.org/10.5281/zenodo.25342492"
