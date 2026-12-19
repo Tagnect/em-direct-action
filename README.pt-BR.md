@@ -13,7 +13,7 @@ interessado possa reproduzir e testar as afirmações do trabalho:
 | `lean/` | Provas verificadas por máquina das identidades algébricas e analíticas em que o argumento se apoia | Lean 4 + Mathlib |
 | `matlab/` | Verificações numéricas e simulações de cada etapa que exige cálculo, cada uma comparada ao número impresso no manuscrito | MATLAB ou GNU Octave |
 | `python/` | O programa original das folhas de carga da Seção 2.12 (Tabela 5.18) | Python 3 + NumPy |
-| `data/` | Dados de entrada: os 96 pontos de Drexhage (Tabela 5.21) e uma história de ionização do CAMB (Tabela 5.1) | CSV |
+| `data/` | Dados de entrada: os 96 pontos de Drexhage (Tabela 5.21), uma história de ionização do CAMB (Tabela 5.1), o fator de forma da largura finita e os espectros de pares de léptons do CMS e do ATLAS (Seção 2.17; fontes em `data/SOURCES.md`) | CSV |
 | `tools/` | Script que regenera `data/camb_opacity.csv` com o CAMB | Python |
 
 ## A hipótese em um parágrafo
@@ -71,12 +71,13 @@ python3 python/charge_sheets.py
 
 ## Situação das verificações
 
-Verificado antes da publicação no GNU Octave 10.3 e no Lean 4.37.0 / Mathlib v4.37.0:
+Verificado antes da publicação (versão 1.0.3) no GNU Octave 11.3.0 e no Lean 4.37.0 / Mathlib v4.37.0:
 
-* **Lean:** 38 teoremas em 6 arquivos, todos compilados, sem `sorry`.
-* **MATLAB/Octave:** 190 verificações em 15 scripts, 190 aprovadas, 0 reprovadas
-  (cerca de 50 s em dois núcleos). O registro dessa execução está em
-  `matlab/results.txt`.
+* **Lean:** 56 teoremas em 9 arquivos, todos compilados, sem `sorry`.
+* **MATLAB/Octave:** 244 verificações em 20 scripts, 244 aprovadas, 0 reprovadas
+  (cerca de 90 s em dois núcleos). O registro dessa execução está em
+  `matlab/results.txt`. Os pseudoexperimentos opcionais do s19
+  (`s19_ntoys = 4000; s19_lhc_dilepton_cms`, cerca de 30 minutos) não fazem parte do `run_all`.
 
 O código MATLAB usa apenas o MATLAB básico (sem toolboxes): `integral`, `fzero`,
 `fminbnd`, `fminsearch`, `ode45`, `interp1`, `polyfit`. Foi escrito para rodar
@@ -93,6 +94,9 @@ não no MATLAB.
 | `Premetric.lean` | §2.9–2.11 | Determinante de Fresnel da matriz de onda no vácuo e em meios isotrópico, uniaxial (fatora em duas folhas) e biaxial; invariância de `(ω²−k²)²` sob boost; ausência de cone real em assinatura euclidiana |
 | `TimeRefraction.lean` | §2.12 | Identidade das duas populações (movimento comum + energia interna não negativa); amplitudes da troca súbita; cota de energia por MA–MG; cota do wronskiano |
 | `Radiation.lean` | §2.5, §2.8, §2.11, §2.15 | `∫₀^π sin³ = 4/3` (Larmor); médias no período; identidade do fluxo das duas cascas; `2(1−cos θ) = 4 sen²(θ/2)` e a forma estável da separação; limiar de Cherenkov `nβ ≥ 1` |
+| `DirectAction/Kernel.lean` | §2.16 | Separação da interação de Fokker em partes de Coulomb e transversal no espaço de Fourier; projeção transversal; potência na zona próxima `1 + (kr)²`, amplitude dentro de `(kr)²/2`, atraso de fase |
+| `DirectAction/FiniteWidth.lean` | §2.17 | Primeiro momento nulo de um perfil simétrico; momentos da caixa e da caixa de um só lado; tempo mínimo de transferência `√max(0, L² − ε)`. As transformadas de Fourier e o limite que elimina o termo em Q² não estão formalizados |
+| `DirectAction/Opacity.lean` | §2.18 | Peso `w = tanh[(τ_f − τ_p)/2]`; `w < 1` para profundidades finitas; sinal de `w`; escape `e^{−τ}` estritamente decrescente |
 
 O Lean verifica a álgebra e a análise dessas etapas; não verifica se os
 postulados físicos são verdadeiros. Cada enunciado é a identidade exata usada no
@@ -117,6 +121,11 @@ texto, com suas hipóteses explícitas.
 | `s13_gravity_estimates` | §2.15, Tabela 5.14 | Ordens de grandeza da gravitação da energia em trânsito |
 | `s14_time_refraction` | §2.12, Tabela 5.18 | Refração temporal no contínuo: modo único, cota do wronskiano, pacotes, duas populações |
 | `s15_charge_sheets` | §2.12, Tabela 5.18 | Refração temporal por ação direta: somas retardadas sobre folhas de carga, convergência no passo, extrapolação |
+| `s16_kernel_split_near_zone` | §2.16 | Partes instantânea (de Coulomb) e transversal do núcleo de Fokker; fase e amplitude na zona próxima |
+| `s17_finite_width_cone` | §2.17 | Cone de largura finita: potencial estático, momentos dos perfis, fatores de forma do tipo tempo e do tipo espaço, contraexemplo de Cauchy, tempo mínimo de transferência |
+| `s18_opacity_weight` | §2.18 | Peso do absorvedor material a partir das profundidades ópticas do futuro e do passado |
+| `s19_lhc_dilepton_cms` | §2.17 | Ajuste por verossimilhança perfilada aos espectros de pares de léptons do CMS a 13 TeV, variações, pseudoexperimentos opcionais |
+| `s20_lhc_dilepton_atlas` | §2.17 | Espectros do ATLAS diante do fundo simulado, reduções previstas, combinação com o CMS |
 
 As funções comuns ficam em `matlab/common/` (uma função por arquivo, para que o
 código rode tanto no MATLAB quanto no Octave).

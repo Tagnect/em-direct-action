@@ -10,7 +10,10 @@ for l = 1:2
     c0 = polyfit(log(t(sel)), log(abs(psi(sel))), 1);
     a = abs(interp1(t, psi, [200 800 1600]));
     fprintf('         (info) l = %d: |psi| at t = 200, 800, 1600: %.2e %.2e %.2e; peak %.3f\n', l, a, max(abs(psi)));
-    fprintf('         (info) l = %d: exponent fitted against t: %.2f (manuscript %.2f; depends on the time origin)\n', l, c0(1), -5.19 - 2.05*(l - 1));
+    tab = [0.912 1.9e-3 2.9e-8 6.9e-10 -5.43; 0.766 2.6e-4 9.2e-11 5.1e-13 -7.53];   % Table 5.12
+    check(sprintf('Table 5.12, l = %d: peak and |psi| at t = 200, 800, 1600 (2 digits)', l), ...
+          [max(abs(psi)) a]./tab(l, 1:4), [1 1 1 1], [0.001 0.03 0.03 0.03]);
+    check(sprintf('Table 5.12, l = %d: exponent fitted against t (600 <= t <= 1600)', l), c0(1), tab(l, 5), 0.005);
     T{l} = t; Y{l} = psi;
 end
 check('Tail exponent (time since the direct pulse), l = 1 and 2: Price -(2l+3)', expo, [-5 -7], 0.1);

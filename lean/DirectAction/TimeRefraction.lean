@@ -24,18 +24,23 @@ theorem two_population_internal_nonneg (n₁ n₂ v₁ v₂ : ℝ) (h₁ : 0 ≤
   have : 0 ≤ n₁ * n₂ / (n₁ + n₂) := div_nonneg (mul_nonneg h₁ h₂) (add_nonneg h₁ h₂)
   exact mul_nonneg this (sq_nonneg _)
 
-/-- Sudden switch from index `n₁` to `n₂` with continuous `D` and `B`: the
-forward and backward amplitudes are `(n₁ n₂ + n₁²)/(2 n₂²)` and
-`(n₁ n₂ - n₁²)/(2 n₂²)` of the incident `E`, and they satisfy
-`forward - backward = n₁/n₂` (continuity of `B`, with `E` scaled by `n₁/n₂`
-through continuity of `D`). -/
+/-- Sudden switch from index `n₁` to `n₂` with continuous `D` and `B`, for an
+incident wave of unit `E`. With the backward amplitude counted with the sign of
+its magnetic field, the forward and backward amplitudes of `E` are
+`f = (n₁ n₂ + n₁²)/(2 n₂²)` and `b = (n₁ n₂ - n₁²)/(2 n₂²)`. Their sum is
+`n₁/n₂` (continuity of `B = n E/c`) and their difference is `n₁²/n₂²`
+(continuity of `D = n² E`, so the total `E` just after the switch is `n₁²/n₂²`). -/
 theorem sudden_amplitudes (n₁ n₂ : ℝ) (h : n₂ ≠ 0) :
     (n₁ * n₂ + n₁ ^ 2) / (2 * n₂ ^ 2) + (n₁ * n₂ - n₁ ^ 2) / (2 * n₂ ^ 2) = n₁ / n₂ ∧
     (n₁ * n₂ + n₁ ^ 2) / (2 * n₂ ^ 2) - (n₁ * n₂ - n₁ ^ 2) / (2 * n₂ ^ 2) = n₁ ^ 2 / n₂ ^ 2 := by
   constructor <;> field_simp <;> ring
 
-/-- Energy after a sudden switch (equal transmitted momentum), relative to the
-energy before, is bounded below by 1: AM-GM, `(n₁² + n₂²)/(2 n₁ n₂) ≥ 1`. -/
+/-- Sudden switch with the wave vector conserved: the field energy after the switch
+relative to the energy before is `(n₁² + n₂²)/(2 n₂²)`, and the frequency changes by
+`ω₂/ω₁ = n₁/n₂`. The energy divided by the frequency, i.e. the energy rescaled by
+`ω₁/ω₂` (proportional to the number of quanta), changes by
+`(n₁² + n₂²)/(2 n₁ n₂)`, which is at least 1 by AM-GM: the rescaled energy never
+decreases. The energy itself can decrease (when `n₂ > n₁`). -/
 theorem sudden_energy_ge_one (n₁ n₂ : ℝ) (h₁ : 0 < n₁) (h₂ : 0 < n₂) :
     1 ≤ (n₁ ^ 2 + n₂ ^ 2) / (2 * n₁ * n₂) := by
   rw [le_div_iff₀ (by positivity)]

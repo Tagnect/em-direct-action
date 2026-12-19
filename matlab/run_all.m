@@ -1,6 +1,8 @@
 %RUN_ALL  Run every numerical check of the manuscript and summarize.
 %   Works in MATLAB (R2016b or later, base product only) and GNU Octave (>= 7).
 %   Usage, from this folder:   run_all            (all scripts)
+%                              s19_ntoys = 4000; run_all   (also the pseudo-experiments
+%                              of s19, about 30 minutes)
 %                              run_all_quick = true; run_all   (skips the
 %                              two slowest: s10 tails and s15 convergence)
 %   Each line compares a computed value with the number printed in the
@@ -15,9 +17,12 @@ scripts = {'s01_fokker_basics', 's02_coverage_weight', 's03_mirrors', 's04_drexh
            's05_optical_depths', 's06_free_field_and_sources', 's07_premetric_lorentz', ...
            's08_cherenkov_matter_cone', 's09_light_deflection', 's10_regge_wheeler_tails', ...
            's11_axion_skewon', 's12_linet_cross_force', 's13_gravity_estimates', ...
-           's14_time_refraction', 's15_charge_sheets'};
+           's14_time_refraction', 's15_charge_sheets', 's16_kernel_split_near_zone', ...
+           's17_finite_width_cone', 's18_opacity_weight', 's19_lhc_dilepton_cms', 's20_lhc_dilepton_atlas'};
 if run_all_quick, scripts = setdiff(scripts, {'s10_regge_wheeler_tails', 's15_charge_sheets'}, 'stable'); end
-diary(fullfile(here, 'results.txt'));
+EMDA_log = fullfile(here, 'results.txt');
+if exist(EMDA_log, 'file'), delete(EMDA_log); end   % diary appends; start a fresh log
+diary(EMDA_log);
 EMDA_t0 = tic; EMDA_here = here; EMDA_scripts = scripts;
 for EMDA_k = 1:numel(EMDA_scripts)
     try

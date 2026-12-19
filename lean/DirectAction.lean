@@ -4,3 +4,6 @@ import DirectAction.Coverage
 import DirectAction.Premetric
 import DirectAction.TimeRefraction
 import DirectAction.Radiation
+import DirectAction.Kernel
+import DirectAction.FiniteWidth
+import DirectAction.Opacity

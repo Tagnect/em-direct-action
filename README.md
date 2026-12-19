@@ -13,7 +13,7 @@ two independent sets of checks, so that anyone can reproduce and test its claims
 | `lean/` | Machine-checked proofs of the algebraic and analytic identities the argument rests on | Lean 4 + Mathlib |
 | `matlab/` | Numerical checks and simulations of every step that needs a computation, each compared with the number printed in the manuscript | MATLAB or GNU Octave |
 | `python/` | The original charge-sheet program of Section 2.12 (Table 5.18) | Python 3 + NumPy |
-| `data/` | Input data: Drexhage's 96 points (Table 5.21) and a CAMB ionization history (Table 5.1) | CSV |
+| `data/` | Input data: Drexhage's 96 points (Table 5.21), a CAMB ionization history (Table 5.1), the finite-width form factor and the CMS and ATLAS lepton-pair spectra (Section 2.17; sources in `data/SOURCES.md`) | CSV |
 | `tools/` | Script that regenerates `data/camb_opacity.csv` with CAMB | Python |
 
 ## The hypothesis in one paragraph
@@ -71,10 +71,10 @@ python3 python/charge_sheets.py
 
 ## Status of the checks
 
-Verified before publication in GNU Octave 10.3 and Lean 4.37.0 / Mathlib v4.37.0:
+Verified before publication (version 1.0.3) in GNU Octave 11.3.0 and Lean 4.37.0 / Mathlib v4.37.0:
 
-* **Lean:** 38 theorems in 6 files, all compiled, no `sorry`.
-* **MATLAB/Octave:** 190 checks in 15 scripts, 190 passed, 0 failed (about 50 s on two CPU cores). The log of that run is `matlab/results.txt`.
+* **Lean:** 56 theorems in 9 files, all compiled, no `sorry`.
+* **MATLAB/Octave:** 244 checks in 20 scripts, 244 passed, 0 failed (about 90 s on two CPU cores). The log of that run is `matlab/results.txt`. The optional pseudo-experiments of s19 (`s19_ntoys = 4000; s19_lhc_dilepton_cms`, about 30 minutes) are not part of `run_all`.
 
 The MATLAB code uses only base MATLAB (no toolboxes): `integral`, `fzero`,
 `fminbnd`, `fminsearch`, `ode45`, `interp1`, `polyfit`. It was written to run
@@ -91,6 +91,9 @@ MATLAB itself.
 | `Premetric.lean` | §2.9–2.11 | Fresnel determinant of the wave matrix for vacuum, isotropic, uniaxial (factorizes into two sheets) and biaxial media; boost invariance of `(ω²−k²)²`; no real cone for Euclidean signature |
 | `TimeRefraction.lean` | §2.12 | Two-population identity (common motion + non-negative internal energy); amplitudes of a sudden switch; AM–GM energy bound; Wronskian bound |
 | `Radiation.lean` | §2.5, §2.8, §2.11, §2.15 | `∫₀^π sin³ = 4/3` (Larmor); period averages; two-shell flux identity; `2(1−cos θ) = 4 sin²(θ/2)` and the stable form of the separation; Cherenkov threshold `nβ ≥ 1` |
+| `DirectAction/Kernel.lean` | §2.16 | Coulomb–transverse split of the Fokker interaction in Fourier space; transverse projection; near-zone power `1 + (kr)²`, amplitude within `(kr)²/2`, phase lag |
+| `DirectAction/FiniteWidth.lean` | §2.17 | Zero first moment of a symmetric profile; moments of the box and of the one-sided box; minimum time of transfer `√max(0, L² − ε)`. The Fourier transforms and the limit that removes the term in Q² are not formalized |
+| `DirectAction/Opacity.lean` | §2.18 | Weight `w = tanh[(τ_f − τ_p)/2]`; `w < 1` for finite depths; sign of `w`; escape `e^{−τ}` strictly decreasing |
 
 Lean checks the algebra and analysis of these steps; it does not check that the
 physical postulates are true. Each statement is the exact identity used in the
@@ -115,6 +118,11 @@ text, with its hypotheses written out.
 | `s13_gravity_estimates` | §2.15, Table 5.14 | Orders of magnitude of the gravitation of the energy in transit |
 | `s14_time_refraction` | §2.12, Table 5.18 | Time refraction in the continuum: single mode, Wronskian bound, packets, two populations |
 | `s15_charge_sheets` | §2.12, Table 5.18 | Time refraction by direct action: retarded sums over charge sheets, step convergence, extrapolation |
+| `s16_kernel_split_near_zone` | §2.16 | Instantaneous (Coulomb) and transverse parts of the Fokker kernel; near-zone phase and amplitude |
+| `s17_finite_width_cone` | §2.17 | Cone of finite width: static potential, profile moments, timelike and spacelike form factors, Cauchy counterexample, minimum time of transfer |
+| `s18_opacity_weight` | §2.18 | Weight of the material absorber from the optical depths of future and past |
+| `s19_lhc_dilepton_cms` | §2.17 | Profile-likelihood fit to the CMS 13 TeV lepton-pair spectra, variations, optional pseudo-experiments |
+| `s20_lhc_dilepton_atlas` | §2.17 | ATLAS spectra against their simulated background, predicted reductions, combination with CMS |
 
 Shared functions are in `matlab/common/` (one function per file, so the code
 runs in both MATLAB and Octave).

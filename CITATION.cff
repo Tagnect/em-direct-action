@@ -14,8 +14,8 @@ authors:
   - name: "Tagnect L.L.C., Research and Development Department"
     region: "Wyoming"
     country: "US"
-version: "1.0.2"
-date-released: "2026-12-17"
+version: "1.0.3"
+date-released: "2026-12-19"
 doi: "10.5281/zenodo.25342492"
 license: CC-BY-4.0
 repository-code: "https://github.com/tagnect/em-direct-action"
