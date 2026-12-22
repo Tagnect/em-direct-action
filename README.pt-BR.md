@@ -14,7 +14,7 @@ interessado possa reproduzir e testar as afirmações do trabalho:
 | `matlab/` | Verificações numéricas e simulações de cada etapa que exige cálculo, cada uma comparada ao número impresso no manuscrito | MATLAB ou GNU Octave |
 | `python/` | O programa original das folhas de carga da Seção 2.12 (Tabela 5.18) | Python 3 + NumPy |
 | `data/` | Dados de entrada: os 96 pontos de Drexhage (Tabela 5.21), uma história de ionização do CAMB (Tabela 5.1), o fator de forma da largura finita e os espectros de pares de léptons do CMS e do ATLAS (Seção 2.17; fontes em `data/SOURCES.md`) | CSV |
-| `tools/` | Script que regenera `data/camb_opacity.csv` com o CAMB | Python |
+| `tools/` | Scripts que regeneram `data/camb_opacity.csv` (com o CAMB) e `data/cosmic_opacity_P4.csv` (profundidades ópticas da Seção 2.18) | Python |
 
 ## A hipótese em um parágrafo
 
@@ -71,10 +71,10 @@ python3 python/charge_sheets.py
 
 ## Situação das verificações
 
-Verificado antes da publicação (versão 1.0.4) no GNU Octave 11.3.0 e no Lean 4.37.0 / Mathlib v4.37.0:
+Verificado antes da publicação (versão 1.0.5) no GNU Octave 8.4.0 e, para os arquivos Lean, inalterados desde a versão 1.0.4, no Lean 4.37.0 / Mathlib v4.37.0:
 
 * **Lean:** 56 teoremas em 9 arquivos, todos compilados, sem `sorry`.
-* **MATLAB/Octave:** 269 verificações em 20 scripts, 269 aprovadas, 0 reprovadas
+* **MATLAB/Octave:** 270 verificações em 20 scripts, 270 aprovadas, 0 reprovadas
   (cerca de 2 minutos em dois núcleos). O registro dessa execução está em
   `matlab/results.txt`. Os pseudoexperimentos opcionais do s19
   (`s19_ntoys = 4000; s19_lhc_dilepton_cms`, cerca de 30 minutos) não fazem parte do `run_all`.
@@ -123,7 +123,7 @@ texto, com suas hipóteses explícitas.
 | `s15_charge_sheets` | §2.12, Tabela 5.18 | Refração temporal por ação direta: somas retardadas sobre folhas de carga, convergência no passo, extrapolação |
 | `s16_kernel_split_near_zone` | §2.16 | Partes instantânea (de Coulomb) e transversal do núcleo de Fokker; fase e amplitude na zona próxima |
 | `s17_finite_width_cone` | §2.17 | Cone de largura finita: potencial estático, momentos dos perfis, fatores de forma do tipo tempo e do tipo espaço, continuação analítica do fator da caixa, contraexemplo de Cauchy, tempo mínimo de transferência |
-| `s18_opacity_weight` | §2.18 | Peso do absorvedor material a partir das profundidades ópticas do futuro e do passado: identidades e os valores da §2.18 recalculados das profundidades tabeladas em 261 frequências (`data/cosmic_opacity_P4.csv`; o programa que calculou as profundidades não está incluído) |
+| `s18_opacity_weight` | §2.18 | Peso do absorvedor material a partir das profundidades ópticas do futuro e do passado: identidades e os valores da §2.18 recalculados das profundidades tabeladas em 261 frequências (`data/cosmic_opacity_P4.csv`, gerado por `tools/make_cosmic_opacity.py`) |
 | `s19_lhc_dilepton_cms` | §2.17 | Ajuste por verossimilhança perfilada aos espectros de pares de léptons do CMS a 13 TeV, variações, pseudoexperimentos opcionais (no ponto da malha 1,2271 × 10⁻⁴ fm) |
 | `s20_lhc_dilepton_atlas` | §2.17 | Espectros do ATLAS diante do fundo simulado, reduções previstas, combinação com o CMS |
 
@@ -136,6 +136,13 @@ código rode tanto no MATLAB quanto no Octave).
   `tools/make_camb_opacity.py`. Com ele, a profundidade óptica passada até
   z = 1500 é 22,73; outras versões do CAMB ou outros códigos de recombinação
   podem diferir no terceiro algarismo significativo.
+* **Profundidades ópticas da Seção 2.18 (s18).** `python tools/make_cosmic_opacity.py`
+  (numpy, scipy, pandas; cerca de um minuto) regenera `data/cosmic_opacity_P4.csv` a partir
+  de `data/camb_opacity.csv` e de constantes publicadas; o workflow `opacity.yml` confere
+  que ele reproduz o arquivo a 1e-6. Foi escrito para a v1.0.5, independentemente do
+  programa que produziu a tabela da v1.0.4, que não foi arquivado;
+  `data/cosmic_opacity_P4_comparison_v104.csv` dá a razão entre as duas tabelas em cada
+  coluna e a causa de cada diferença.
 * **Caudas de Regge–Wheeler (s10).** O expoente ajustado depende da origem do
   tempo. Medido a partir da chegada do pulso direto, o ajuste dá −5,05 e −7,00
   para l = 1 e 2 (os −5 e −7 de Price); medido a partir de t = 0 em

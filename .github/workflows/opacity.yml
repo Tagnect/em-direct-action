@@ -1,0 +1,27 @@
+# Regenerates the optical depths of Section 2.18 and compares them with data/cosmic_opacity_P4.csv.
+name: Optical depths (Section 2.18)
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  opacity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy, scipy, pandas
+        run: python -m pip install numpy scipy pandas
+      - name: Regenerate and compare
+        run: |
+          python tools/make_cosmic_opacity.py --out "$RUNNER_TEMP/regenerated.csv"
+          python - "$RUNNER_TEMP/regenerated.csv" <<'PY'
+          import sys, numpy as np, pandas as pd
+          a = pd.read_csv('data/cosmic_opacity_P4.csv'); b = pd.read_csv(sys.argv[1])
+          assert list(a.columns) == list(b.columns) and a.shape == b.shape
+          x, y = a.to_numpy(float), b.to_numpy(float)
+          assert (np.isnan(x) == np.isnan(y)).all(), 'empty cells differ'
+          m = ~np.isnan(x) & (np.abs(x) > 1e-30)
+          d = np.max(np.abs(y[m]/x[m] - 1))
+          print('largest relative difference', d)
+          assert d < 1e-6
+          PY
