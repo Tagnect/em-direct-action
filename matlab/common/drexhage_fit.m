@@ -32,7 +32,7 @@ for k = 1:np
 end
 s2 = (r'*r)/(numel(r) - np);
 F.p = p; F.res = r; F.rms = sqrt(mean(r.^2)); F.rmsPct = 100*F.rms/mean(y);
-F.atBound = atBound;
+F.atBound = atBound; F.J = J;
 if atBound, F.se = nan(1, np); else, F.se = sqrt(diag(inv(J'*J)*s2))'; end
 end
 

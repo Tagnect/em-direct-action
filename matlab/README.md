@@ -12,8 +12,8 @@ s19_ntoys = 4000; s19_lhc_dilepton_cms   % with pseudo-experiments (about 30 min
   the same files run in both environments.
 * `check(name, computed, expected, tol)` prints `[PASS]` or `[FAIL]` with the
   computed value, the manuscript value and the tolerance, and records the result.
-* `results.txt` is the log of the last full run (GNU Octave, version 11.3.0: 244 checks,
-  244 passed; the pseudo-experiments of s19 are not part of run_all). `run_all` starts
+* `results.txt` is the log of the last full run (GNU Octave, version 11.3.0: 269 checks,
+  269 passed; the pseudo-experiments of s19 are not part of run_all). `run_all` starts
   a fresh log each time.
 * Inputs are read from `../data/` (see `../data/SOURCES.md`).
 

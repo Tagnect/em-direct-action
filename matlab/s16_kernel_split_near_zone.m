@@ -23,6 +23,7 @@ check('W = tau/(4 pi r) before the light arrives, r/(4 pi r) after', W, [tau(1:3
 % near zone, x = kr
 x = 0.1;
 check('Received power |1 - i kr|^2 - 1 at kr = 0.1 (1%)', abs(1 - 1i*x)^2 - 1, 0.01, 1e-15);
+check('Received power perpendicular to the dipole |1 - i kr - (kr)^2|^2 - 1 = -(kr)^2 + (kr)^4 at kr = 0.1', abs(1 - 1i*x - x^2)^2 - 1, -0.0099, 1e-15);
 check('Field amplitude sqrt(1 + (kr)^2) - 1 at kr = 0.1 vs (kr)^2/2', sqrt(1 + x^2) - 1, 0.005, 2e-5);
 check('Phase lag kr - atan(kr) at kr = 0.1 vs (kr)^3/3', x - atan(x), x^3/3, 3e-6);
 xs = logspace(-3, 1, 400);

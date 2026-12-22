@@ -37,6 +37,7 @@ fp  = @(u) (abs(u) < 1).*(-12*u.*(1 - u.^2).^5);
 fpp = @(u) (abs(u) < 1).*(-12*(1 - u.^2).^5 + 120*u.^2.*(1 - u.^2).^4);
 target = 8*pi/3*integral(@(u) fpp(u).^2, -1, 1, 'AbsTol', 1e-12, 'RelTol', 1e-13);
 check('Two shells: (8 pi/3) int |f''''|^2 du', target, 543.39034, 5e-5);
+check('Two shells: closed form 167772160 pi/969969', target, 167772160*pi/969969, 1e-8);
 for rr = [2.25 3 3.75]
     flux = 8*pi/3*integral(@(u) (fpp(u) + fp(u)/rr).*(fpp(u) + fp(u)/rr + f(u)/rr^2), -1, 1, 'AbsTol', 1e-12, 'RelTol', 1e-13);
     check(sprintf('Two shells: time-integrated flux at r = %.2f', rr), flux, target, 1e-8*target);

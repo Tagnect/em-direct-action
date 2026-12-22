@@ -86,12 +86,18 @@
   [PASS] Free perpendicular fraction: tau0, q, F                        computed 624.23833 0.76465333 0.35976449 | manuscript 624.24 0.76465 0.35976 | tol 0.05 0.0001 0.0001
   [PASS] Free fraction: standard error of F and (F - 1/3)/se            computed 0.011391693 2.320213 | manuscript 0.0114 2.32 | tol 0.0002 0.01
   [PASS] Free fraction: rms %                                           computed 2.2391183 | manuscript 2.2391 | tol 0.0005
+  [PASS] Free fraction: HAC standard error of F, L = 4, 8, 12           computed 0.022671222 0.019143152 0.017281576 | manuscript 0.0227 0.0191 0.0173 | tol 0.0002
+  [PASS] Free fraction: lag-one correlation of residuals                computed 0.76964389 | manuscript 0.77 | tol 0.005
   [PASS] Without the two points below 13 nm: F, its error, rms %        computed 0.33810882 0.010197055 1.8052255 | manuscript 0.33811 0.0102 1.8052 | tol 0.0001 0.0002 0.0005
   [PASS] Single interface, random orientation: rms %                    computed 12.387279 | manuscript 12.387 | tol 0.005
   [PASS] Single interface, free fraction: F and q at the bound 1        computed 0.061458501 1 | manuscript 0.0615 1 | tol 0.0005 1e-06
   [PASS] Single interface, free fraction: rms %                         computed 4.2817122 | manuscript 4.28 | tol 0.01
   [PASS] 100 nm: inverse mean rate and integrated lifetime (us)         computed 521.59519 626.8322 | manuscript 521.6 626.8 | tol 0.05
   [PASS] Two-interface components at 100 nm (M_perp, M_par)             computed 0.47989939 1.6914376 | manuscript 0.48 1.69 | tol 0.005
+  [PASS] Empirical damping, ell = 3.10 um: q, rms (us), Delta BIC       computed 0.82628816 15.866431 -18.484479 | manuscript 0.8263 15.87 -18.48 | tol 0.0005 0.01 0.02
+  [PASS] Empirical damping: ell = 3.10 um is a minimum of the residual (0.9 ell, 1.1 ell higher) computed 1 1 | manuscript 1 1 | tol 0
+  [PASS] hbar c/ell (eV) and Proca k/k0 at 612 nm for mu = 0.064 eV (propagating, no damping) computed 0.063571836 0.99950088 | manuscript 0.0636 0.9995 | tol 5e-05 5e-06
+  [PASS] Empirical factor exp(-2 d/ell) at d = 500 nm                   computed 0.72457866 | manuscript 0.7244 | tol 0.0005
 
 == S05  Thomson optical depths (Section 2.8, Table 5.1) ==
   [PASS] Prefactor n_e0 sigma_T c / H0                                  computed 0.0020088941 | manuscript 0.002 | tol 5e-05
@@ -123,6 +129,7 @@
   [PASS] S = h'' + k^2 h: max |int S e^{ik eta}| over 150 modes         computed 8.4036615e-15 | manuscript 0 | tol 1e-10
   [PASS] Fixed-profile pulse h: |int h e^{i eta}| at k = 1 (nonzero)    computed 0.31026065 | manuscript 0.3103 | tol 0.0001
   [PASS] Two shells: (8 pi/3) int |f''|^2 du                            computed 543.39034 | manuscript 543.39034 | tol 5e-05
+  [PASS] Two shells: closed form 167772160 pi/969969                    computed 543.39034 | manuscript 543.39034 | tol 1e-08
   [PASS] Two shells: time-integrated flux at r = 2.25                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
   [PASS] Two shells: time-integrated flux at r = 3.00                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
   [PASS] Two shells: time-integrated flux at r = 3.75                   computed 543.39034 | manuscript 543.39034 | tol 5.4339034e-06
@@ -238,6 +245,7 @@
   [PASS] Transverse current is orthogonal to k (max |k.J_T|)            computed 1.3979029e-16 | manuscript 0 | tol 1e-13
   [PASS] W = tau/(4 pi r) before the light arrives, r/(4 pi r) after    computed 0.019894368 0.039788736 0.059683104 0.079577472 0.079577472 | manuscript 0.019894368 0.039788736 0.059683104 0.079577472 0.079577472 | tol 1e-15
   [PASS] Received power |1 - i kr|^2 - 1 at kr = 0.1 (1%)               computed 0.01 | manuscript 0.01 | tol 1e-15
+  [PASS] Received power perpendicular to the dipole |1 - i kr - (kr)^2|^2 - 1 = -(kr)^2 + (kr)^4 at kr = 0.1 computed -0.0099 | manuscript -0.0099 | tol 1e-15
   [PASS] Field amplitude sqrt(1 + (kr)^2) - 1 at kr = 0.1 vs (kr)^2/2   computed 0.0049875621 | manuscript 0.005 | tol 2e-05
   [PASS] Phase lag kr - atan(kr) at kr = 0.1 vs (kr)^3/3                computed 0.00033134751 | manuscript 0.00033333333 | tol 3e-06
   [PASS] 0 <= kr - atan(kr) <= (kr)^3/3 for 1e-3 <= kr <= 10            computed 1 1 | manuscript 1 1 | tol 0
@@ -290,6 +298,9 @@ warning: quadcc: Error tolerance not met.  Estimated error: 1.19792e-10
 warning: quadcc: Error tolerance not met.  Estimated error: 2.85362e-11
 warning: quadcc: Error tolerance not met.  Estimated error: 1.17684e-10
   [PASS] Box: F_t from W against F_s and the closed form -K2 - (pi/2) Y2 (x = 0.5, 1, 2) computed 8.315056e-09 1.2469931e-08 | manuscript 0 0 | tol 1e-06 3.4e-05
+  [PASS] Continuation identity B(-ix) = B(x) + (i pi/2)(J2 - I2) at x = 1.840, 6.132 computed 5.5511151e-17 | manuscript 0 | tol 1e-10
+  [PASS] Imaginary part of the continuation at 3 and 10 TeV (sqrt(eps) = 1.21e-4 fm) computed -0.37700222 -84.026895 | manuscript -0.377 -84.0269 | tol 5e-05 0.0005
+  [PASS] Continuation: Im B(-ix)/(-pi x^4/96) -> 1 at x = 0.05          computed 1 | manuscript 1 | tol 1e-06
   [PASS] Cauchy profile: W(r) from the kernel against Re sqrt(r^2 + i) - r computed 1.1553258e-15 | manuscript 0 | tol 1e-09
   [PASS] Cauchy profile: int_0^inf W dr = pi/8 (term in Q^2 present)    computed 0.39269908 | manuscript 0.39269908 | tol 1e-10
   [PASS] Cauchy profile, x = 0.5 and 0.1: (1 - F_t)/x^2 and (1 - F_s)/x^2 (both tend to pi/8) computed 0.36040049 0.39040605 0.36040049 0.39040605 | manuscript 0.3604 0.390406 0.3604 0.390406 | tol 1e-06
@@ -306,11 +317,25 @@ warning: quadcc: Error tolerance not met.  Estimated error: 1.17684e-10
   [PASS] w <= 0 exactly when tau_f <= tau_p                             computed 1 | manuscript 1 | tol 0
   [PASS] Transparent past (tau_p = 0): w = f/(2 - f) -> 1 only as tau_f -> inf computed 0.46211716 0.9866143 1 | manuscript 0.46211716 0.9866143 1 | tol 1e-15
   [PASS] Escaping fraction e^-tau falls with depth                      computed 1 | manuscript 1 | tol 0
+  [PASS] Opacity table: 261 frequencies from 10 kHz                     computed 261 10000 | manuscript 261 10000 | tol 0
+  [PASS] Future totals = free-free + photoionization + pairs (CMB, EBL) + Bethe-Heitler (A and B) computed 0 | manuscript 0 | tol 1e-12
+  [PASS] Past totals = sum of the four processes (cuts z = 1100, 1e4, 1e6) computed 1.4862061e-14 | manuscript 0 | tol 1e-12
+  [PASS] Tabulated w = tanh[(tau_f - tau_p)/2], six scenarios           computed 1.110223e-16 | manuscript 0 | tol 1e-11
+  [PASS] Scenario A (today's ionization): w <= 0 at all frequencies, three cuts computed 1 | manuscript 1 | tol 0
+  [PASS] Scenario B, cut 1100: largest w and range with w > 0 (eV)      computed 0.58565974 99.230143 3302.0741 | manuscript 0.586 99.2 3302 | tol 0.0005 0.1 1
+  [PASS] Scenario B, cut 1e4: largest w and upper end of w > 0 (eV); cut 1e6: none positive computed 0.58562834 403.18178 0 | manuscript 0.586 403.2 0 | tol 0.0005 0.1 0
+  [PASS] Future depth (A): 10 kHz, 1.1 TeV, 2 PeV                       computed 4.5485528 2.5824718 172813.48 | manuscript 4.55 2.58 173000 | tol 0.01 0.01 1000
+  [PASS] Future depth (A) passes 1 between 0.43 and 0.55 TeV (grid points) computed 0.43339495 0.54746966 | manuscript 0.433 0.547 | tol 0.001
+  [PASS] Future depth (A) at 9.7 GHz and largest in the visible         computed 9.7072578 1.4776824e-12 2.4940265e-23 | manuscript 9.71 1.48e-12 2.49e-23 | tol 0.01 1e-14 1e-25
+  [PASS] Scenario B: extreme-ultraviolet peak of the future depth (value, eV) computed 19.320412 24.422287 | manuscript 19.3 24.4 | tol 0.05 0.05
+  [PASS] Past cut at z = 1e6: transparent band (GHz)                    computed 1.4972243 1657.9569 | manuscript 1.497 1658 | tol 0.001 0.1
+  [PASS] Microwave window, cut 1e6: w at 1.9, 9.7, 20 and 100 GHz       computed -0.19423294 -0.0052723086 -0.0010227556 -1.8179758e-05 | manuscript -0.194 -0.00527 -0.00104 -1.8e-05 | tol 0.0005 5e-05 3e-05 5e-07
 
 == S19  Fit to the CMS lepton-pair spectra, 13 TeV (Section 2.17) ==
   [PASS] CMS inputs: 144 bins, 64 nuisance modes kept, 14 negative eigenvalues dropped computed 144 64 14 | manuscript 144 64 14 | tol 0
   [PASS] Box: observed and expected bounds on sqrt(eps) (1e-4 fm)       computed 1.2081429 1.4256173 | manuscript 1.21 1.43 | tol 0.01 0.01
   [PASS] Gaussian: observed and expected bounds (1e-4 fm)               computed 0.93533077 1.108677 | manuscript 0.94 1.11 | tol 0.01 0.01
+  [PASS] Grid point used for the pseudo-experiments (1e-4 fm)           computed 1.2270639 | manuscript 1.2271 | tol 0.0001
   [PASS] Data compatible with zero width: -2 Delta ln L at sqrt(eps) = 0 computed 0 0 | manuscript 0 0 | tol 0.01 0.01
          (info) box at 1.21e-4 fm: deficit in the 1.9-3.5 TeV ee bins 0.883
   [PASS] Box subsets: e only, mu only, without ee 1.9-3.5, without 3.5-10 TeV (1e-4 fm) computed 1.0796306 1.8573683 1.6427778 1.1374242 | manuscript 1.08 1.86 1.64 1.14 | tol 0.02
@@ -330,4 +355,4 @@ warning: quadcc: Error tolerance not met.  Estimated error: 1.17684e-10
   [PASS] CMS + ATLAS: -2 Delta ln L at zero width                       computed 0.090584443 | manuscript 0.09 | tol 0.03
   [PASS] CMS + ATLAS: observed and expected bounds (1e-4 fm)            computed 1.3648886 1.2896829 | manuscript 1.36 1.29 | tol 0.02 0.02
 
-==== 244 checks, 244 passed, 0 failed (84 s) ====
+==== 269 checks, 269 passed, 0 failed (109 s) ====

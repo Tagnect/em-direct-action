@@ -1,4 +1,4 @@
-function M = cps_coverage(d, eps2, eps3, P)
+function M = cps_coverage(d, eps2, eps3, P, ell)
 %CPS_COVERAGE  Coverage tensor components of a dipole in a planar spacer.
 %   M = cps_coverage(d, eps2, eps3, P) returns a 2x3 matrix
 %       [M_perp_total, M_perp(s<1), M_perp(s>1);
@@ -8,15 +8,20 @@ function M = cps_coverage(d, eps2, eps3, P)
 %   with eps3 (air: eps3 = 1; a single interface: eps3 = P.eps1).
 %   Formulas of Section 2.7 (Chance, Miller, Prock and Silbey, 1975), with
 %   s = k_parallel/k1 and the real variable t = sqrt(|1 - s^2|) on each sector.
+%   Optional ell (nm): an empirical damping exp(-2 d/ell) of the wave reflected by
+%   the metal (used only for the exploratory fit of Section 2.17; it is NOT the
+%   Proca dispersion, which leaves a propagating optical wave undamped).
+if nargin < 5, ell = Inf; end
 eps1 = P.eps1;
+damp = exp(-2*d/ell);
 kd = 2*pi*P.n1*d/P.lambda;
 two = (eps3 ~= eps1);
 opts = {'AbsTol', 1e-11, 'RelTol', 1e-10};
 M = zeros(2, 3);
 for k = 1:2
     perp = (k == 1);
-    fp = @(t) integrand(t, false, perp, eps1, eps2, eps3, kd);
-    fe = @(t) integrand(t, true,  perp, eps1, eps2, eps3, kd);
+    fp = @(t) integrand(t, false, perp, eps1, eps2, eps3, kd, damp);
+    fe = @(t) integrand(t, true,  perp, eps1, eps2, eps3, kd, damp);
     if two
         a = integral(fp, 0, 1, 'Waypoints', sqrt(1 - eps3/eps1), opts{:});
     else
@@ -30,7 +35,7 @@ for k = 1:2
 end
 end
 
-function y = integrand(t, evan, perp, eps1, eps2, eps3, kd)
+function y = integrand(t, evan, perp, eps1, eps2, eps3, kd, damp)
 if evan
     s2 = 1 + t.^2;  l1 = t;
 else
@@ -38,7 +43,7 @@ else
 end
 [rs, rp] = refl(eps2, s2, l1, eps1);
 [ts, tp] = refl(eps3, s2, l1, eps1);
-z = exp(-2*l1*kd);
+z = exp(-2*l1*kd)*damp;
 if perp
     a = 1.5*s2.*(1 - rp.*z).*(1 - tp)./(1 - rp.*tp.*z);
 else

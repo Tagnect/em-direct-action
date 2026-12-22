@@ -4,6 +4,8 @@
 %   one minute per 100 toys in GNU Octave. Each toy draws Poisson counts at the
 %   bound and Gaussian auxiliary measurements of the nuisances (true value 0), and
 %   compares the tested point with the minimum between zero and that point.
+%   The toys are generated at the grid point next above the bound,
+%   sqrt(eps) = 1.2271e-4 fm (the bound itself is 1.2096e-4 fm).
 fprintf('\n== S19  Fit to the CMS lepton-pair spectra, 13 TeV (Section 2.17) ==\n');
 M = cms_model();
 check('CMS inputs: 144 bins, 64 nuisance modes kept, 14 negative eigenvalues dropped', ...
@@ -26,6 +28,7 @@ end
 [lg, bg] = scan_limit(sg, Q.gauss.q(1,:)); lge = scan_limit(sg, Q.gauss.q(2,:));
 check('Box: observed and expected bounds on sqrt(eps) (1e-4 fm)', [lo le]*1e4, [1.21 1.43], [0.01 0.01]);
 check('Gaussian: observed and expected bounds (1e-4 fm)', [lg lge]*1e4, [0.94 1.11], [0.01 0.01]);
+check('Grid point used for the pseudo-experiments (1e-4 fm)', sg(find(sg >= 1.209e-4, 1))*1e4, 1.2271, 1e-4);
 check('Data compatible with zero width: -2 Delta ln L at sqrt(eps) = 0', [Q.box.q(1,1) Q.gauss.q(1,1)], [0 0], [0.01 0.01]);
 k = find(sg >= 1.209e-4, 1);
 fprintf('         (info) box at 1.21e-4 fm: deficit in the 1.9-3.5 TeV ee bins %.3f\n', mean(Q.box.K(M.fl == 1 & M.mb == 5, k)));
@@ -69,6 +72,7 @@ check('Box, ADD selection (83 events, 120 bins): observed and expected (1e-4 fm)
 if exist('s19_ntoys', 'var') && s19_ntoys > 0
     if exist('s19_seed', 'var'), rand('seed', s19_seed); randn('seed', 100 + s19_seed); else, rand('seed', 19); randn('seed', 119); end %#ok<RAND>
     kb = find(sg >= 1.209e-4, 1); Kb = Q.box.K(:, kb); qt = zeros(1, s19_ntoys);
+    fprintf('         (info) pseudo-experiments generated at the grid point %.4e fm\n', sg(kb));
     for t = 1:s19_ntoys
         c = randn(size(M.A, 2), 1);                   % auxiliary measurements, true z = 0
         n = poisson_draw(M.b0.*Kb); v = zeros(1, kb); z = c;

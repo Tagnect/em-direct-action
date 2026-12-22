@@ -43,6 +43,15 @@ end
 Fcl = -besselk(2, xs) - pi/2*bessely(2, xs);
 check('Box: F_t from W against F_s and the closed form -K2 - (pi/2) Y2 (x = 0.5, 1, 2)', ...
       [max(abs(Ftw - fw_form_factor_spacelike(xs, 'box'))) max(abs(Fcl - Fbt(xs)))], [0 0], [1e-6 3.4e-5]);
+% the real factor used for Drell-Yan is the transform of the time-symmetric kernel; the
+% analytic continuation of the spacelike function to Q^2 -> -s - i0 is a different
+% operation (review of 19 Dec 2026): B(-ix) = B(x) + (i pi/2)[J2(x) - I2(x)],
+% whose imaginary part starts at -pi x^4/96 and grows as I2 (Section 2.17)
+Bf = @(z) -besselk(2, z) - pi/2*bessely(2, z); xc = [1.839586 6.131954];
+idn = Bf(-1i*xc) - (Bf(xc) + 1i*pi/2*(besselj(2, xc) - besseli(2, xc)));
+check('Continuation identity B(-ix) = B(x) + (i pi/2)(J2 - I2) at x = 1.840, 6.132', max(abs(idn)), 0, 1e-10);
+check('Imaginary part of the continuation at 3 and 10 TeV (sqrt(eps) = 1.21e-4 fm)', imag(Bf(-1i*xc)), [-0.37700 -84.0269], [5e-5 5e-4]);
+check('Continuation: Im B(-ix)/(-pi x^4/96) -> 1 at x = 0.05', imag(Bf(-0.05i))/(-pi*0.05^4/96), 1, 1e-6);
 % parity alone does not remove the term in Q^2 (review of 18 Dec 2026): the Cauchy
 % profile h(u) = 1/(pi (1 + u^2)) is even and normalized but has no finite second
 % moment. Then W(r) = Re sqrt(r^2 + i) - r, int_0^inf W dr = pi/8 and

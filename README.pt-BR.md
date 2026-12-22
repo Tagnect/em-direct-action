@@ -71,11 +71,11 @@ python3 python/charge_sheets.py
 
 ## Situação das verificações
 
-Verificado antes da publicação (versão 1.0.3) no GNU Octave 11.3.0 e no Lean 4.37.0 / Mathlib v4.37.0:
+Verificado antes da publicação (versão 1.0.4) no GNU Octave 11.3.0 e no Lean 4.37.0 / Mathlib v4.37.0:
 
 * **Lean:** 56 teoremas em 9 arquivos, todos compilados, sem `sorry`.
-* **MATLAB/Octave:** 244 verificações em 20 scripts, 244 aprovadas, 0 reprovadas
-  (cerca de 90 s em dois núcleos). O registro dessa execução está em
+* **MATLAB/Octave:** 269 verificações em 20 scripts, 269 aprovadas, 0 reprovadas
+  (cerca de 2 minutos em dois núcleos). O registro dessa execução está em
   `matlab/results.txt`. Os pseudoexperimentos opcionais do s19
   (`s19_ntoys = 4000; s19_lhc_dilepton_cms`, cerca de 30 minutos) não fazem parte do `run_all`.
 
@@ -109,7 +109,7 @@ texto, com suas hipóteses explícitas.
 | `s01_fokker_basics` | §2.2–2.6 | Coulomb a partir da ação de Fokker, termo de Schott, transversalidade |
 | `s02_coverage_weight` | §2.7, Tabela 5.16 | Cobertura incompleta, peso de Narlikar, valor no ΛCDM |
 | `s03_mirrors` | §2.7, Tabelas 5.2–5.4 | Espelho perfeito, prata sem e com perdas (Chance–Prock–Silbey), tensor de cobertura |
-| `s04_drexhage_fit` | §2.7, Tabelas 5.17, 5.21 | Ajuste do modelo de duas interfaces aos 96 pontos de Drexhage |
+| `s04_drexhage_fit` | §2.7, §2.17, Tabelas 5.17, 5.21 | Ajuste do modelo de duas interfaces aos 96 pontos de Drexhage; erros de Newey–West da fração perpendicular; amortecimento empírico da onda refletida (não é massa do fóton) |
 | `s05_optical_depths` | §2.8, Tabela 5.1 | Profundidade óptica de Thomson ao longo de raios nulos, futuro e passado (história do CAMB) |
 | `s06_free_field_and_sources` | §2.8, Tabela 5.6 | Campo livre `R = (F_ret − F_adv)/2`, condições de P4 sobre as fontes |
 | `s07_premetric_lorentz` | §2.9–2.10, Tabelas 5.5, 5.7–5.9 | Quártica de Fresnel, núcleo, invariância de Lorentz, Fizeau |
@@ -122,9 +122,9 @@ texto, com suas hipóteses explícitas.
 | `s14_time_refraction` | §2.12, Tabela 5.18 | Refração temporal no contínuo: modo único, cota do wronskiano, pacotes, duas populações |
 | `s15_charge_sheets` | §2.12, Tabela 5.18 | Refração temporal por ação direta: somas retardadas sobre folhas de carga, convergência no passo, extrapolação |
 | `s16_kernel_split_near_zone` | §2.16 | Partes instantânea (de Coulomb) e transversal do núcleo de Fokker; fase e amplitude na zona próxima |
-| `s17_finite_width_cone` | §2.17 | Cone de largura finita: potencial estático, momentos dos perfis, fatores de forma do tipo tempo e do tipo espaço, contraexemplo de Cauchy, tempo mínimo de transferência |
-| `s18_opacity_weight` | §2.18 | Peso do absorvedor material a partir das profundidades ópticas do futuro e do passado |
-| `s19_lhc_dilepton_cms` | §2.17 | Ajuste por verossimilhança perfilada aos espectros de pares de léptons do CMS a 13 TeV, variações, pseudoexperimentos opcionais |
+| `s17_finite_width_cone` | §2.17 | Cone de largura finita: potencial estático, momentos dos perfis, fatores de forma do tipo tempo e do tipo espaço, continuação analítica do fator da caixa, contraexemplo de Cauchy, tempo mínimo de transferência |
+| `s18_opacity_weight` | §2.18 | Peso do absorvedor material a partir das profundidades ópticas do futuro e do passado: identidades e os valores da §2.18 recalculados das profundidades tabeladas em 261 frequências (`data/cosmic_opacity_P4.csv`; o programa que calculou as profundidades não está incluído) |
+| `s19_lhc_dilepton_cms` | §2.17 | Ajuste por verossimilhança perfilada aos espectros de pares de léptons do CMS a 13 TeV, variações, pseudoexperimentos opcionais (no ponto da malha 1,2271 × 10⁻⁴ fm) |
 | `s20_lhc_dilepton_atlas` | §2.17 | Espectros do ATLAS diante do fundo simulado, reduções previstas, combinação com o CMS |
 
 As funções comuns ficam em `matlab/common/` (uma função por arquivo, para que o

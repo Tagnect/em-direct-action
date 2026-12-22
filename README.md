@@ -71,10 +71,10 @@ python3 python/charge_sheets.py
 
 ## Status of the checks
 
-Verified before publication (version 1.0.3) in GNU Octave 11.3.0 and Lean 4.37.0 / Mathlib v4.37.0:
+Verified before publication (version 1.0.4) in GNU Octave 11.3.0 and Lean 4.37.0 / Mathlib v4.37.0:
 
 * **Lean:** 56 theorems in 9 files, all compiled, no `sorry`.
-* **MATLAB/Octave:** 244 checks in 20 scripts, 244 passed, 0 failed (about 90 s on two CPU cores). The log of that run is `matlab/results.txt`. The optional pseudo-experiments of s19 (`s19_ntoys = 4000; s19_lhc_dilepton_cms`, about 30 minutes) are not part of `run_all`.
+* **MATLAB/Octave:** 269 checks in 20 scripts, 269 passed, 0 failed (about 2 minutes on two CPU cores). The log of that run is `matlab/results.txt`. The optional pseudo-experiments of s19 (`s19_ntoys = 4000; s19_lhc_dilepton_cms`, about 30 minutes) are not part of `run_all`.
 
 The MATLAB code uses only base MATLAB (no toolboxes): `integral`, `fzero`,
 `fminbnd`, `fminsearch`, `ode45`, `interp1`, `polyfit`. It was written to run
@@ -106,7 +106,7 @@ text, with its hypotheses written out.
 | `s01_fokker_basics` | §2.2–2.6 | Coulomb from the Fokker action, Schott term, transversality |
 | `s02_coverage_weight` | §2.7, Table 5.16 | Incomplete coverage, Narlikar weight, ΛCDM value |
 | `s03_mirrors` | §2.7, Tables 5.2–5.4 | Perfect mirror, lossless and lossy silver (Chance–Prock–Silbey), coverage tensor |
-| `s04_drexhage_fit` | §2.7, Tables 5.17, 5.21 | Fit of the two-interface model to Drexhage's 96 points |
+| `s04_drexhage_fit` | §2.7, §2.17, Tables 5.17, 5.21 | Fit of the two-interface model to Drexhage's 96 points; Newey–West errors of the perpendicular fraction; empirical damping of the reflected wave (not a photon mass) |
 | `s05_optical_depths` | §2.8, Table 5.1 | Thomson optical depth along null rays, future and past (CAMB history) |
 | `s06_free_field_and_sources` | §2.8, Table 5.6 | Free field `R = (F_ret − F_adv)/2`, conditions of P4 on sources |
 | `s07_premetric_lorentz` | §2.9–2.10, Tables 5.5, 5.7–5.9 | Fresnel quartic, kernel, Lorentz invariance, Fizeau |
@@ -119,9 +119,9 @@ text, with its hypotheses written out.
 | `s14_time_refraction` | §2.12, Table 5.18 | Time refraction in the continuum: single mode, Wronskian bound, packets, two populations |
 | `s15_charge_sheets` | §2.12, Table 5.18 | Time refraction by direct action: retarded sums over charge sheets, step convergence, extrapolation |
 | `s16_kernel_split_near_zone` | §2.16 | Instantaneous (Coulomb) and transverse parts of the Fokker kernel; near-zone phase and amplitude |
-| `s17_finite_width_cone` | §2.17 | Cone of finite width: static potential, profile moments, timelike and spacelike form factors, Cauchy counterexample, minimum time of transfer |
-| `s18_opacity_weight` | §2.18 | Weight of the material absorber from the optical depths of future and past |
-| `s19_lhc_dilepton_cms` | §2.17 | Profile-likelihood fit to the CMS 13 TeV lepton-pair spectra, variations, optional pseudo-experiments |
+| `s17_finite_width_cone` | §2.17 | Cone of finite width: static potential, profile moments, timelike and spacelike form factors, analytic continuation of the box factor, Cauchy counterexample, minimum time of transfer |
+| `s18_opacity_weight` | §2.18 | Weight of the material absorber from the optical depths of future and past: identities, and the values of §2.18 recomputed from the tabulated depths at 261 frequencies (`data/cosmic_opacity_P4.csv`; the program that computed the depths is not included) |
+| `s19_lhc_dilepton_cms` | §2.17 | Profile-likelihood fit to the CMS 13 TeV lepton-pair spectra, variations, optional pseudo-experiments (at the grid point 1.2271 × 10⁻⁴ fm) |
 | `s20_lhc_dilepton_atlas` | §2.17 | ATLAS spectra against their simulated background, predicted reductions, combination with CMS |
 
 Shared functions are in `matlab/common/` (one function per file, so the code

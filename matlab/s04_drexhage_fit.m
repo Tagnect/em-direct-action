@@ -29,6 +29,18 @@ Ff = drexhage_fit(M2(:,1), M2(:,2), tau, [], 1);
 check('Free perpendicular fraction: tau0, q, F', Ff.p, [624.24 0.76465 0.35976], [0.05 1e-4 1e-4]);
 check('Free fraction: standard error of F and (F - 1/3)/se', [Ff.se(3) (Ff.p(3) - 1/3)/Ff.se(3)], [0.0114 2.32], [2e-4 0.01]);
 check('Free fraction: rms %', Ff.rmsPct, 2.2391, 5e-4);
+% residuals are correlated along d (lag-one 0.77): standard error of F with a
+% Newey-West (Bartlett) covariance, data ordered by distance, L = 4, 8, 12 lags
+% (review of 19 Dec 2026; exploratory, the distance grid is irregular)
+J = Ff.J; H = inv(J'*J); W = J.*Ff.res; seH = zeros(1, 3); Ls = [4 8 12];
+for iL = 1:3
+    V = W'*W;
+    for j = 1:Ls(iL), C = W(j+1:end,:)'*W(1:end-j,:); V = V + (1 - j/(Ls(iL) + 1))*(C + C'); end
+    Vb = H*V*H; seH(iL) = sqrt(Vb(3,3));
+end
+check('Free fraction: HAC standard error of F, L = 4, 8, 12', seH, [0.0227 0.0191 0.0173], 2e-4);
+c = corrcoef(Ff.res(2:end), Ff.res(1:end-1));
+check('Free fraction: lag-one correlation of residuals', c(1,2), 0.77, 0.005);
 Fw = drexhage_fit(M2(:,1), M2(:,2), tau, [], 3);
 check('Without the two points below 13 nm: F, its error, rms %', [Fw.p(3) Fw.se(3) Fw.rmsPct], [0.33811 0.0102 1.8052], [1e-4 2e-4 5e-4]);
 G = drexhage_fit(M1(:,1), M1(:,2), tau, 1/3, 1);
@@ -40,3 +52,24 @@ check('Single interface, free fraction: rms %', Gf.rmsPct, 4.28, 0.01);
 A = cps_coverage(100, P.eps_ag2, 1, P); gp = (1 - .756 + .756*A(1,1))/635; gs = (1 - .756 + .756*A(2,1))/635;
 check('100 nm: inverse mean rate and integrated lifetime (us)', [3/(gp + 2*gs) (1/gp + 2/gs)/3], [521.6 626.8], 0.05);
 check('Two-interface components at 100 nm (M_perp, M_par)', A(:,1)', [0.48 1.69], 0.005);
+% Exploratory: empirical damping exp(-2 d/ell) of the reflected wave (Section 2.17).
+% Best length ell = 3.10 um (hbar c/ell = 0.064 eV), Delta BIC = -18.5 against the
+% undamped two-interface fit. This is NOT a photon mass: for a Proca photon of mass
+% mu the optical wave stays propagating, k/k0 = sqrt(1 - (mu/hbar omega)^2).
+n = numel(d); bic = @(s) n*log(s/n);
+Md = zeros(n, 2); ell = 3104;
+for k = 1:n, A = cps_coverage(d(k), P.eps_ag2, 1, P, ell); Md(k,:) = A(:,1)'; end
+Fd = drexhage_fit(Md(:,1), Md(:,2), tau, 1/3, 1);
+dB = bic(sum(Fd.res.^2)) + log(n) - bic(sum(F.res.^2));
+check('Empirical damping, ell = 3.10 um: q, rms (us), Delta BIC', [Fd.p(2) Fd.rms dB], [0.8263 15.87 -18.48], [5e-4 0.01 0.02]);
+Ma = Md; Mb = Md;
+for k = 1:n
+    A = cps_coverage(d(k), P.eps_ag2, 1, P, 0.9*ell); Ma(k,:) = A(:,1)';
+    A = cps_coverage(d(k), P.eps_ag2, 1, P, 1.1*ell); Mb(k,:) = A(:,1)';
+end
+Fa = drexhage_fit(Ma(:,1), Ma(:,2), tau, 1/3, 1); Fb2 = drexhage_fit(Mb(:,1), Mb(:,2), tau, 1/3, 1);
+check('Empirical damping: ell = 3.10 um is a minimum of the residual (0.9 ell, 1.1 ell higher)', ...
+      [sum(Fa.res.^2) sum(Fb2.res.^2)] > sum(Fd.res.^2), [1 1], 0);
+hc = 197.3269804; E = 1239.84198/P.lambda; mu = 0.064;   % eV, the value read as a mass before v1.0.4
+check('hbar c/ell (eV) and Proca k/k0 at 612 nm for mu = 0.064 eV (propagating, no damping)', [hc/ell sqrt(1 - (mu/E)^2)], [0.0636 0.99950], [5e-5 5e-6]);
+check('Empirical factor exp(-2 d/ell) at d = 500 nm', exp(-2*500/ell), 0.7244, 5e-4);
