@@ -24,7 +24,8 @@ abstract: >-
 
   An exploratory analysis of CMS and ATLAS dilepton spectra, compatible with
   zero width, constrains a phenomenological finite-width extension of the null
-  cone to a nominal √ε < 1.2 × 10⁻⁴ fm, assuming that the real form factor of
+  cone: the CMS Run 2 spectra give a nominal √ε < 1.2 × 10⁻⁴ fm (1.4 × 10⁻⁴ fm
+  combined with ATLAS), assuming that the real form factor of
   the time-symmetric kernel multiplies the photon amplitude while the Z
   amplitude is unchanged.
 
@@ -39,7 +40,7 @@ authors:
   - name: "Tagnect L.L.C., Research and Development Department"
     region: "Wyoming"
     country: "US"
-version: "1.0.5"
+version: "1.0.6"
 date-released: "2026-12-22"
 doi: "10.5281/zenodo.25342492"
 license: CC-BY-4.0

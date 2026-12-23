@@ -2,13 +2,13 @@ column,rows_compared,ratio_median,ratio_min,ratio_max,rows_off_1pct,only_v104,on
 ff,130,0.9941,0.9855,1.012,43,0,0,Gaunt factor (Draine 2011) and CAMB densities (n_e0 0.2209 vs 0.2207 m^-3)
 ff_C10,133,0.9943,0.9855,1.012,43,0,0,as ff (10 x ff in both)
 photo_A,97,0.9995,0.9842,1,1,0,0,edge of the 13.6 eV threshold in the v1.0.4 quadrature
-photo_B,113,1.006,0.9741,1.013,4,0,0,recombination history of scenario B (same asymptotes 0.029 and 0.14)
+photo_B,113,1.006,0.9962,1.013,1,0,0,recombination history of scenario B (same asymptotes 0.029 and 0.14)
 gg_CMB,29,0.978,0.6966,0.9946,21,0,0,"discretization of v1.0.4 (rectangles, d ln a = 0.005); the generator equals the Gauss quadrature of the v1.0.3 check"
 gg_EBL,59,0.9898,0.9838,1.039,35,0,0,"EBL temperatures fitted to v1.0.4; the rest, the same discretization"
-BH,94,0.9941,0.9259,0.9942,4,0,0,target density and edge of the 3.42 MeV threshold
+BH,94,0.9941,0.8677,21.93,29,0,5,"cross sections of Maximon (1968, nuclei) and Haug (1981, electrons) from their thresholds (1.022 and 2.044 MeV); the high-energy formula used before vanished below 3.42 MeV; target density"
 thomson_scatt,261,0.9943,0.9943,0.9943,0,0,0,"n_e0 from CAMB; the generator gives 7.325e-4, as S05 (7.33e-4)"
-tau_f_A,261,0.9937,0.9259,1.012,86,0,0,sum (see processes)
-tau_f_B,261,0.9938,0.9259,1.013,86,0,0,sum (see processes)
+tau_f_A,261,0.9921,0.8677,1.166e+10,116,0,0,sum (see processes)
+tau_f_B,261,0.9925,0.8677,1.117e+05,116,0,0,sum (see processes)
 p_ff_z1100,137,0.7729,0.3119,0.8344,137,0,0,gas temperature at reionization: v1.0.4 cools the gas in a step at z = 7.68; the generator heats it with its ionized fraction
 p_ff_z1e4,149,0.9742,0.9631,0.9767,149,0,0,H(z) with radiation and Saha above z = 1501; Gaunt factor
 p_ff_z1e6,153,0.9892,0.9713,0.9985,77,0,0,H(z) with radiation and Saha above z = 1501; Gaunt factor
@@ -18,17 +18,17 @@ p_photo_z1e6,127,2.968,0.3012,3.041,112,0,28,"He II between z = 3.5 and 7.7; bel
 p_gg_z1100,89,1.006,1.004,1.06,11,0,0,discretization of v1.0.4
 p_gg_z1e4,108,1.004,0.9072,1.005,10,0,0,discretization of v1.0.4
 p_gg_z1e6,148,1.001,0.8772,1.012,18,0,0,discretization of v1.0.4
-p_BH_z1100,124,1.007,1.007,1.016,1,0,0,target density
-p_BH_z1e4,133,1.003,0.9939,1.003,0,0,0,target density
-p_BH_z1e6,153,0.9999,0.9842,0.9999,1,0,0,target density
-tau_p_z1100,261,1.006,0.3119,2.844,120,0,0,sum (see processes)
-tau_p_z1e4,261,1.003,0.3012,3.679e+12,119,0,0,sum (see processes)
-tau_p_z1e6,261,1.002,0.3012,1.522e+11,114,0,0,sum (see processes)
-z_taup1,207,0.9994,0.0002666,347.6,85,0,25,reionization temperature (0.33 to 0.85 MHz) and past photoionization
+p_BH_z1100,124,1.007,0.8964,35.87,22,0,5,"cross sections of Maximon (1968, nuclei) and Haug (1981, electrons) from their thresholds (1.022 and 2.044 MeV); the high-energy formula used before vanished below 3.42 MeV; target density"
+p_BH_z1e4,133,1.003,0.8947,6.626,25,0,5,"cross sections of Maximon (1968, nuclei) and Haug (1981, electrons) from their thresholds (1.022 and 2.044 MeV); the high-energy formula used before vanished below 3.42 MeV; target density"
+p_BH_z1e6,153,0.9999,0.8975,16.51,27,0,5,"cross sections of Maximon (1968, nuclei) and Haug (1981, electrons) from their thresholds (1.022 and 2.044 MeV); the high-energy formula used before vanished below 3.42 MeV; target density"
+tau_p_z1100,261,1.005,0.3119,384.2,141,0,0,sum (see processes)
+tau_p_z1e4,261,1.002,0.3012,3.679e+12,142,0,0,sum (see processes)
+tau_p_z1e6,261,1.002,0.3012,1.522e+11,115,0,0,sum (see processes)
+z_taup1,207,1.003,0.0002666,347.6,115,0,25,"reionization temperature (0.33 to 0.85 MHz) and past photoionization; near 1 MeV, pair production from its threshold"
 nu_over_nup_z1e6,261,0.9996,0.9996,0.9996,0,0,0,n_e0 from CAMB (0.2209 vs 0.2207 m^-3)
-w_A_z1100,261,,,,20,0,0,weight: largest absolute difference 0.381; sign changes in 0 rows
-w_A_z1e4,261,,,,14,0,0,weight: largest absolute difference 1; sign changes in 0 rows
+w_A_z1100,261,,,,39,0,0,weight: largest absolute difference 0.381; sign changes in 0 rows
+w_A_z1e4,261,,,,16,0,0,weight: largest absolute difference 1; sign changes in 0 rows
 w_A_z1e6,261,,,,5,0,0,weight: largest absolute difference 1; sign changes in 0 rows
-w_B_z1100,261,,,,21,0,0,weight: largest absolute difference 1.15; sign changes in 3 rows
-w_B_z1e4,261,,,,15,0,0,weight: largest absolute difference 1.15; sign changes in 2 rows
+w_B_z1100,261,,,,40,0,0,weight: largest absolute difference 1.15; sign changes in 5 rows
+w_B_z1e4,261,,,,17,0,0,weight: largest absolute difference 1.15; sign changes in 4 rows
 w_B_z1e6,261,,,,5,0,0,weight: largest absolute difference 1; sign changes in 0 rows

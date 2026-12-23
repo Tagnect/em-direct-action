@@ -107,7 +107,7 @@
   [PASS] LCDM: fraction never scattered (%)                             computed 99.926749 | manuscript 99.93 | tol 0.005
   [PASS] Steady state: tau = 1 after (years)                            computed 7.1895361 | manuscript 7.2 | tol 0.05
   [PASS] Maximum comoving distance of a ray (billion light-years)       computed 16.604584 | manuscript 16.6 | tol 0.05
-  [PASS] LCDM past tau at z = 7.7, 1100, 1200, 1500                     computed 0.052456688 1.178542 3.2408588 22.732603 | manuscript 0.053 1.18 3.2 22.8 | tol 0.001 0.005 0.05 0.1
+  [PASS] LCDM past tau at z = 7.7, 1100, 1200, 1500                     computed 0.052456688 1.178542 3.2408588 22.732603 | manuscript 0.053 1.18 3.2 22.73 | tol 0.001 0.005 0.05 0.01
   [PASS] LCDM: z where tau = 1                                          computed 1085.1484 | manuscript 1085 | tol 1
   [PASS] EdS past tau at z = 7.7, 1100, 1200, 1500                      computed 0.030321381 0.74530244 2.0762335 14.954392 | manuscript 0.03 0.75 2.1 15 | tol 0.001 0.005 0.05 0.1
   [PASS] EdS: z where tau = 1                                           computed 1126.9317 | manuscript 1127 | tol 1
@@ -323,13 +323,23 @@ warning: quadcc: Error tolerance not met.  Estimated error: 1.17684e-10
   [PASS] Past totals = sum of the four processes (cuts z = 1100, 1e4, 1e6) computed 0 | manuscript 0 | tol 1e-12
   [PASS] Tabulated w = tanh[(tau_f - tau_p)/2], six scenarios           computed 1.110223e-16 | manuscript 0 | tol 1e-11
   [PASS] Scenario A (today's ionization): w <= 0 at all frequencies, three cuts computed 1 | manuscript 1 | tol 0
-  [PASS] Scenario B, cut 1100: largest w and range with w > 0 (eV)      computed 0.22607276 158.34197 2614.0302 | manuscript 0.226 158.3 2614 | tol 0.0005 0.1 1
-  [PASS] Scenario B, cut 1e4: largest w and upper end of w > 0 (eV); cut 1e6: none positive computed 0.22606376 403.18178 0 | manuscript 0.226 403.2 0 | tol 0.0005 0.1 0
+  [PASS] Scenario B, cut 1100: largest w and range with w > 0, grid points (eV) computed 0.22607276 158.34197 1638.167 | manuscript 0.2261 158.34 1638.2 | tol 0.0005 0.05 0.5
+  [PASS] Scenario B, cut 1e4: largest w and upper end of w > 0, grid points (eV); cut 1e6: none positive computed 0.18284716 252.66697 0 | manuscript 0.1828 252.67 0 | tol 0.0005 0.05 0
   [PASS] Future depth (A): 10 kHz, 1.1 TeV, 2 PeV                       computed 4.6023388 2.5522778 171250.8 | manuscript 4.6 2.55 171000 | tol 0.01 0.01 1000
   [PASS] Future depth (A) passes 1 between 0.43 and 0.55 TeV (grid points) computed 0.43339495 0.54746966 | manuscript 0.433 0.547 | tol 0.001
   [PASS] Future depth (A) at 9.7 GHz and largest in the visible         computed 9.7072578 1.4569971e-12 2.4781927e-23 | manuscript 9.71 1.46e-12 2.48e-23 | tol 0.01 1e-14 1e-25
   [PASS] Scenario B: extreme-ultraviolet peak of the future depth (value, eV) computed 19.247821 24.422287 | manuscript 19.25 24.4 | tol 0.05 0.05
-  [PASS] Past cut at z = 1e6: transparent band (GHz)                    computed 1.4972243 1039.0126 | manuscript 1.497 1039 | tol 0.001 0.1
+  [PASS] Past cut at z = 1e6: transparent band, grid points (GHz)       computed 1.4972243 1039.0126 | manuscript 1.497 1039 | tol 0.001 0.1
+  [PASS] Band edges: each root lies between the grid points where the table changes sign (12 crossings) computed 1 | manuscript 1 | tol 0
+  [PASS] Future depth (A) = 1 at (kHz, TeV)                             computed 21.03028 0.50514915 | manuscript 21.03 0.5051 | tol 0.01 0.0005
+  [PASS] Past cut at z = 1e6: transparent band, roots (GHz)             computed 1.2172546 1181.6311 | manuscript 1.2173 1181.6 | tol 0.0005 0.5
+  [PASS] Scenario B, cut 1100: w > 0 between (eV), roots                computed 151.59674 1829.7475 | manuscript 151.6 1829.7 | tol 0.1 0.5
+  [PASS] Scenario B, cut 1e4: w > 0 between (eV), roots                 computed 152.22993 289.2731 | manuscript 152.2 289.3 | tol 0.1 0.1
+  [PASS] Scenario B: future depth = 1 at (kHz; eV, eV; TeV)             computed 64.438003 14.418275 236.91025 0.50514915 | manuscript 64.44 14.42 236.9 0.5051 | tol 0.01 0.01 0.1 0.0005
+  [PASS] Scenario B: largest w, cuts 1100 and 1e4, and their energies (eV) computed 0.23139181 0.18319766 214.59352 197.23486 | manuscript 0.2314 0.1832 214.6 197.2 | tol 0.0005 0.0005 1 1
+  [PASS] Scenario B: largest past cut that leaves w > 0 somewhere (z)   computed 14367.858 | manuscript 14368 | tol 5
+  [PASS] Maximon (1968) nuclear pair cross section / Table 1 of the paper (1.2-10 MeV) computed 0.00028340599 | manuscript 0 | tol 0.0005
+  [PASS] Haug (1981) triplet fits join: |relative jump| at k = 4.6, 6, 14 (eqs. 2-5) computed 9.3503821e-05 | manuscript 0 | tol 0.0001
   [PASS] Microwave window, cut 1e6: w at 1.9, 9.7, 20 and 100 GHz       computed -0.18881523 -0.0063464749 -0.0013810149 -4.0757639e-05 | manuscript -0.189 -0.00635 -0.00138 -4.08e-05 | tol 0.0005 5e-05 3e-05 5e-07
 
 == S19  Fit to the CMS lepton-pair spectra, 13 TeV (Section 2.17) ==
@@ -356,4 +366,4 @@ warning: quadcc: Error tolerance not met.  Estimated error: 1.17684e-10
   [PASS] CMS + ATLAS: -2 Delta ln L at zero width                       computed 0.090584443 | manuscript 0.09 | tol 0.03
   [PASS] CMS + ATLAS: observed and expected bounds (1e-4 fm)            computed 1.3648886 1.2896829 | manuscript 1.36 1.29 | tol 0.02 0.02
 
-==== 270 checks, 270 passed, 0 failed (125 s) ====
+==== 280 checks, 280 passed, 0 failed (114 s) ====

@@ -4,19 +4,29 @@
 Absorption optical depths (scattering excluded) of a photon emitted today, at 261
 frequencies from 10 kHz to 2.42e30 Hz, towards the future and towards the past, by
 process: free-free, photoionization of H I, He I and He II, pair production on the CMB
-and on the extragalactic background light (EBL), and Bethe-Heitler pair production.
+and on the extragalactic background light (EBL), and pair production on nuclei and
+electrons (Bethe-Heitler; Maximon 1968 and Haug 1981 cross sections from their thresholds).
 The weights w = tanh[(tau_f - tau_p)/2] of Section 2.18 are added for the two future
 scenarios and the three past cuts.
 
 This program was written for v1.0.5 independently of the one that produced the
 v1.0.4 table, whose code was not archived. The model choices below are those stated in
 Section 2.18 and in the P4 report; where they were not stated, the choice is marked
-CHOICE and data/SOURCES.md records how the two tables differ.
+CHOICE and data/SOURCES.md records how the two tables differ. Version 1.0.6 extends the
+future integration to ln a = 40 (at 25 it cut the photoionization of photons above
+1 TeV, whose depths are below 1e-26); replaces the high-energy Bethe-Heitler formula, which
+vanished below 3.42 MeV, by the cross sections of Maximon (1968) for nuclei and Haug (1981)
+for electrons from their thresholds (1.022 and 2.044 MeV); and writes the edges of the
+spectral bands, located by root finding, with the largest past cut that leaves w > 0
+(data/cosmic_opacity_P4_edges.csv).
 
 Input: data/camb_opacity.csv (CAMB 1.5.9, RECFAST), for x_e(z), n_e and H(z) at z <= 1501.
 Usage: python tools/make_cosmic_opacity.py [--out data/cosmic_opacity_P4.csv]
-Requires numpy, scipy, pandas. Runs in about a minute. Quadrature: composite Gauss-Legendre;
-doubling the panels and moving the future limit changes no column by more than 4e-6.
+                                           [--edges-out data/cosmic_opacity_P4_edges.csv]
+Requires numpy, scipy, pandas. Runs in about two minutes. Quadrature: composite
+Gauss-Legendre. Convergence, tested on every value above 1e-30 in every column: doubling
+the panels changes none by more than 3.2e-6 (z_taup1) and no weight by more than 1.6e-7;
+moving the future limit from ln a = 40 to 45 changes nothing.
 """
 import argparse, pathlib
 import numpy as np, pandas as pd
@@ -24,6 +34,7 @@ from scipy.constants import (c, e, h, k, m_e, epsilon_0, parsec, G, pi,
                              physical_constants, alpha as AFS, Stefan_Boltzmann)
 from scipy.special import roots_legendre
 from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -98,13 +109,40 @@ def sigma_ph(E, ion):
     F = ((x - 1)**2 + yw**2)*y**(0.5*P - 5.5)*(1 + np.sqrt(y/ya))**-P
     return np.where(E >= Eth, s0*1e-22*F, 0.0)
 
-LN_BH = 218*9/(27*28)                    # 28/9 ln(2E/mc^2) - 218/27 = 0 here
-E_BH = 0.5*np.exp(LN_BH)*MEC2/EV         # eV, 3.42 MeV
-def sigma_bh(E):
-    """Bethe-Heitler pair production per target of unit charge, high-energy unscreened
-    limit (Bethe & Heitler 1934), set to zero where it turns negative (m^2); E in eV."""
-    L = 28/9*np.log(np.maximum(2*E*EV/MEC2, 1.0)) - 218/27
-    return AFS*r_e**2*np.maximum(L, 0.0)
+E_PN, E_PE = 2*MEC2/EV, 4*MEC2/EV          # pair thresholds (eV): nuclear field 1.022 MeV, electron field 2.044 MeV
+K_BREAKS = (4.0, 4.6, 6.0, 14.0)            # k = E/mc^2 where the fits below change form
+def sigma_pair_nuc(E):
+    """Pair production in the field of a bare nucleus per unit Z^2 (m^2), E in eV: Maximon
+    (1968), J. Res. NBS 72B, 79, eq. 8 (2 < k < 4) and eq. 10 (k >= 4), k = E/mc^2; Born
+    approximation, unscreened (ionized gas), without Coulomb correction (Z <= 2)."""
+    k = np.asarray(E, float)*EV/MEC2
+    out = np.zeros_like(k)
+    lo = (k > 2) & (k < 4); x = k[lo]
+    ep = (2*x - 4)/(2 + x + 2*np.sqrt(2*x))
+    out[lo] = 2*pi/3*(1 - 2/x)**3*(1 + ep/2 + 23*ep**2/40 + 11*ep**3/60 + 29*ep**4/960)
+    hi = k >= 4; x = k[hi]; L = np.log(2*x); u = (2/x)**2
+    out[hi] = (28/9*L - 218/27 + u*(6*L - 7/2 + 2/3*L**3 - L**2 - pi**2/3*L + 2*ZETA3 + pi**2/6)
+               - u**2*(3/16*L + 1/8) - u**3*(29/2304*L - 77/13824))
+    return AFS*r_e**2*out
+ZETA3 = 1.2020569031595942
+def sigma_pair_el(E):
+    """Pair production in the field of a free electron (triplet production) (m^2), E in eV:
+    Haug (1981), Z. Naturforsch. 36a, 413, eqs. 2-5 (fractional error < 0.3 %); eq. 4 is used
+    for 6 < k < 14 and eq. 5 from k = 14, where the two overlap."""
+    k = np.asarray(E, float)*EV/MEC2
+    out = np.zeros_like(k)
+    a = (k >= 4) & (k <= 4.6); d = k[a] - 4
+    out[a] = (5.6 + 20.4*d - 10.9*d**2 - 3.6*d**3 + 7.4*d**4)*1e-3*d**2
+    b = (k > 4.6) & (k <= 6); x = k[b]
+    out[b] = 0.582814 - 0.29842*x + 0.04354*x**2 - 0.0012977*x**3
+    m = (k > 6) & (k < 14); x = k[m]
+    out[m] = (3.1247 - 1.3394*x + 0.14612*x**2)/(1 + 0.4648*x + 0.016683*x**2)
+    g = k >= 14; x = k[g]; L = np.log(2*x)
+    out[g] = 28/9*L - 218/27 + (27.9 - 11*L + 3.863*L**2 - 4/3*L**3)/x
+    return AFS*r_e**2*out
+def alpha_pair(E, n_nuc_Z2, n_el):
+    """Pair-production absorption coefficient (1/m): nuclei (density weighted by Z^2) and electrons."""
+    return n_nuc_Z2*sigma_pair_nuc(E) + n_el*sigma_pair_el(E)
 
 XQ, WQ = roots_legendre(120)
 QQ = (XQ + 1)*4.5
@@ -162,7 +200,7 @@ def edges_from(lo, hi, breaks):
 
 # ---------------------------------------------------------------- future
 E0 = h*NU/EV
-S_MAX = 25.0                              # ln a; a = 7e10
+S_MAX = 40.0                              # ln a; beyond the H I threshold of a 10 PeV photon (34.2)
 def fut_dl(s):                            # c dt per unit ln a
     return c/H_fut(np.exp(s))
 
@@ -225,11 +263,12 @@ def future():
         return (K_COB*alpha_bb(E, T_COB/a) + K_CIB*alpha_bb(E, T_CIB/a))*fut_dl(s)
     se = np.clip(0.5*np.log(700/(MEC2**2/(E0*EV*k*T_COB))), 0, S_MAX)
     out['gg_EBL'] = integrate(ebl, edges_from(0, se, []), 48)
-    # Bethe-Heitler on nuclei (Z^2) and electrons (unit charge), fully ionized gas
-    nZ2 = NH0*(1 + 4*FHE) + NH0*(1 + 2*FHE)
-    sbh = np.clip(lnE - np.log(E_BH), 0, S_MAX)
-    out['BH'] = integrate(lambda s: nZ2/np.exp(3*s)*sigma_bh(E0[:, None]/np.exp(s))*fut_dl(s),
-                          edges_from(0, sbh, []), 48)
+    # pair production on nuclei (Z^2; Maximon 1968) and on electrons (Haug 1981), fully ionized gas
+    sbh = np.clip(lnE - np.log(E_PN), 0, S_MAX)
+    kb = [np.clip(lnE - np.log(kk*MEC2/EV), 0, S_MAX) for kk in K_BREAKS]
+    out['BH'] = integrate(lambda s: alpha_pair(E0[:, None]/np.exp(s), NH0*(1 + 4*FHE)/np.exp(3*s),
+                                               NH0*(1 + 2*FHE)/np.exp(3*s))*fut_dl(s),
+                          edges_from(0, sbh, kb), 48)
     # Thomson scattering, listed for reference (not absorption)
     th = integrate(lambda u: NE0/np.exp(3*u)*sigT*fut_dl(u), edges_from(0, S_MAX, [1, 3, 8]), 64)
     out['thomson_scatt'] = th
@@ -274,7 +313,8 @@ def gas_temperature():
         return np.where(z > Z_CAMB, TCMB*(1 + z), Tb + r*(T_IGM - Tb))
     return T
 
-def past():
+def past(cuts=None, ztau=True):
+    cuts = Z_CUTS if cuts is None else cuts
     zs, xs, yIs, yIIs, yIIIs = saha_table()
     Tgas = gas_temperature()
     def state(z):
@@ -306,28 +346,32 @@ def past():
         return alpha_bb(E0[:, None]*(1 + z), TCMB*(1 + z))*dl(u)
     def bh(u):
         z = np.expm1(u)
-        return NH0*(2 + 6*FHE)*(1 + z)**3*sigma_bh(E0[:, None]*(1 + z))*dl(u)
+        n = NH0*(1 + z)**3
+        return alpha_pair(E0[:, None]*(1 + z), n*(1 + 4*FHE), n*(1 + 2*FHE))*dl(u)
     lnE = np.log(E0)
     uth = [np.clip(np.log(VERNER[i][0]) - lnE, 0, None) for i in VERNER]
-    ubh = np.clip(np.log(E_BH) - lnE, 0, None)
+    ubh = np.clip(np.log(E_PN) - lnE, 0, None)
+    ukb = [np.clip(np.log(kk*MEC2/EV) - lnE, 0, None) for kk in K_BREAKS]
     ugg = np.clip(0.5*np.log(MEC2**2/(E0*EV*k*TCMB)/700), 0, None)
     fixed = [np.log1p(z) for z in (0.5, 2, 3.5, 5, 6, 7, 7.5, 8, 8.5, 10, 15, 30, 50, 200, 800,
                                    1000, 1100, 1200, 1300, 1400, 1501, 1700, 2000, 2500, 3000,
                                    4000, 6000, 8000, 1.2e4, 3e4, 1e5, 3e5)]
     out = {}
-    for zc in Z_CUTS:
-        U = np.log1p(zc); tag = {1100.0: 'z1100', 1e4: 'z1e4', 1e6: 'z1e6'}[zc]
+    for zc in cuts:
+        U = np.log1p(zc); tag = {1100.0: 'z1100', 1e4: 'z1e4', 1e6: 'z1e6'}.get(zc, 'z%g' % zc)
         brk = fixed + uth + [ubh, ugg]
         ed = edges_from(0, U, brk)
         out['p_ff_' + tag] = integrate(ff, ed, 24)
         out['p_photo_' + tag] = integrate(ph, ed, 48)
         out['p_gg_' + tag] = integrate(gg, edges_from(ugg, U, fixed), 24)
-        out['p_BH_' + tag] = integrate(bh, edges_from(ubh, U, fixed), 24)
+        out['p_BH_' + tag] = integrate(bh, edges_from(ubh, U, fixed + ukb), 24)
         out['tau_p_' + tag] = out['p_ff_' + tag] + out['p_photo_' + tag] + out['p_gg_' + tag] + out['p_BH_' + tag]
+    if not ztau:
+        return out
     # redshift at which the cumulative past depth (cut 1e6) reaches 1
     tot = lambda u: ff(u) + ph(u) + gg(u) + bh(u)
     lo = np.zeros(NU.size); hi = np.full(NU.size, np.log1p(1e6)); base = np.zeros(NU.size)
-    _, R, S = integrate(tot, edges_from(0, hi, fixed + uth + [ubh, ugg]), 24, cumulative=True)
+    _, R, S = integrate(tot, edges_from(0, hi, fixed + uth + [ubh, ugg] + ukb), 24, cumulative=True)
     found = S[:, -1] >= 1
     for level in range(3):
         j = np.argmax(S + base[:, None] >= 1, axis=1)
@@ -361,9 +405,86 @@ def build():
             d[f'w_{sc}_{tag}'] = np.tanh(0.5*(d['tau_f_' + sc] - d['tau_p_' + tag]))
     return pd.DataFrame({k_: d[k_] for k_ in COLS})
 
+def evaluate(nu):
+    """The same table at other frequencies (Hz)."""
+    global NU, E0
+    saved = NU, E0
+    NU = np.asarray(nu, float); E0 = h*NU/EV
+    try:
+        return build()
+    finally:
+        NU, E0 = saved
+
+# ---------------------------------------------------------------- band edges
+# Section 2.18 quotes where a depth crosses 1 or a weight crosses 0. These are located
+# with the model itself, not read off the 261-frequency grid (whose step is a factor 1.26):
+# each sign change between neighbouring grid points is bracketed again with 21
+# frequencies, twice, and the crossing is interpolated in ln(nu) inside the last bracket.
+EDGE_SPECS = [('tau_f_A', 1.0, True), ('tau_p_z1e6', 1.0, True),
+              ('w_B_z1100', 0.0, False), ('w_B_z1e4', 0.0, False), ('tau_f_B', 1.0, True)]
+PEAK_SPECS = ['w_B_z1100', 'w_B_z1e4']
+
+def edges(table, rounds=2, n=21):
+    nu = table.nu_Hz.to_numpy(); rows = []
+    for col, level, uselog in EDGE_SPECS:
+        f = (lambda v: np.log(v) - np.log(level)) if uselog else (lambda v: v - level)
+        g = f(table[col].to_numpy())
+        for i in np.flatnonzero(np.sign(g[1:]) != np.sign(g[:-1])):
+            lo, hi = nu[i], nu[i + 1]
+            for _ in range(rounds):
+                x = np.geomspace(lo, hi, n)
+                gx = f(evaluate(x)[col].to_numpy())
+                j = np.flatnonzero(np.sign(gx[1:]) != np.sign(gx[:-1]))[0]
+                lo, hi, glo, ghi = x[j], x[j + 1], gx[j], gx[j + 1]
+            c = np.exp(np.log(lo) + glo/(glo - ghi)*(np.log(hi) - np.log(lo)))
+            rows.append(dict(quantity=f'{col} = {level:g}', grid_left_Hz=nu[i], grid_right_Hz=nu[i + 1],
+                             nu_Hz=c, E_eV=h*c/EV, value=level))
+    for col in PEAK_SPECS:
+        i = int(np.argmax(table[col].to_numpy()))
+        lo, hi = nu[max(i - 1, 0)], nu[min(i + 1, nu.size - 1)]
+        for _ in range(rounds + 1):
+            x = np.geomspace(lo, hi, n)
+            v = evaluate(x)[col].to_numpy(); j = int(np.argmax(v))
+            lo, hi = x[max(j - 1, 0)], x[min(j + 1, n - 1)]
+        rows.append(dict(quantity=f'largest {col}', grid_left_Hz=nu[max(i - 1, 0)], grid_right_Hz=nu[min(i + 1, nu.size - 1)],
+                         nu_Hz=x[j], E_eV=h*x[j]/EV, value=v[j]))
+    rows.append(largest_positive_cut(table))
+    return pd.DataFrame(rows)
+
+def largest_positive_cut(table, n=81):
+    """Largest redshift to which the past can extend with w > 0 somewhere in scenario B: the
+    largest w over n frequencies spanning the band where w_B_z1100 > 0 is followed as the
+    cut grows, and its zero is located in ln z (value column; grid columns: the band)."""
+    global NU, E0
+    nu = table.nu_Hz.to_numpy(); pos = np.flatnonzero(table.w_B_z1100.to_numpy() > 0)
+    lo, hi = nu[max(pos[0] - 1, 0)], nu[min(pos[-1] + 1, nu.size - 1)]
+    saved = NU, E0
+    NU = np.geomspace(lo, hi, n); E0 = h*NU/EV
+    try:
+        tfB = future()['tau_f_B']
+        def wmax(lz):
+            p = past(cuts=(float(np.exp(lz)),), ztau=False)
+            tp = [v for k_, v in p.items() if k_.startswith('tau_p_')][0]
+            return np.max(np.tanh(0.5*(tfB - tp)))
+        grid = np.log(np.geomspace(1e4, 1e6, 41))
+        vals = [wmax(g) for g in grid[:2]]
+        i = 1
+        while vals[-1] > 0:
+            i += 1; vals.append(wmax(grid[i]))
+        assert vals[0] > 0, 'w_B already <= 0 at a cut of 1e4'
+        zc = float(np.exp(brentq(wmax, grid[i - 1], grid[i], xtol=1e-7)))
+    finally:
+        NU, E0 = saved
+    return dict(quantity='largest past cut with w_B > 0', grid_left_Hz=lo, grid_right_Hz=hi,
+                nu_Hz=np.nan, E_eV=np.nan, value=zc)
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--out', default=str(ROOT/'data'/'cosmic_opacity_P4.csv'))
+    ap.add_argument('--edges-out', default=str(ROOT/'data'/'cosmic_opacity_P4_edges.csv'))
     a = ap.parse_args()
-    build().to_csv(a.out, index=False, float_format='%.17g')
+    t = build()
+    t.to_csv(a.out, index=False, float_format='%.17g')
     print('wrote', a.out)
+    edges(t).to_csv(a.edges_out, index=False, float_format='%.10g')
+    print('wrote', a.edges_out)
